@@ -1,0 +1,23 @@
+{
+  "name": "แพลตฟอร์มส่งงานและสั่งงานออนไลน์",
+  "short_name": "ส่งงาน",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b2f7a",
+  "icons": [
+    {
+      "src": "image/og-image.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "image/og-image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
