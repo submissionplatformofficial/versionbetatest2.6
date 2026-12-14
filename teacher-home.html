@@ -633,10 +633,10 @@
 <script>
         /* ===== ร้านธีม: ดึงธีมที่ admin สร้างไว้ (ชีต Admin คอลัมน์ Q เป็นต้นไป) มาให้เลือก — ครูมีเฉพาะธีมเริ่มต้น + ธีมจากร้าน ===== */
         // ===== ลิงก์ Apps Script (ใส่ที่เดียวตรงนี้ที่เดียว) =====
-        const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxePHdMjeVd0mzRc7ZtHZ5jPfFPyWjI3IMCJ6LeMCRy4eTfCP6fV7ZsD8az2tdkMZrg/exec";
+        const BACKEND_URL = "https://script.google.com/macros/s/AKfycbyhVUdoQ3qEEdraLTSvMSI0vU_3OGB7F_DrdaTNzvIHbyLS62OVPZE0ePQlxpd7vmJf/exec";
         const THEME_API = BACKEND_URL; // ใช้ลิงก์เดียวกับด้านบน ไม่ต้องแก้ซ้ำ
         const SHOP_CACHE_KEY = 'shop_themes_cache_v3';
-        const THEME_SEL = { page: 'body', nav: '.navbar', card: '.task-card, .classroom-card, .room-header', side: '.sidebar-drawer', main: '.main-container', btn: '.btn-save, .btn-edit, .btn-save-tchdata', modal: '.modal-box', mtitle: '.modal-header-title', backdrop: '.modal-overlay', input: '.form-group input, .form-group textarea, .form-group select', drop: '.cover-picker, .gp-add', tile: '.room-target-box', title: '.main-container h2, .modal-header-title', navTitle: '.navbar h1', user: '.user-info', userLabel: '.user-info strong', userVal: '.user-info span', home: '.btn-home', menu: '.btn-sidebar-toggle', sideHead: '.sidebar-header h3', sub: '.card-subject, .classroom-panel-title, .preview-side-title', lnk: '.card-link', lbl: '.form-group label' };
+        const THEME_SEL = { page: 'body', nav: '.navbar', card: '.task-card, .classroom-card, .room-header', side: '.sidebar-drawer', main: '.main-container', btn: '.btn-save, .btn-edit, .btn-save-tchdata', modal: '.modal-box', mtitle: '.modal-header-title', backdrop: '.modal-overlay', input: '.form-group input, .form-group textarea, .form-group select', drop: '.cover-picker, .gp-add', tile: '.room-target-box', title: '.main-container h2, .modal-header-title', navTitle: '.navbar h1', user: '.user-info', userLabel: '.user-info strong', userVal: '.user-info span', home: '.btn-home', menu: '.btn-sidebar-toggle', sideHead: '.sidebar-header h3', sub: '.card-subject, .classroom-panel-title, .preview-side-title', lnk: '.card-link', lbl: '.form-group label', el: {navBtn: '.btn-home, .btn-sidebar-toggle', navUser: '.user-info', sideHead: '.sidebar-header', sideItem: '.classroom-card, .add-classroom-card, .btn-gsheet-link', cover: '.card-img', subject: '.card-subject', ctitle: '.card-title', cdesc: '.card-desc', clink: '.card-link-box', cbtn: '.btn-card, .btn-edit, .btn-share-item', cdanger: '.btn-delete, .btn-delete-classroom', badge: '.status-badge', fab: '.fab-btn', mhead: '.modal-header-title', mfoot: '.btn-modal', flabel: '.form-group label', finput: '.form-group input, .form-group textarea, .form-group select', tab: '.btn-switch-page, .class-selector-item', drop: '.cover-picker, .gp-add', note: '.classroom-hint, .classroom-open-hint', muted: '.room-header-sub, .room-header-count', h2: '.main-container h2', band: '.room-header, .room-target-box'} };
         const THEMES = [{ id: 'default', name: 'กรมท่า (เริ่มต้น)', nav: '#1a365d', bg: '#112233', accent: '#ff9f43' }];
         let SHOP_THEMES = [];   // { id:'shop-xxx', name, price, config }
 
@@ -664,6 +664,7 @@
            (คัดลอกบล็อกนี้ทั้งก้อน START…END ไปวางแทนเอนจินเดิมในหน้าครู/นักเรียนได้เลย)
            เพิ่มใหม่: ความโปร่งใสกล่อง • สีตัวอักษรแยกส่วน • วิดีโอ • สติกเกอร์ปรับละเอียด • ไล่สี 3 สี/วงกลม • เงาตัวอักษร
            ================================================================================ */
+        const THEME_EL_KEYS = ["navBtn", "navUser", "sideHead", "sideItem", "cover", "subject", "ctitle", "cdesc", "clink", "cbtn", "cdanger", "badge", "fab", "mhead", "mfoot", "flabel", "finput", "tab", "drop", "stat", "task", "note", "muted", "trash", "dlgText", "h2", "band"];
         function thNum(v, a, b, d) { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : d; }
         function thImg(u) {
             u = String(u || '').trim();
@@ -710,6 +711,19 @@
                 /* ตัวอักษร / เคอร์เซอร์ */
                 font: inl(c.font, Object.keys(THEME_FONTS), ''), titleFont: inl(c.titleFont, Object.keys(THEME_FONTS), ''),
                 titleFx: inl(c.titleFx, ['gradient', 'shadow', 'glow', 'outline', 'rainbow'], ''),
+                cursorImg: thImg(c.cursorImg), cursorSize: thNum(c.cursorSize, 16, 128, 32), cursorHot: inl(c.cursorHot, ['tl', 'c'], 'tl'),
+                el: (function () {
+                    const r = {}, src = (c.el && typeof c.el === 'object') ? c.el : {}, NR = { bgA: [0, 100], bw: [0, 12], rad: [0, 80], fs: [8, 72], ls: [-3, 14], op: [0, 100] };
+                    THEME_EL_KEYS.forEach(function (k) {
+                        const e = src[k]; if (!e || typeof e !== 'object') return; const x = {};
+                        ['color', 'bg', 'bc'].forEach(function (p) { const h = hex0(e[p]); if (h) x[p] = h; });
+                        Object.keys(NR).forEach(function (p) { if (e[p] !== undefined && e[p] !== null && e[p] !== '' && isFinite(Number(e[p]))) x[p] = thNum(e[p], NR[p][0], NR[p][1], NR[p][0]); });
+                        const fw = inl(String(e.fw || ''), ['400', '500', '600', '700', '800', '900'], ''); if (fw) x.fw = fw;
+                        const sh = inl(e.sh, ['none', 'soft', 'strong', 'glow'], ''); if (sh) x.sh = sh;
+                        if (Object.keys(x).length) r[k] = x;
+                    });
+                    return r;
+                })(),
                 cursor: emo(c.cursor, 4), scrollTheme: bool(c.scrollTheme, 0),
                 /* พื้นหลัง */
                 bgGrad: hex0(c.bgGrad), bgAngle: thNum(c.bgAngle, 0, 360, 160), bgGrad2: hex0(c.bgGrad2), bgGradType: inl(c.bgGradType, ['radial'], ''),
@@ -963,7 +977,8 @@
             }
             if (c.scrollTheme) css += scope + ' *{scrollbar-color:' + acc + ' ' + _rgba(c.bg, 0.4) + ';scrollbar-width:thin;}\n' + scope + ' ::-webkit-scrollbar{width:10px;height:10px;}\n' + scope + ' ::-webkit-scrollbar-thumb{background:' + acc + ';border-radius:99px;border:2px solid transparent;background-clip:padding-box;}\n' + scope + ' ::-webkit-scrollbar-track{background:' + _rgba(c.bg, 0.35) + ';}\n';
             css += scope + ' ::selection{background:' + acc + ';color:' + v['--on-accent'] + ';}\n';
-            if (c.cursor) {
+            _thxCursor(scope, c);
+            if (c.cursor && !c.cursorImg) {
                 const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text x='2' y='26' font-size='24'>" + c.cursor + "</text></svg>";
                 css += scope + ',' + sel('*') + '{cursor:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 4 4,auto !important;}\n';
             }
@@ -1175,6 +1190,24 @@
                 '@keyframes thxZoom{0%{transform:scale(1.5);opacity:0}100%{transform:scale(1);opacity:1}}\n' +
                 '@keyframes thxFlip{0%{transform:perspective(900px) rotateX(-80deg);opacity:0}100%{transform:perspective(900px) rotateX(0);opacity:1}}\n' +
                 '@media (prefers-reduced-motion: reduce){' + scope + ' *{animation:none !important;transition:none !important;}}\n';
+            /* ---- ปรับละเอียดรายองค์ประกอบ (c.el) ---- */
+            if (c.el && S.el) {
+                const SHD = { soft: '0 2px 8px rgba(0,0,0,.28)', strong: '0 10px 28px rgba(0,0,0,.5)', none: 'none' };
+                Object.keys(c.el).forEach(function (k) {
+                    const e = c.el[k], s = S.el[k]; if (!e || !s) return;
+                    const d = [], im = ' !important';
+                    if (e.color) d.push('color:' + e.color + im);
+                    if (e.bg) { d.push('background-color:' + (e.bgA !== undefined && e.bgA < 100 ? _rgba(e.bg, e.bgA / 100) : e.bg) + im); if (k !== 'cover') d.push('background-image:none' + im); }
+                    if (e.bw !== undefined || e.bc) d.push('border:' + (e.bw !== undefined ? e.bw : 1) + 'px solid ' + (e.bc || acc) + im);
+                    if (e.rad !== undefined) d.push('border-radius:' + e.rad + 'px' + im);
+                    if (e.fs !== undefined) d.push('font-size:' + e.fs + 'px' + im);
+                    if (e.fw) d.push('font-weight:' + e.fw + im);
+                    if (e.ls !== undefined) d.push('letter-spacing:' + e.ls + 'px' + im);
+                    if (e.op !== undefined) d.push('opacity:' + (e.op / 100) + im);
+                    if (e.sh) d.push('box-shadow:' + (e.sh === 'glow' ? '0 0 16px ' + (e.bc || e.bg || acc) : SHD[e.sh]) + im);
+                    if (d.length) css += sel(s) + '{' + d.join(';') + '}\n';
+                });
+            }
             return css;
         }
 
@@ -1486,6 +1519,38 @@
                 }
             });
         })();
+                /* ===== เคอร์เซอร์เมาส์แบบรูปภาพ (ปรับขนาดได้) — ย่อรูปด้วย canvas แล้วใช้เป็น cursor ===== */
+        const _thxCur = { reg: {}, cache: {}, busy: {} };
+        function _thxCurPaint() {
+            let st = document.getElementById('thxCursorStyle'); if (!st) { st = document.createElement('style'); st.id = 'thxCursorStyle'; }
+            document.head.appendChild(st);
+            let r = '';
+            Object.keys(_thxCur.reg).forEach(function (sc) {
+                const q = _thxCur.reg[sc], u = _thxCur.cache[q.url + '|' + q.size]; if (!u) return;
+                const hx = q.hot === 'c' ? Math.round(q.size / 2) : 1;
+                r += sc + ',' + sc + ' *{cursor:url("' + u + '") ' + hx + ' ' + hx + ',auto !important;}\n';
+            });
+            st.textContent = r;
+        }
+        function _thxCursor(scope, c) {
+            if (!c || !c.cursorImg) { if (_thxCur.reg[scope]) { delete _thxCur.reg[scope]; _thxCurPaint(); } return; }
+            const url = c.cursorImg, size = c.cursorSize || 32, k = url + '|' + size;
+            _thxCur.reg[scope] = { url: url, size: size, hot: c.cursorHot };
+            if (_thxCur.cache[k]) { _thxCurPaint(); return; }
+            if (_thxCur.busy[k]) return; _thxCur.busy[k] = 1;
+            const im = new Image(); im.crossOrigin = 'anonymous';
+            im.onload = function () {
+                try {
+                    const w = im.naturalWidth || 1, h = im.naturalHeight || 1, f = Math.min(size / w, size / h), cv = document.createElement('canvas');
+                    cv.width = Math.max(1, Math.round(w * f)); cv.height = Math.max(1, Math.round(h * f));
+                    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+                    _thxCur.cache[k] = cv.toDataURL('image/png');
+                } catch (e) { _thxCur.cache[k] = url; }
+                _thxCurPaint();
+            };
+            im.onerror = function () { _thxCur.cache[k] = url; _thxCurPaint(); };
+            im.src = url;
+        }
         /* ============================ THEME ENGINE v4 END ============================ */
         themeDecorConfig('teacher', [['form-modal', 'box']]);
 
