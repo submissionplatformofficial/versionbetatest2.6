@@ -2,8 +2,17 @@
 <html lang="th" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!-- [Index Designer] โหมดแก้ไขใน iframe ของหน้า admin: จำลองสถานะผู้ใช้ (guest/teacher/student) เฉพาะในตัวอย่าง ไม่กระทบผู้ใช้จริง -->
+    <script>
+    (function(){try{var q=new URLSearchParams(location.search);if(window.parent===window||q.get('dk')!=='edit')return;
+    var as=q.get('dkas')||'guest',K=['loggedInTeacher','loggedInUser','savedTeacherProfile','savedUserProfile'];
+    var fake={loggedInTeacher:JSON.stringify({fullName:'ครูตัวอย่าง',email:'teacher@example.com',role:'teacher',institution:'วิทยาลัยอาชีวศึกษาชุมพร'}),loggedInUser:JSON.stringify({fullName:'นักเรียนตัวอย่าง',email:'student@example.com',studentCode:'00000',role:'student',institution:'วิทยาลัยอาชีวศึกษาชุมพร'})};
+    var g=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(k){if(K.indexOf(k)!==-1){if(as==='teacher'&&k==='loggedInTeacher')return fake.loggedInTeacher;if(as==='student'&&k==='loggedInUser')return fake.loggedInUser;return null;}return g.call(this,k);};
+    }catch(e){}})();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เเพลตฟอร์มสำหรับส่งงานและสั่งงานออนไลน์วิทยาลัยอาชีวศึกษาชุมพร | Future Science & Technology School</title>
+    <title>เเพลตฟอร์มสำหรับส่งงานและสั่งงานออนไลน์วิทยาลัยอาชีวศึกษาชุมพร | สถานศึกษาอาชีวศึกษาและโรงเรียนสามัญ</title>
     <!-- Favicon Icon -->
     <link rel="icon" type="image/png" href="photo/icon1.png">
 
@@ -17,7 +26,7 @@
     
     <!-- Tailwind CSS CDN -->
     <meta property="og:title" content="แพลตฟอร์มส่งงานและสั่งงานออนไลน์ วิทยาลัยอาชีวศึกษาชุมพร">
-    <meta property="og:description" content="Future Science & Technology School">
+    <meta property="og:description" content="แพลตฟอร์มส่งงานและสั่งงานออนไลน์ สำหรับสถานศึกษาอาชีวศึกษาและโรงเรียนสามัญ">
     <meta property="og:image" content="https://submissionplatformofficial.github.io/versionbetatest2.5/image/og-image.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -157,6 +166,11 @@
         .prog-card { transition: transform .3s ease, border-color .3s ease, background .3s ease; }
         .prog-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.09); }
         .section-kicker { display: inline-flex; align-items: center; gap: .6rem; }
+        .level-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; letter-spacing: .01em; }
+        .level-chip.on-dark { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #e2e8f0; }
+        .level-chip.on-light { background: #eff6ff; border: 1px solid #dbeafe; color: #1e3a8a; }
+        .level-chip.amber { background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.35); color: #fcd34d; }
+        .label-tag { display: inline-flex; align-items: center; gap: .45rem; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
         .section-kicker::before { content: ""; width: 2rem; height: 2px; background: currentColor; border-radius: 2px; }
         /* ---------- แจ้งเตือนประกาศใหม่ (จุดแดง + Popup) ---------- */
         .news-dot {
@@ -311,7 +325,7 @@
             <!-- Navigation Links & Action Buttons -->
             <div class="hidden md:flex items-center gap-8">
                 <nav class="flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a id="navAboutLink" href="#about" class="hover:text-amber-300 transition-colors">เกี่ยวกับโรงเรียน</a>
+                    <a id="navAboutLink" href="#about" class="hover:text-amber-300 transition-colors">เกี่ยวกับสถานศึกษา</a>
                     <button onclick="openNewsDrawer()" class="relative hover:text-white text-amber-300 font-semibold flex items-center gap-1.5 transition-colors">
                         <i class="fa-solid fa-bullhorn text-amber-400 animate-pulse"></i>
                         <span class="news-dot" data-news-dot style="top:-5px; left:11px; right:auto;"></span>
@@ -342,7 +356,7 @@
 
         <!-- Mobile Menu Dropdown -->
         <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto mt-2 bg-white rounded-2xl shadow-2xl border border-slate-100 px-5 py-4 space-y-3">
-            <a id="mobileAboutLink" href="#about" class="block text-slate-700 hover:text-blue-900 py-1 font-medium">เกี่ยวกับโรงเรียน</a>
+            <a id="mobileAboutLink" href="#about" class="block text-slate-700 hover:text-blue-900 py-1 font-medium">เกี่ยวกับสถานศึกษา</a>
             <button onclick="openNewsDrawer(); toggleMobileMenu();" class="w-full text-left text-blue-900 font-bold py-1 flex items-center gap-2">
                 <i class="fa-solid fa-bullhorn text-amber-500"></i>
                 <span>ประกาศ & ข่าวสาร</span>
@@ -370,7 +384,7 @@
         <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-4xl mx-auto text-center space-y-7">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/30 text-sm font-medium">
-                    <i class="fa-solid fa-award"></i> โรงเรียนคุณธรรมและนวัตกรรมยอดเยี่ยมประจำปี 2026
+                    <i class="fa-solid fa-school-flag"></i> รองรับทั้งอาชีวศึกษา (ปวช.) และโรงเรียนสามัญ (มัธยมศึกษา)
                 </div>
                 
                 <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.15] tracking-tight">
@@ -381,7 +395,7 @@
                 </h1>
                 
                 <p class="text-slate-300 text-base sm:text-lg max-w-2xl font-light leading-relaxed mx-auto">
-                    มุ่งมั่นจัดการศึกษาระดับมาตรฐานสากล พัฒนาผู้เรียนให้มีความรู้คู่คุณธรรม มีทักษะในศตวรรษที่ 21 และเป็นผู้นำด้านนวัตกรรมและเทคโนโลยี
+                    มุ่งมั่นจัดการศึกษาที่เชื่อมโยงทั้งสายสามัญและสายอาชีพ พัฒนาผู้เรียนให้มีความรู้คู่คุณธรรม มีทักษะอาชีพและทักษะแห่งศตวรรษที่ 21 พร้อมใช้เทคโนโลยีและนวัตกรรมเป็นเครื่องมือในการเรียนรู้
                 </p>
 
                 <div id="heroAuthButtons" class="pt-2 flex flex-wrap gap-4 justify-center">
@@ -397,7 +411,7 @@
         <div id="quickStatsOrShortcuts" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
                 <div id="statStudents" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
-                <div class="text-slate-500 text-sm font-medium mt-1">นักเรียนทุกระดับชั้น</div>
+                <div class="text-slate-500 text-sm font-medium mt-1">นักเรียน-นักศึกษาทุกระดับ</div>
             </div>
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-indigo-700 p-6">
                 <div id="statTeachers" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
@@ -405,11 +419,11 @@
             </div>
             <div class="stat-card bg-navy-900 rounded-2xl shadow-xl border border-navy-800 border-t-4 border-t-amber-400 p-6">
                 <div class="text-amber-400 text-3xl sm:text-4xl font-extrabold">98%</div>
-                <div class="text-slate-300 text-sm font-medium mt-1">สอบเข้ามหาวิทยาลัยได้</div>
+                <div class="text-slate-300 text-sm font-medium mt-1">ศึกษาต่อหรือมีงานทำ</div>
             </div>
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
                 <div class="text-blue-900 text-3xl sm:text-4xl font-extrabold">45+</div>
-                <div class="text-slate-500 text-sm font-medium mt-1">รางวัลการแข่งขันทวิปภาค</div>
+                <div class="text-slate-500 text-sm font-medium mt-1">รางวัลการแข่งขันทักษะวิชาการ/วิชาชีพ</div>
             </div>
         </div>
     </section>
@@ -422,29 +436,35 @@
                     ABOUT OUR SCHOOL
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
-                    วิสัยทัศน์ และ พันธกิจของโรงเรียน
+                    วิสัยทัศน์ และ พันธกิจของสถานศึกษา
                 </h2>
-                <p class="text-slate-600 leading-relaxed">
-                    โรงเรียนวิทยาศาสตร์อนาคตมุ่งเน้นการจัดการเรียนรู้เชิงรุก (Active Learning) บูรณาการความรู้ด้าน STEAM Education (Science, Technology, Engineering, Arts, and Mathematics) เพื่อเตรียมความพร้อมให้เยาวชนก้าวสู่การเป็นพลเมืองโลกที่มีศักยภาพ
+                <div class="flex flex-wrap gap-2">
+                    <span class="level-chip on-light"><i class="fa-solid fa-book-open"></i> มัธยมศึกษา</span>
+                    <span class="level-chip on-light"><i class="fa-solid fa-gears"></i> ประกาศนียบัตรวิชาชีพ (ปวช.)</span>
+                </div>
+                <div class="label-tag text-blue-900"><i class="fa-solid fa-eye"></i> วิสัยทัศน์</div>
+                <p class="text-slate-600 leading-relaxed -mt-3">
+                    เป็นสถานศึกษาที่เชื่อมโยงการเรียนรู้สายสามัญและสายอาชีพเข้าด้วยกัน ด้วยการจัดการเรียนรู้เชิงรุก (Active Learning) บูรณาการ STEAM Education และการเรียนรู้ผ่านการปฏิบัติจริง เพื่อเตรียมความพร้อมให้ผู้เรียนก้าวสู่การศึกษาต่อ การประกอบอาชีพ และการเป็นพลเมืองที่มีศักยภาพ
                 </p>
-                <div class="space-y-3 pt-2">
+                <div class="label-tag text-blue-900 pt-1"><i class="fa-solid fa-bullseye"></i> พันธกิจ</div>
+                <div class="space-y-3 -mt-1">
                     <div class="flex items-start gap-3 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-emerald-500 p-4 shadow-sm">
                         <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-check text-xs"></i>
                         </div>
-                        <p class="text-slate-700 font-medium text-sm">ห้องปฏิบัติการวิทยาศาสตร์และปัญญาประดิษฐ์ (AI Lab) ที่ทันสมัย</p>
+                        <p class="text-slate-700 font-medium text-sm">พัฒนาผู้เรียนทั้งสายสามัญและสายอาชีพ ให้มีความรู้ ทักษะ และคุณธรรมควบคู่กัน</p>
                     </div>
                     <div class="flex items-start gap-3 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-emerald-500 p-4 shadow-sm">
                         <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-check text-xs"></i>
                         </div>
-                        <p class="text-slate-700 font-medium text-sm">หลักสูตรสองภาษา (EP) และครูผู้สอนเจ้าของภาษา</p>
+                        <p class="text-slate-700 font-medium text-sm">จัดการเรียนรู้ด้วยห้องปฏิบัติการ โรงฝึกงาน และระบบดิจิทัลที่ทันสมัย</p>
                     </div>
                     <div class="flex items-start gap-3 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-emerald-500 p-4 shadow-sm">
                         <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                             <i class="fa-solid fa-check text-xs"></i>
                         </div>
-                        <p class="text-slate-700 font-medium text-sm">โครงการความร่วมมือทางวิชาการกับมหาวิทยาลัยชั้นนำทั้งในและต่างประเทศ</p>
+                        <p class="text-slate-700 font-medium text-sm">สร้างความร่วมมือกับสถานประกอบการ มหาวิทยาลัย และหน่วยงานทั้งในและต่างประเทศ</p>
                     </div>
                 </div>
             </div>
@@ -455,21 +475,21 @@
                     <i class="fa-solid fa-lightbulb text-4xl text-amber-400 relative"></i>
                     <div class="relative">
                         <h4 class="font-bold text-xl">นวัตกรรม</h4>
-                        <p class="text-sm text-slate-300 mt-1">ส่งเสริมความคิดสร้างสรรค์และการสร้างนวัตกรรมใหม่</p>
+                        <p class="text-sm text-slate-300 mt-1">ส่งเสริมความคิดสร้างสรรค์ และการสร้างนวัตกรรมจากการปฏิบัติจริง</p>
                     </div>
                 </div>
                 <div class="col-span-6 sm:col-span-2 bg-white p-6 rounded-3xl flex flex-col justify-between h-56 border border-slate-200 shadow-md">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-globe text-2xl text-blue-800"></i></div>
                     <div>
-                        <h4 class="font-bold text-lg text-slate-900">มาตรฐานสากล</h4>
-                        <p class="text-xs text-slate-500 mt-1">ยกระดับคุณภาพการเรียนรู้เทียบเท่าระดับสากล</p>
+                        <h4 class="font-bold text-lg text-slate-900">มาตรฐานการศึกษา</h4>
+                        <p class="text-xs text-slate-500 mt-1">ยกระดับคุณภาพตามมาตรฐานทั้งสายสามัญและอาชีวศึกษา</p>
                     </div>
                 </div>
                 <div class="col-span-6 sm:col-span-2 bg-white p-6 rounded-3xl flex flex-col justify-between h-56 border border-slate-200 shadow-md">
                     <div class="w-12 h-12 rounded-2xl bg-rose-50 flex items-center justify-center"><i class="fa-solid fa-hand-holding-heart text-2xl text-rose-600"></i></div>
                     <div>
                         <h4 class="font-bold text-lg text-slate-900">คุณธรรมนำความรู้</h4>
-                        <p class="text-xs text-slate-500 mt-1">ปลูกฝังคุณธรรม จริยธรรม และจิตสาธารณะ</p>
+                        <p class="text-xs text-slate-500 mt-1">ปลูกฝังคุณธรรม จริยธรรม และจิตอาสา</p>
                     </div>
                 </div>
                 <div class="col-span-6 sm:col-span-4 bg-gradient-to-br from-amber-300 to-amber-500 text-navy-900 p-7 rounded-3xl flex flex-col justify-between h-56 shadow-xl relative overflow-hidden">
@@ -477,7 +497,7 @@
                     <i class="fa-solid fa-users text-4xl relative"></i>
                     <div class="relative">
                         <h4 class="font-bold text-xl">สังคมแห่งการเรียนรู้</h4>
-                        <p class="text-sm text-navy-900/80 mt-1">สร้างสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ตลอดชีวิต</p>
+                        <p class="text-sm text-navy-900/80 mt-1">สร้างสภาพแวดล้อมที่เอื้อต่อการเรียนรู้ตลอดชีวิต ทั้งในห้องเรียนและโลกของการทำงาน</p>
                     </div>
                 </div>
             </div>
@@ -492,7 +512,11 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="section-kicker text-amber-400 font-semibold text-sm tracking-widest uppercase">Academic Programs</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3">หลักสูตรการเรียนการสอน</h2>
-                <p class="text-slate-400 mt-3">ออกแบบหลักสูตรที่หลากหลายเพื่อตอบสนองความสนใจและศักยภาพของผู้เรียนแต่ละบุคคล</p>
+                <p class="text-slate-400 mt-3">ออกแบบหลักสูตรที่หลากหลาย ครอบคลุมทั้งระดับมัธยมศึกษาและ ปวช. เพื่อตอบสนองความสนใจและศักยภาพของผู้เรียนแต่ละบุคคล</p>
+                <div class="flex flex-wrap justify-center gap-2 mt-5">
+                    <span class="level-chip amber"><i class="fa-solid fa-book-open"></i> มัธยมศึกษา</span>
+                    <span class="level-chip amber"><i class="fa-solid fa-gears"></i> ปวช.</span>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -501,13 +525,13 @@
                     <div class="relative w-14 h-14 rounded-2xl bg-blue-900 text-sky-300 border border-sky-400/30 flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-microscope"></i>
                     </div>
-                    <h3 class="relative text-xl font-bold text-white">แผนการเรียน วิทย์-คณิต-คอมพิวเตอร์</h3>
+                    <h3 class="relative text-xl font-bold text-white">วิทย์-คณิต เทคโนโลยี & อุตสาหกรรม</h3>
                     <p class="relative text-slate-400 text-sm leading-relaxed">
-                        เน้นการทดลอง ความรู้ด้าน AI, Coding, Robotics และวิทยาศาสตร์ขั้นสูง พร้อมศึกษาดูงานสถาบันวิจัย
+                        มัธยม: แผนวิทย์-คณิต/คอมพิวเตอร์ เน้นการทดลอง AI, Coding และ Robotics<br>ปวช.: สาขาช่างอุตสาหกรรมและเทคโนโลยี เน้นการฝึกปฏิบัติในโรงฝึกงาน
                     </p>
                     <ul class="relative text-xs text-slate-300 space-y-2.5 pt-4 border-t border-white/10">
-                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-1"></i> ความร่วมมือกับแล็บวิจัย</li>
-                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-1"></i> เรียนวิชาเลือกด้าน Data Science</li>
+                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-1"></i> ฝึกปฏิบัติจริงในห้องแล็บและโรงฝึกงาน</li>
+                        <li><i class="fa-solid fa-angle-right text-sky-400 mr-1"></i> ความร่วมมือกับสถานประกอบการและสถาบันวิจัย</li>
                     </ul>
                 </div>
 
@@ -516,13 +540,13 @@
                     <div class="relative w-14 h-14 rounded-2xl bg-amber-500 text-navy-900 flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-language"></i>
                     </div>
-                    <h3 class="relative text-xl font-bold text-white">หลักสูตรสองภาษา (English Program)</h3>
+                    <h3 class="relative text-xl font-bold text-white">ภาษาและการสื่อสารสากล</h3>
                     <p class="relative text-slate-400 text-sm leading-relaxed">
-                        จัดการเรียนการสอนเป็นภาษาอังกฤษในรายวิชาหลัก โดยครูเจ้าของภาษาที่มีใบอนุญาตระดับสากล
+                        มัธยม: หลักสูตรสองภาษา (English Program) ในรายวิชาหลัก<br>ปวช.: ภาษาอังกฤษเพื่อการสื่อสารและการประกอบอาชีพ
                     </p>
                     <ul class="relative text-xs text-slate-300 space-y-2.5 pt-4 border-t border-white/10">
-                        <li><i class="fa-solid fa-angle-right text-amber-400 mr-1"></i> เตรียมความพร้อมสอบ IELTS/TOEFL</li>
-                        <li><i class="fa-solid fa-angle-right text-amber-400 mr-1"></i> โครงการแลกเปลี่ยนต่างประเทศ</li>
+                        <li><i class="fa-solid fa-angle-right text-amber-400 mr-1"></i> เตรียมความพร้อมสอบ IELTS / TOEIC / TOEFL</li>
+                        <li><i class="fa-solid fa-angle-right text-amber-400 mr-1"></i> โครงการแลกเปลี่ยนและฝึกงานต่างประเทศ</li>
                     </ul>
                 </div>
 
@@ -531,13 +555,13 @@
                     <div class="relative w-14 h-14 rounded-2xl bg-indigo-700 text-indigo-100 border border-indigo-400/30 flex items-center justify-center text-2xl">
                         <i class="fa-solid fa-palette"></i>
                     </div>
-                    <h3 class="relative text-xl font-bold text-white">แผนการเรียน ศิลป์-คำนวณ & ดิจิทัลอาร์ต</h3>
+                    <h3 class="relative text-xl font-bold text-white">ศิลป์ ธุรกิจ & ดิจิทัล</h3>
                     <p class="relative text-slate-400 text-sm leading-relaxed">
-                        ผสมผสานการออกแบบ Digital Media, UX/UI และทักษะภาษาต่างประเทศเพื่อสร้างนักสรรค์ยุคใหม่
+                        มัธยม: แผนศิลป์-คำนวณและดิจิทัลอาร์ต<br>ปวช.: สาขาบริหารธุรกิจ การตลาดดิจิทัล และการออกแบบสื่อ ผสมผสาน Digital Media และ UX/UI
                     </p>
                     <ul class="relative text-xs text-slate-300 space-y-2.5 pt-4 border-t border-white/10">
-                        <li><i class="fa-solid fa-angle-right text-indigo-300 mr-1"></i> สตูดิโอออกแบบดิจิทัลครบวงจร</li>
-                        <li><i class="fa-solid fa-angle-right text-indigo-300 mr-1"></i> นิทรรศการแสดงผลงานนักเรียน</li>
+                        <li><i class="fa-solid fa-angle-right text-indigo-300 mr-1"></i> สตูดิโอและห้องปฏิบัติการดิจิทัลครบวงจร</li>
+                        <li><i class="fa-solid fa-angle-right text-indigo-300 mr-1"></i> นิทรรศการและโครงงานแสดงผลงานผู้เรียน</li>
                     </ul>
                 </div>
             </div>
@@ -549,10 +573,10 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
                 <span class="section-kicker text-blue-900 font-semibold text-sm tracking-widest uppercase">Highlights</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">จุดเด่นและกิจกรรมโรงเรียน</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-3">จุดเด่นและกิจกรรมของสถานศึกษา</h2>
             </div>
             <p class="text-slate-500 text-sm max-w-md md:text-right">
-                บรรยากาศการเรียนรู้ที่ตื่นเต้นและสร้างสรรค์ ส่งเสริมศักยภาพทั้งด้านวิชาการ กีฬา และสุนทรียภาพ
+                บรรยากาศการเรียนรู้ที่ตื่นเต้นและสร้างสรรค์ ส่งเสริมศักยภาพทั้งด้านวิชาการ ทักษะวิชาชีพ กีฬา และสุนทรียภาพ
             </p>
         </div>
 
@@ -561,8 +585,8 @@
                 <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop" alt="Activity 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onerror="this.src='https://placehold.co/600x400/0B132B/FFFFFF?text=Activity+1'">
                 <div class="absolute inset-0 p-5 flex flex-col justify-end">
                     <div class="rounded-2xl bg-navy-900/80 backdrop-blur-md border border-white/10 p-4 text-white border-l-4 border-l-amber-400">
-                        <span class="text-xs text-amber-400 font-medium">กิจกรรมวิชาการ</span>
-                        <h4 class="font-bold text-lg">การแข่งขันหุ่นยนต์ระดับชาติ</h4>
+                        <span class="text-xs text-amber-400 font-medium">กิจกรรมวิชาการและทักษะวิชาชีพ</span>
+                        <h4 class="font-bold text-lg">การแข่งขันหุ่นยนต์และทักษะวิชาชีพระดับชาติ</h4>
                     </div>
                 </div>
             </div>
@@ -582,7 +606,7 @@
                 <div class="absolute inset-0 p-4 flex flex-col justify-end">
                     <div class="rounded-2xl bg-navy-900/80 backdrop-blur-md border border-white/10 p-3.5 text-white border-l-4 border-l-amber-400">
                         <span class="text-xs text-amber-400 font-medium">กีฬาและนันทนาการ</span>
-                        <h4 class="font-bold text-base leading-snug">ศูนย์กีฬาและสระว่ายน้ำมาตรฐานสากล</h4>
+                        <h4 class="font-bold text-base leading-snug">ศูนย์กีฬาและสนามกีฬามาตรฐาน</h4>
                     </div>
                 </div>
             </div>
@@ -597,8 +621,8 @@
             <div class="absolute inset-0 grid-lines opacity-40"></div>
             <div class="relative flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
                 <div>
-                    <h3 class="text-2xl sm:text-3xl font-bold">พร้อมที่จะเป็นส่วนหนึ่งของโรงเรียนเราหรือยัง?</h3>
-                    <p class="text-slate-300 text-sm mt-2">เข้าสู่ระบบเพื่อใช้งานระบบสารสนเทศนักเรียน หรือสมัครสมาชิกใหม่ได้ทันที</p>
+                    <h3 class="text-2xl sm:text-3xl font-bold">พร้อมเรียนรู้และส่งงานไปพร้อมกับเราหรือยัง?</h3>
+                    <p class="text-slate-300 text-sm mt-2">เข้าสู่ระบบเพื่อรับงานและส่งงานออนไลน์ ทั้งนักเรียนมัธยมและนักศึกษา ปวช. หรือสมัครสมาชิกใหม่ได้ทันที</p>
                 </div>
                 <div id="ctaAuthButtons" class="flex flex-wrap justify-center items-center gap-4 shrink-0">
                     <!-- Dynamic CTA Buttons -->
@@ -648,7 +672,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 text-center text-xs text-slate-500">
-            &copy; 2026 Future Science School. All rights reserved. Designed for Educational Excellence.
+            &copy; 2026 แพลตฟอร์มส่งงานออนไลน์ วิทยาลัยอาชีวศึกษาชุมพร สงวนลิขสิทธิ์
         </div>
     </footer>
 
@@ -715,7 +739,7 @@
         // URL ของ Google Apps Script Web App
         // [ความปลอดภัย] escape ชื่อผู้ใช้ก่อนแทรกลง HTML (กัน XSS จากชื่อที่สมัครไว้)
         function escName(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxePHdMjeVd0mzRc7ZtHZ5jPfFPyWjI3IMCJ6LeMCRy4eTfCP6fV7ZsD8az2tdkMZrg/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyhVUdoQ3qEEdraLTSvMSI0vU_3OGB7F_DrdaTNzvIHbyLS62OVPZE0ePQlxpd7vmJf/exec';
 
         // รูปโปรไฟล์เริ่มต้น
         const DEFAULT_AVATAR = "photo/icon1.png";
@@ -2527,6 +2551,646 @@ body.site-locked a[data-site-lock="1"]{opacity:.5;cursor:not-allowed}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+</script>
+<!-- ===== Index Designer Runtime: ใช้ดีไซน์ที่แอดมินออกแบบ + แคมเปญตามฤดูกาล (ใส่ ?dk=off ต่อท้าย URL เพื่อปิดชั่วคราว) ===== -->
+<script>
+/* =====================================================================
+   INDEX DESIGNER RUNTIME  (ฝังท้าย index.html)
+   - โหมดปกติ : ดึงดีไซน์ที่ "นำไปใช้งาน" จากชีต → ใส่ทับหน้า index (รองรับแคมเปญตามวัน/ฤดูกาล)
+   - โหมดแก้ไข : เปิดใน iframe ของหน้า admin (?dk=edit) → คลิก/ลาก/ย่อขยาย/หมุน/พิมพ์แก้ข้อความ
+   ใส่ ?dk=off ต่อท้าย URL เพื่อปิดระบบนี้ชั่วคราว (เผื่อกู้หน้าเว็บ)
+   ===================================================================== */
+(function () {
+  'use strict';
+  var Q = new URLSearchParams(location.search);
+  if (Q.get('dk') === 'off') return;
+  var IN_FRAME = window.parent !== window;
+  var EDIT = IN_FRAME && Q.get('dk') === 'edit';
+  var VIEW = false;            // โหมดดูตัวอย่าง (ซ่อนกรอบแก้ไข)
+  var API = (typeof SCRIPT_URL !== 'undefined') ? SCRIPT_URL : '';
+  var CK = 'dkLiveDesign_v1';
+  var TZ = 7 * 3600 * 1000;
+
+  /* ---------------- ฟอนต์ ---------------- */
+  var FONTS = {
+    'Prompt': '300;400;500;600;700', 'Kanit': '300;400;500;600;700', 'Sarabun': '300;400;500;600;700', 'Mitr': '300;400;500;600;700',
+    'Mali': '300;400;500;600;700', 'Itim': '400', 'Sriracha': '400', 'Pattaya': '400', 'Charmonman': '400;700', 'Srisakdi': '400;700',
+    'Chakra Petch': '300;400;500;600;700', 'K2D': '300;400;500;600;700', 'Niramit': '300;400;500;600;700', 'Athiti': '300;400;500;600;700',
+    'Krub': '300;400;500;600;700', 'Pridi': '300;400;500;600;700', 'Bai Jamjuree': '300;400;500;600;700', 'Maitree': '300;400;500;600;700',
+    'Taviraj': '300;400;500;600;700', 'Trirong': '300;400;500;600;700', 'Thasadith': '400;700', 'Fahkwang': '300;400;500;600;700'
+  };
+  var fontLoaded = {};
+  function loadFont(n) {
+    if (!FONTS[n] || fontLoaded[n]) return;
+    fontLoaded[n] = 1;
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + n.replace(/ /g, '+') + ':wght@' + FONTS[n] + '&display=swap';
+    document.head.appendChild(l);
+  }
+  function fontCss(n) { return FONTS[n] ? "'" + n + "', sans-serif" : ''; }
+
+  /* ---------------- ความปลอดภัยของค่าที่ใส่ ---------------- */
+  var OKP = {};
+  ('color,font-size,font-family,font-weight,font-style,text-decoration,letter-spacing,line-height,text-align,text-transform,text-shadow,' +
+   'background,background-color,background-image,border,border-color,border-width,border-style,border-radius,box-shadow,opacity,padding,' +
+   'padding-top,padding-bottom,padding-left,padding-right,margin,margin-top,margin-bottom,gap,backdrop-filter,-webkit-backdrop-filter,filter,object-fit,' +
+   'width,height,min-height,max-width,overflow,-webkit-text-fill-color,-webkit-background-clip,background-clip,white-space,mix-blend-mode,cursor').split(',').forEach(function (k) { OKP[k] = 1; });
+  function kebab(k) { return String(k).replace(/[A-Z]/g, function (m) { return '-' + m.toLowerCase(); }); }
+  function safeVal(v) { return !/(url\s*\(|expression|javascript:|@import|[<>{}\\;])/i.test(v) && v.length < 300; }
+  function safeUrl(u) { u = String(u || ''); return /^(https:\/\/|photo\/|image\/|\.\/|\/)[^\s"'<>()\\]*$/.test(u) && u.length < 1500; }
+  function safeHref(u) { u = String(u || '').trim(); return /^(https?:\/\/|\/|#|\.\/|[a-z0-9_\-\/]+\.html?(\?|#|$)|mailto:|tel:)/i.test(u) && !/^javascript:/i.test(u) && u.length < 1500; }
+  var OK_TAGS = { B: 1, I: 1, U: 1, STRONG: 1, EM: 1, BR: 1, SPAN: 1, SMALL: 1, MARK: 1, SUB: 1, SUP: 1, S: 1, A: 1 };
+  function clean(html) {
+    var t = document.createElement('template'); t.innerHTML = String(html == null ? '' : html);
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) return;
+        if (n.nodeType !== 1) { n.remove(); return; }
+        if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|LINK|META|SVG|FORM|INPUT|BUTTON|TEXTAREA|SELECT|IMG|VIDEO|AUDIO)$/.test(n.tagName)) { n.remove(); return; }
+        walk(n);
+        if (!OK_TAGS[n.tagName]) { while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); return; }
+        Array.prototype.slice.call(n.attributes).forEach(function (a) {
+          var nm = a.name.toLowerCase();
+          if (nm === 'class') { if (!/^[\w\s:\/\[\]\.\-#%]*$/.test(a.value)) n.removeAttribute(a.name); }
+          else if (nm === 'style') { if (!safeVal(a.value)) n.removeAttribute(a.name); }
+          else if (nm === 'href' && n.tagName === 'A') { if (!safeHref(a.value)) n.removeAttribute(a.name); }
+          else n.removeAttribute(a.name);
+        });
+      });
+    })(t.content);
+    return t.innerHTML;
+  }
+
+  /* ---------------- คีย์ขององค์ประกอบ ---------------- */
+  function keyOf(el) {
+    if (el.id) return '#' + el.id;
+    var parts = [], n = el;
+    while (n && n !== document.body) {
+      if (n !== el && n.id) { parts.unshift('#' + n.id); break; }
+      var i = 1, p = n;
+      while ((p = p.previousElementSibling)) if (p.tagName === n.tagName) i++;
+      parts.unshift(n.tagName.toLowerCase() + '[' + i + ']');
+      n = n.parentElement;
+    }
+    return parts.join('/');
+  }
+  function nth(parent, tag, i) {
+    var c = parent.children, k = 0;
+    for (var j = 0; j < c.length; j++) if (c[j].tagName.toLowerCase() === tag) { k++; if (k === i) return c[j]; }
+    return null;
+  }
+  function resolve(key) {
+    if (!key) return null;
+    if (key.indexOf('c:') === 0) return document.querySelector('[data-dk-c="' + key.slice(2).replace(/"/g, '') + '"]');
+    var segs = key.split('/'), el;
+    if (segs[0].charAt(0) === '#') { el = document.getElementById(segs[0].slice(1)); segs.shift(); } else el = document.body;
+    for (var i = 0; el && i < segs.length; i++) {
+      var m = segs[i].match(/^([a-z0-9]+)\[(\d+)\]$/);
+      if (!m) return null;
+      el = nth(el, m[1], parseInt(m[2], 10));
+    }
+    return el;
+  }
+  var SKIP_IDS = ['sidebarProfile', 'newsDrawerContent', 'newsPopupBody', 'school3DContainer', 'annPopOverlay', 'siteBanner', 'siteLockModal', 'dkUI', 'dkBanner', 'dkFall'];
+  var SKIP_SEL = SKIP_IDS.map(function (i) { return '#' + i; }).join(',');
+  var NO_TEXT = { statStudents: 1, statTeachers: 1 };
+  function designable(el) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (el.nodeType !== 1) { el = el.parentElement; continue; }
+      if (el.closest('#dkUI')) return null;
+      var c = el.closest('.dk-c');
+      if (c) return c;
+      if (/^(SCRIPT|STYLE|LINK|META|HEAD|BR|CANVAS|PATH|SVG)$/i.test(el.tagName)) { el = el.parentElement; continue; }
+      if (el.parentElement && el.parentElement.closest(SKIP_SEL)) { el = el.parentElement; continue; }
+      if (el.id === 'sidebarOverlay') return null;
+      return el;
+    }
+    return null;
+  }
+
+  /* ---------------- เก็บ/คืนค่าเดิมขององค์ประกอบ ---------------- */
+  var orig = new Map(), applying = false, busy = false, cur = null, mo = null, S = { design: null, target: 'base', sim: null };
+  function save(el) { var o = orig.get(el); if (!o) { o = { p: {}, h: null, src: null, href: null, cls: null, attrs: [] }; orig.set(el, o); } return o; }
+  function setP(el, o, prop, val) {
+    if (!(prop in o.p)) o.p[prop] = el.style.getPropertyValue(prop) + '|' + el.style.getPropertyPriority(prop);
+    el.style.setProperty(prop, val, 'important');
+  }
+  function restoreAll() {
+    orig.forEach(function (o, el) {
+      if (!el.isConnected) return;
+      Object.keys(o.p).forEach(function (k) {
+        var i = o.p[k].lastIndexOf('|'), v = o.p[k].slice(0, i), pr = o.p[k].slice(i + 1);
+        if (v === '') el.style.removeProperty(k); else el.style.setProperty(k, v, pr);
+      });
+      if (!el.getAttribute('style')) el.removeAttribute('style');
+      if (o.h !== null) el.innerHTML = o.h;
+      if (o.src !== null) el.setAttribute('src', o.src);
+      if (o.href !== null) el.setAttribute('href', o.href);
+      if (o.cls !== null) el.setAttribute('class', o.cls);
+      o.attrs.forEach(function (a) { el.removeAttribute(a); });
+    });
+    orig.clear();
+    document.querySelectorAll('.dk-c,#dkFall,#dkBanner').forEach(function (n) { n.remove(); });
+  }
+
+  /* ---------------- รวมเลเยอร์ + แคมเปญตามเวลา ---------------- */
+  function mergeLayers(ls) {
+    var out = { ov: {}, custom: [], g: {} };
+    ls.forEach(function (l) {
+      if (!l) return;
+      Object.keys(l.ov || {}).forEach(function (k) {
+        var a = out.ov[k] = out.ov[k] || {}, b = l.ov[k];
+        Object.keys(b).forEach(function (p) { if (p === 's') a.s = Object.assign({}, a.s, b.s); else a[p] = b[p]; });
+      });
+      (l.custom || []).forEach(function (c) { out.custom.push(c); });
+      Object.keys(l.g || {}).forEach(function (k) { if (l.g[k] !== '' && l.g[k] != null) out.g[k] = l.g[k]; });
+    });
+    return out;
+  }
+  function pms(s) { return Date.parse(String(s || '') + ':00+07:00'); }
+  function inWindow(c, now) {
+    var s = pms(c.start), e = pms(c.end);
+    if (isNaN(s) || isNaN(e) || e < s) return false;
+    if (!c.yearly) return now >= s && now <= e;
+    var d = new Date(s + TZ), y0 = new Date(now + TZ).getUTCFullYear();
+    for (var y = y0 - 1; y <= y0; y++) {
+      var st = Date.UTC(y, d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()) - TZ;
+      if (now >= st && now <= st + (e - s)) return true;
+    }
+    return false;
+  }
+  var offset = 0;
+  function nowMs() { return S.sim != null ? S.sim : Date.now() + offset; }
+  function computeLayers() {
+    var d = S.design; if (!d) return [];
+    var ls = [d.base];
+    var camps = d.campaigns || [];
+    if (EDIT && !VIEW) {                       // โหมดแก้ไข: แสดงเฉพาะเลเยอร์ที่กำลังแก้
+      if (S.target !== 'base') camps.forEach(function (c) { if (c.id === S.target) ls.push(c); });
+      return ls;
+    }
+    camps.filter(function (c) { return c.enabled !== false && inWindow(c, nowMs()); })
+      .sort(function (a, b) { return (a.priority || 0) - (b.priority || 0); })
+      .forEach(function (c) { ls.push(c); });
+    return ls;
+  }
+
+  /* ---------------- CSS ของระบบ ---------------- */
+  function injectCss() {
+    if (document.getElementById('dkStyle')) return;
+    var s = document.createElement('style'); s.id = 'dkStyle';
+    s.textContent =
+      '@media(max-width:767px){[data-dk-hm]{display:none!important}}@media(min-width:768px){[data-dk-hd]{display:none!important}}' +
+      '@keyframes dkfall{0%{transform:translate3d(0,-12vh,0) rotate(0)}100%{transform:translate3d(var(--dkx,0),112vh,0) rotate(360deg)}}' +
+      '#dkFall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:45}' +
+      '#dkFall span{position:absolute;top:0;will-change:transform;animation:dkfall linear infinite}' +
+      '#dkBanner{width:100%;box-sizing:border-box;padding:9px 16px;text-align:center;font-size:14px;font-weight:600;line-height:1.5;position:relative;z-index:41}' +
+      '#dkBanner a{color:inherit;text-decoration:underline}' +
+      '.dk-c{box-sizing:border-box}.dk-c img{width:100%;height:100%;display:block;pointer-events:none}' +
+      '.dk-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:999px;background:#f59e0b;color:#0b132b;font-weight:700;text-decoration:none;white-space:nowrap}';
+    if (EDIT) s.textContent +=
+      'body.dk-edit [data-dk-ghost]{opacity:.3!important;outline:2px dashed #f59e0b}' +
+      'body.dk-edit.dk-view [data-dk-ghost]{outline:none}' +
+      'body.dk-edit:not(.dk-view) #annPopOverlay,body.dk-edit #siteLockModal,body.dk-edit #siteBanner{display:none!important}' +
+      '#dkUI{position:fixed;inset:0;pointer-events:none;z-index:2147483000;font-family:system-ui,sans-serif}' +
+      '.dk-hov{position:fixed;border:1.5px solid #38bdf8;background:rgba(56,189,248,.08);pointer-events:none;display:none}' +
+      '.dk-sel{position:fixed;border:2px solid #f59e0b;pointer-events:none;display:none}' +
+      '.dk-sel i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid #f59e0b;border-radius:3px;pointer-events:auto}' +
+      '.dk-sel .dk-rot{width:14px;height:14px;border-radius:50%;left:50%;top:-30px;margin-left:-7px;cursor:grab}' +
+      '.dk-tag{position:absolute;left:-2px;top:-22px;background:#f59e0b;color:#111;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px 5px 5px 0;white-space:nowrap;pointer-events:none}' +
+      '.dk-sel[data-edit="1"]{border-style:dashed}[contenteditable="true"]{outline:2px solid #22c55e!important;cursor:text!important}';
+    document.head.appendChild(s);
+  }
+
+  /* ---------------- ใส่ค่าให้องค์ประกอบ ---------------- */
+  function applyStyleMap(el, o, st) {
+    if (!st) return;
+    Object.keys(st).forEach(function (k) {
+      var p = kebab(k), v = String(st[k]);
+      if (!OKP[p] || !safeVal(v)) return;
+      setP(el, o, p, v);
+    });
+  }
+  function applyBox(el, o, e, isC) {
+    if (e.bg && safeUrl(e.bg)) {
+      setP(el, o, 'background-image', 'url("' + e.bg + '")');
+      setP(el, o, 'background-size', e.bgs === 'contain' ? 'contain' : 'cover');
+      setP(el, o, 'background-position', 'center'); setP(el, o, 'background-repeat', 'no-repeat');
+    }
+    if (!isC && (e.x || e.y)) setP(el, o, 'translate', (+e.x || 0) + 'px ' + (+e.y || 0) + 'px');
+    if (e.r) setP(el, o, 'rotate', (+e.r || 0) + 'deg');
+    if (e.w > 0) { setP(el, o, 'width', e.w + 'px'); setP(el, o, 'max-width', 'none'); }
+    if (e.h > 0) { setP(el, o, 'height', e.h + 'px'); setP(el, o, 'min-height', '0'); }
+    if (e.z != null && e.z !== '') {
+      if (!isC && getComputedStyle(el).position === 'static') setP(el, o, 'position', 'relative');
+      setP(el, o, 'z-index', String(parseInt(e.z, 10) || 0));
+    }
+    if (e.ord != null && e.ord !== '') setP(el, o, 'order', String(parseInt(e.ord, 10) || 0));
+    if (e.hide || e.hm || e.hd) {
+      if (EDIT && !VIEW) { el.setAttribute('data-dk-ghost', '1'); o.attrs.push('data-dk-ghost'); }
+      else {
+        if (e.hide) setP(el, o, 'display', 'none');
+        if (e.hm) { el.setAttribute('data-dk-hm', '1'); o.attrs.push('data-dk-hm'); }
+        if (e.hd) { el.setAttribute('data-dk-hd', '1'); o.attrs.push('data-dk-hd'); }
+      }
+    }
+  }
+  function applyEntry(el, e) {
+    var o = save(el), noText = NO_TEXT[el.id];
+    if (e.ic && el.tagName === 'I') {
+      if (o.cls === null) o.cls = el.getAttribute('class') || '';
+      var keep = (el.getAttribute('class') || '').split(/\s+/).filter(function (c) { return c && !/^fa(-[a-z0-9-]+|[srlbd])?$/.test(c); });
+      var ic = String(e.ic).split(/\s+/).filter(function (c) { return /^fa(-[a-z0-9-]+|[srlbd])?$/.test(c); });
+      el.setAttribute('class', keep.concat(ic).join(' '));
+    }
+    if (e.t != null && !noText) { if (o.h === null) o.h = el.innerHTML; el.innerHTML = clean(e.t); }
+    if (e.src && safeUrl(e.src) && el.tagName === 'IMG') { if (o.src === null) o.src = el.getAttribute('src') || ''; el.setAttribute('src', e.src); el.removeAttribute('srcset'); }
+    if (e.href && safeHref(e.href) && el.hasAttribute('href')) {
+      if (o.href === null) o.href = el.getAttribute('href');
+      el.setAttribute('href', e.href);
+      if (e.tgt === 1) { el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); o.attrs.push('target', 'rel'); }
+    }
+    applyStyleMap(el, o, e.s);
+    applyBox(el, o, e, false);
+  }
+  function applyGlobal(g) {
+    var b = document.body, o = save(b);
+    if (g.font && FONTS[g.font]) { loadFont(g.font); setP(b, o, 'font-family', fontCss(g.font)); }
+    if (g.bg && /^#[0-9a-f]{6,8}$/i.test(g.bg)) setP(b, o, 'background-color', g.bg);
+    if (g.bgImg && safeUrl(g.bgImg)) {
+      setP(b, o, 'background-image', 'url("' + g.bgImg + '")'); setP(b, o, 'background-size', 'cover');
+      setP(b, o, 'background-attachment', 'fixed'); setP(b, o, 'background-position', 'center');
+    }
+    if (g.text && /^#[0-9a-f]{6,8}$/i.test(g.text)) setP(b, o, 'color', g.text);
+    // แถบประกาศด้านบน
+    if (g.bnT) {
+      var d = document.createElement('div'); d.id = 'dkBanner';
+      d.style.background = /^#[0-9a-f]{6}$/i.test(g.bnBg || '') ? g.bnBg : '#b45309';
+      d.style.color = /^#[0-9a-f]{6}$/i.test(g.bnC || '') ? g.bnC : '#ffffff';
+      var inner = document.createElement('span'); inner.innerHTML = clean(g.bnT);
+      if (g.bnLink && safeHref(g.bnLink)) { var a = document.createElement('a'); a.href = g.bnLink; a.appendChild(inner); d.appendChild(a); } else d.appendChild(inner);
+      b.insertBefore(d, b.firstChild);
+    }
+    // ของตกลงมา (หิมะ / ดอกไม้ / ใบไม้ ฯลฯ)
+    if (g.fall && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !EDIT)) {
+      var em = Array.from(String(g.fall)).filter(function (x) { return x.trim(); }).slice(0, 12);
+      if (em.length) {
+        var f = document.createElement('div'); f.id = 'dkFall';
+        var n = Math.max(3, Math.min(60, parseInt(g.fallN, 10) || 18)), sp = Math.max(4, Math.min(40, parseInt(g.fallSp, 10) || 12)), sz = Math.max(10, Math.min(60, parseInt(g.fallSz, 10) || 22));
+        for (var i = 0; i < n; i++) {
+          var s = document.createElement('span');
+          s.textContent = em[i % em.length];
+          var dur = sp * (0.8 + Math.random() * 0.9);
+          s.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + Math.round(sz * (0.6 + Math.random() * 0.8)) + 'px;animation-duration:' + dur.toFixed(1) + 's;animation-delay:-' + (Math.random() * dur).toFixed(1) + 's;--dkx:' + Math.round(Math.random() * 120 - 60) + 'px;opacity:' + (0.55 + Math.random() * 0.45).toFixed(2);
+          f.appendChild(s);
+        }
+        b.appendChild(f);
+      }
+    }
+  }
+  function blockOf(key) {
+    var el = resolve(key);
+    if (el && el.parentElement === document.body && /^(HEADER|SECTION|FOOTER)$/.test(el.tagName)) return el;
+    return document.querySelector('body > section');
+  }
+  function renderCustom(list) {
+    list.forEach(function (c) {
+      var blk = blockOf(c.blk); if (!blk) return;
+      if (getComputedStyle(blk).position === 'static') setP(blk, save(blk), 'position', 'relative');
+      var d = document.createElement('div'); d.className = 'dk-c'; d.setAttribute('data-dk-c', c.id);
+      var st = 'position:absolute;left:' + (+c.x || 0) + '%;top:' + (+c.y || 0) + 'px;z-index:' + (parseInt(c.z, 10) || 30) + ';';
+      if (c.w > 0) st += 'width:' + c.w + 'px;'; if (c.h > 0) st += 'height:' + c.h + 'px;';
+      if (c.r) st += 'rotate:' + (+c.r) + 'deg;';
+      d.style.cssText = st;
+      if (c.type === 'image') { var im = document.createElement('img'); if (safeUrl(c.src)) im.src = c.src; im.alt = ''; d.appendChild(im); }
+      else if (c.type === 'button') {
+        var a = document.createElement('a'); a.className = 'dk-btn'; a.innerHTML = clean(c.t || 'ปุ่ม');
+        if (safeHref(c.href)) { a.href = c.href; if (c.tgt === 1) { a.target = '_blank'; a.rel = 'noopener'; } }
+        a.style.cssText = 'width:100%;height:100%';
+        d.appendChild(a);
+      }
+      else if (c.type === 'text' || c.type === 'emoji') d.innerHTML = clean(c.t || '');
+      var o = { p: {}, attrs: [] };
+      applyStyleMap(d, o, c.s);
+      if (c.hide || c.hm || c.hd) {
+        if (EDIT && !VIEW) d.setAttribute('data-dk-ghost', '1');
+        else { if (c.hide) d.style.display = 'none'; if (c.hm) d.setAttribute('data-dk-hm', '1'); if (c.hd) d.setAttribute('data-dk-hd', '1'); }
+      }
+      blk.appendChild(d);
+    });
+  }
+  function depth(k) { return k.split('/').length; }
+  function render() {
+    applying = true; if (mo) mo.disconnect();
+    try {
+      restoreAll();
+      cur = mergeLayers(computeLayers());
+      Object.keys(cur.ov).forEach(function (k) { if (cur.ov[k].s && cur.ov[k].s.fontFamily) { var m = cur.ov[k].s.fontFamily.match(/'([^']+)'/); if (m) loadFont(m[1]); } });
+      applyGlobal(cur.g || {});
+      Object.keys(cur.ov).sort(function (a, b) { return depth(a) - depth(b); }).forEach(function (k) {
+        var el = resolve(k); if (el) applyEntry(el, cur.ov[k]);
+      });
+      renderCustom(cur.custom || []);
+    } catch (err) { console.error('[dk] render', err); }
+    applying = false;
+    if (mo) mo.observe(document.body, { childList: true, subtree: true });
+    if (EDIT) refreshSel();
+  }
+  var rt = null;
+  function schedule() { clearTimeout(rt); rt = setTimeout(function () { if (!busy) render(); }, 160); }
+
+  /* ---------------- โหลดดีไซน์ที่ใช้งานจริง ---------------- */
+  function parse(str) { try { var d = typeof str === 'string' ? JSON.parse(str) : str; if (d && d.base) return d; } catch (e) {} return null; }
+  function startLive() {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(CK) || 'null'); } catch (e) {}
+    if (c && c.design) { S.design = parse(c.design); offset = c.offset || 0; if (S.design) render(); }
+    if (!API) return;
+    function pull() {
+      fetch(API + '?action=get_index_design&slot=live&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r || r.status !== 'success') return;
+        if (r.serverTime) offset = r.serverTime - Date.now();
+        var str = r.design || '';
+        var d = str ? parse(str) : { v: 1, base: { ov: {}, custom: [], g: {} }, campaigns: [] };
+        if (!d) return;
+        try { localStorage.setItem(CK, JSON.stringify({ design: str ? d : null, offset: offset })); } catch (e) {}
+        var changed = JSON.stringify(S.design) !== JSON.stringify(d);
+        S.design = d; if (changed || !cur) render();
+      }).catch(function () {});
+    }
+    pull();
+    setInterval(function () { if (!busy) render(); }, 30000);      // ถึงเวลาเริ่ม/จบแคมเปญ → เปลี่ยนเองโดยไม่ต้องรีเฟรช
+    setInterval(pull, 120000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(); });
+  }
+
+  /* ======================================================================
+     โหมดแก้ไข (ทำงานเฉพาะเมื่อเปิดใน iframe ของหน้า admin)
+     ====================================================================== */
+  var ui, hov, selBox, tagEl, selEl = null, drag = null, editing = null;
+  function post(type, data) { try { parent.postMessage(Object.assign({ dk: type }, data || {}), location.origin); } catch (e) {} }
+  function pick(e) {
+    var list = document.elementsFromPoint(e.clientX, e.clientY);
+    for (var i = 0; i < list.length; i++) { var d = designable(list[i]); if (d) return d; }
+    return null;
+  }
+  function kOf(el) { return el.getAttribute && el.getAttribute('data-dk-c') ? 'c:' + el.getAttribute('data-dk-c') : keyOf(el); }
+  function rgbToCss(v) { return v; }
+  function info(el) {
+    var cs = getComputedStyle(el), r = el.getBoundingClientRect(), isC = !!el.getAttribute('data-dk-c');
+    var hasText = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+    var leaf = !el.querySelector('*:not(br)');
+    var ic = el.tagName === 'I' && /(^|\s)fa/.test(el.className) ? el.className.split(/\s+/).filter(function (c) { return /^fa(-[a-z0-9-]+|[srlbd])?$/.test(c); }).join(' ') : '';
+    var lab = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '');
+    var tx = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+    var ctype = null; if (isC) { var cc = (cur && cur.custom || []).filter(function (x) { return x.id === el.getAttribute('data-dk-c'); })[0]; ctype = cc ? cc.type : null; }
+    return {
+      key: kOf(el), custom: isC, ctype: ctype, tag: el.tagName.toLowerCase(), label: lab + (tx ? ' · “' + tx + '”' : ''),
+      leaf: leaf, hasText: hasText || (isC && ctype !== 'image' && ctype !== 'shape'), noText: !!NO_TEXT[el.id], plain: leaf ? (el.innerText || '') : '',
+      isImg: el.tagName === 'IMG', isLink: el.hasAttribute('href') || (isC && ctype === 'button'),
+      href: el.getAttribute('href') || (isC && el.firstChild && el.firstChild.getAttribute ? el.firstChild.getAttribute('href') || '' : ''),
+      src: el.getAttribute('src') || '', icon: ic,
+      hasParent: !!(el.parentElement && designable(el.parentElement) && designable(el.parentElement) !== el),
+      cs: {
+        color: cs.color, fontSize: parseFloat(cs.fontSize), fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle,
+        textDecoration: cs.textDecorationLine, lineHeight: cs.lineHeight, letterSpacing: cs.letterSpacing, textAlign: cs.textAlign,
+        backgroundColor: cs.backgroundColor, borderRadius: parseFloat(cs.borderTopLeftRadius) || 0, opacity: cs.opacity,
+        borderWidth: parseFloat(cs.borderTopWidth) || 0, borderColor: cs.borderTopColor, width: Math.round(r.width), height: Math.round(r.height),
+        paddingTop: parseFloat(cs.paddingTop) || 0
+      }
+    };
+  }
+  function place(box, el) {
+    if (!el || !el.isConnected) { box.style.display = 'none'; return; }
+    var r = el.getBoundingClientRect();
+    box.style.display = 'block';
+    box.style.left = r.left + 'px'; box.style.top = r.top + 'px'; box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
+  }
+  function select(el, quiet) {
+    selEl = el;
+    if (!el) { selBox.style.display = 'none'; if (!quiet) post('select', { info: null }); return; }
+    if (!quiet) post('select', { info: info(el) });
+  }
+  var lastRefresh = 0;
+  function refreshSel() {
+    if (!selEl) return;
+    var k = selEl.__dkKey; var el = k ? resolve(k) : null;
+    if (el) selEl = el; 
+    if (selEl && selEl.isConnected) { selEl.__dkKey = kOf(selEl); post('select', { info: info(selEl), refresh: true }); }
+  }
+  function loop() {
+    if (!VIEW) {
+      place(selBox, selEl);
+      if (selEl) { tagEl.textContent = selEl.tagName.toLowerCase() + (selEl.getAttribute('data-dk-c') ? ' (ที่เพิ่มเอง)' : ''); selBox.setAttribute('data-edit', editing ? '1' : '0'); }
+    } else { selBox.style.display = 'none'; hov.style.display = 'none'; }
+    requestAnimationFrame(loop);
+  }
+  function curEntry(key) { return (cur && cur.ov[key]) || {}; }
+  function curCustom(id) { return ((cur && cur.custom) || []).filter(function (c) { return c.id === id; })[0]; }
+  function sendPatch(el, patch) { post('patch', { key: kOf(el), custom: !!el.getAttribute('data-dk-c'), patch: patch }); }
+
+  function startDrag(e, mode, handle) {
+    var el = selEl; if (!el) return;
+    var isC = !!el.getAttribute('data-dk-c'), key = kOf(el), r = el.getBoundingClientRect();
+    var ent = isC ? (curCustom(el.getAttribute('data-dk-c')) || {}) : curEntry(key);
+    drag = { mode: mode, handle: handle, sx: e.clientX, sy: e.clientY, r: r, isC: isC, key: key, ent: ent, ox: +ent.x || 0, oy: +ent.y || 0, moved: false, o: save(el),
+      cx: r.left + r.width / 2, cy: r.top + r.height / 2, r0: +ent.r || 0 };
+    busy = true;
+  }
+  function onMove(e) {
+    if (VIEW) return;
+    if (drag) {
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, el = selEl;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+      drag.moved = true; e.preventDefault();
+      if (drag.mode === 'move') {
+        if (drag.isC) setP(el, drag.o, 'translate', dx + 'px ' + dy + 'px');
+        else setP(el, drag.o, 'translate', (drag.ox + dx) + 'px ' + (drag.oy + dy) + 'px');
+      } else if (drag.mode === 'rotate') {
+        var a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx) * 180 / Math.PI + 90;
+        if (e.shiftKey) a = Math.round(a / 15) * 15;
+        drag.rot = Math.round(a); setP(el, drag.o, 'rotate', drag.rot + 'deg');
+      } else if (drag.mode === 'resize') {
+        var h = drag.handle, w = drag.r.width, ht = drag.r.height, sx = 0, sy = 0;
+        if (h.indexOf('e') >= 0) w = drag.r.width + dx;
+        if (h.indexOf('w') >= 0) { w = drag.r.width - dx; sx = dx; }
+        if (h.indexOf('s') >= 0) ht = drag.r.height + dy;
+        if (h.indexOf('n') >= 0) { ht = drag.r.height - dy; sy = dy; }
+        if (e.shiftKey && h.length === 2) { var ratio = drag.r.width / drag.r.height; ht = w / ratio; if (h.indexOf('n') >= 0) sy = drag.r.height - ht; }
+        w = Math.max(12, Math.round(w)); ht = Math.max(12, Math.round(ht));
+        drag.nw = w; drag.nh = ht; drag.sx2 = sx; drag.sy2 = sy;
+        setP(el, drag.o, 'width', w + 'px'); setP(el, drag.o, 'max-width', 'none');
+        if (h.length === 2 || h === 's' || h === 'n') { setP(el, drag.o, 'height', ht + 'px'); setP(el, drag.o, 'min-height', '0'); }
+        if (!drag.isC && (sx || sy)) setP(el, drag.o, 'translate', (drag.ox + sx) + 'px ' + (drag.oy + sy) + 'px');
+        else if (drag.isC && (sx || sy)) setP(el, drag.o, 'translate', sx + 'px ' + sy + 'px');
+      }
+      return;
+    }
+    var d = pick(e);
+    if (d && d !== selEl) place(hov, d); else hov.style.display = 'none';
+  }
+  function onUp(e) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    var el = selEl; busy = false;
+    if (!d.moved) return;
+    e.preventDefault();
+    var patch = {};
+    if (d.mode === 'rotate') patch.r = d.rot;
+    else {
+      var rect = el.getBoundingClientRect();
+      if (d.isC) {
+        // หาบล็อก (ส่วนของหน้า) ที่อยู่ใต้ตำแหน่งสุดท้าย แล้วคำนวณพิกัดใหม่
+        el.style.translate = ''; var o = d.o; delete o.p['translate'];
+        var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, blk = null;
+        el.style.display = 'none';
+        var list = document.elementsFromPoint(cx, cy);
+        el.style.display = '';
+        for (var i = 0; i < list.length; i++) { var b = list[i].closest('body > header, body > section, body > footer'); if (b) { blk = b; break; } }
+        if (!blk) blk = el.parentElement;
+        var br = blk.getBoundingClientRect();
+        var ul = cx - el.offsetWidth / 2, ut = cy - el.offsetHeight / 2;
+        patch.blk = keyOf(blk); patch.x = +(((ul - br.left) / br.width) * 100).toFixed(2); patch.y = Math.round(ut - br.top);
+        if (d.mode === 'resize') { patch.w = d.nw; if (d.handle.length === 2 || /[sn]/.test(d.handle)) patch.h = d.nh; }
+      } else {
+        if (d.mode === 'move') { var m = (el.style.translate || '').match(/(-?[\d.]+)px\s+(-?[\d.]+)px/); patch.x = m ? Math.round(+m[1]) : 0; patch.y = m ? Math.round(+m[2]) : 0; }
+        else if (d.mode === 'resize') {
+          patch.w = d.nw; if (d.handle.length === 2 || /[sn]/.test(d.handle)) patch.h = d.nh;
+          if (d.sx2 || d.sy2) { patch.x = Math.round(d.ox + (d.sx2 || 0)); patch.y = Math.round(d.oy + (d.sy2 || 0)); }
+        }
+      }
+    }
+    sendPatch(el, patch);
+  }
+  function onDown(e) {
+    if (VIEW || e.button !== 0) return;
+    if (editing && editing.contains(e.target)) return;
+    var h = e.target.closest && e.target.closest('.dk-sel i');
+    if (h) { e.preventDefault(); e.stopPropagation(); startDrag(e, h.classList.contains('dk-rot') ? 'rotate' : 'resize', h.getAttribute('data-h')); return; }
+    if (editing) finishEdit();
+    var el = pick(e); if (!el) return;
+    e.preventDefault(); e.stopPropagation();
+    if (el !== selEl) { el.__dkKey = kOf(el); select(el); }
+    startDrag(e, 'move');
+  }
+  function onClick(e) {
+    if (e.target.closest && e.target.closest('#dkUI')) return;
+    if (editing && editing.contains(e.target)) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (EDIT && (VIEW ? a && !/^#/.test(a.getAttribute('href') || '') : true)) { e.preventDefault(); e.stopPropagation(); }
+  }
+  function startEdit(el) {
+    if (!el || NO_TEXT[el.id]) return;
+    var isC = !!el.getAttribute('data-dk-c'), target = el;
+    if (isC) { var cc = curCustom(el.getAttribute('data-dk-c')); if (!cc || cc.type === 'image' || cc.type === 'shape') return; if (cc.type === 'button') target = el.firstChild; }
+    if (!isC && !Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }) && el.querySelector('*:not(br)')) return;
+    var o = save(isC ? el : el); if (!isC && o.h === null) o.h = el.innerHTML;
+    editing = target; busy = true;
+    target.setAttribute('contenteditable', 'true'); target.focus();
+    var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(target); sel.removeAllRanges(); sel.addRange(rg);
+    target.addEventListener('keydown', editKey);
+  }
+  function editKey(e) { if (e.key === 'Escape') { e.preventDefault(); finishEdit(); } e.stopPropagation(); }
+  function finishEdit() {
+    if (!editing) return;
+    var t = editing; editing = null; t.removeEventListener('keydown', editKey);
+    t.removeAttribute('contenteditable');
+    var holder = t.closest('.dk-c') || t;
+    var html = clean(t.innerHTML);
+    busy = false;
+    sendPatch(holder, { t: html });
+  }
+  function onDbl(e) {
+    if (VIEW) return;
+    var el = pick(e); if (!el) return;
+    e.preventDefault(); e.stopPropagation();
+    if (el !== selEl) { el.__dkKey = kOf(el); select(el); }
+    startEdit(el);
+  }
+  function onKey(e) {
+    if (VIEW || editing) return;
+    var k = e.key, ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && /^[zyds]$/i.test(k)) { e.preventDefault(); post('key', { k: k.toLowerCase(), shift: e.shiftKey }); return; }
+    if (!selEl) return;
+    if (/^Arrow/.test(k)) {
+      e.preventDefault(); var st = e.shiftKey ? 10 : 1, dx = k === 'ArrowLeft' ? -st : k === 'ArrowRight' ? st : 0, dy = k === 'ArrowUp' ? -st : k === 'ArrowDown' ? st : 0;
+      var isC = !!selEl.getAttribute('data-dk-c'), ent = isC ? (curCustom(selEl.getAttribute('data-dk-c')) || {}) : curEntry(kOf(selEl));
+      if (isC) { var blk = selEl.parentElement.getBoundingClientRect(); sendPatch(selEl, { x: +((+ent.x || 0) + dx / blk.width * 100).toFixed(2), y: (+ent.y || 0) + dy }); }
+      else sendPatch(selEl, { x: (+ent.x || 0) + dx, y: (+ent.y || 0) + dy });
+    } else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); post('key', { k: 'del' }); }
+    else if (k === 'Escape') { select(null); }
+  }
+  function buildUI() {
+    document.body.classList.add('dk-edit');
+    ui = document.createElement('div'); ui.id = 'dkUI';
+    hov = document.createElement('div'); hov.className = 'dk-hov';
+    selBox = document.createElement('div'); selBox.className = 'dk-sel';
+    tagEl = document.createElement('div'); tagEl.className = 'dk-tag'; selBox.appendChild(tagEl);
+    ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach(function (h) {
+      var i = document.createElement('i'); i.setAttribute('data-h', h);
+      var pos = { nw: 'left:-7px;top:-7px;cursor:nwse-resize', n: 'left:50%;top:-7px;margin-left:-6px;cursor:ns-resize', ne: 'right:-7px;top:-7px;cursor:nesw-resize', e: 'right:-7px;top:50%;margin-top:-6px;cursor:ew-resize', se: 'right:-7px;bottom:-7px;cursor:nwse-resize', s: 'left:50%;bottom:-7px;margin-left:-6px;cursor:ns-resize', sw: 'left:-7px;bottom:-7px;cursor:nesw-resize', w: 'left:-7px;top:50%;margin-top:-6px;cursor:ew-resize' };
+      i.style.cssText = pos[h]; selBox.appendChild(i);
+    });
+    var rot = document.createElement('i'); rot.className = 'dk-rot'; selBox.appendChild(rot);
+    ui.appendChild(hov); ui.appendChild(selBox); document.body.appendChild(ui);
+    document.addEventListener('mousemove', onMove, true);
+    document.addEventListener('mouseup', onUp, true);
+    document.addEventListener('mousedown', onDown, true);
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('dblclick', onDbl, true);
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('submit', function (e) { e.preventDefault(); }, true);
+    requestAnimationFrame(loop);
+  }
+  function selectByKey(key, scroll) {
+    var el = resolve(key); if (!el) return;
+    el.__dkKey = key; select(el);
+    if (scroll) { var r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+  function onMsg(e) {
+    if (e.origin !== location.origin || !e.data || !e.data.dk) return;
+    var m = e.data;
+    if (m.dk === 'config') {
+      S.design = parse(m.design) || S.design; S.target = m.target || 'base';
+      if (m.sim !== undefined) S.sim = m.sim;
+      busy = false; if (editing) return; render();
+    } else if (m.dk === 'mode') { VIEW = !!m.view; document.body.classList.toggle('dk-view', VIEW); if (m.sim !== undefined) S.sim = m.sim; if (VIEW) select(null, true); render(); }
+    else if (m.dk === 'select') selectByKey(m.key, true);
+    else if (m.dk === 'parent') { if (selEl) { var p = designable(selEl.parentElement); if (p) { p.__dkKey = kOf(p); select(p); } } }
+    else if (m.dk === 'child') { if (selEl) { var c = Array.prototype.filter.call(selEl.children, function (x) { return designable(x); })[0]; if (c) { var d = designable(c); d.__dkKey = kOf(d); select(d); } } }
+    else if (m.dk === 'edittext') { if (selEl) startEdit(selEl); }
+    else if (m.dk === 'ui') {
+      try {
+        if (m.what === 'sidebar') { closeNewsDrawer(); openSidebar(); }
+        else if (m.what === 'news') { closeSidebar(); openNewsDrawer(); }
+        else if (m.what === 'mobilemenu') { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+        else { closeSidebar(); closeNewsDrawer(); closeNewsPopup(); document.getElementById('mobileMenu').classList.add('hidden'); }
+      } catch (er) {}
+    }
+    else if (m.dk === 'add') {
+      var vy = innerHeight / 2, blk = null, list = document.elementsFromPoint(innerWidth / 2, vy);
+      for (var i = 0; i < list.length; i++) { var b = list[i].closest('body > header, body > section, body > footer'); if (b) { blk = b; break; } }
+      if (!blk) blk = document.querySelector('body > section');
+      var br = blk.getBoundingClientRect();
+      post('addCustom', { blk: keyOf(blk), x: 38, y: Math.max(20, Math.round(vy - br.top - 30)), type: m.type, extra: m.extra || {} });
+    }
+    else if (m.dk === 'scrollTop') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------------- เริ่มทำงาน ---------------- */
+  function init() {
+    injectCss();
+    mo = new MutationObserver(function () { if (!applying) schedule(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    if (EDIT) {
+      buildUI();
+      window.addEventListener('message', onMsg);
+      post('ready');
+    } else startLive();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
 </script>
 </body>
 </html>
