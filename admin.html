@@ -430,10 +430,18 @@
                             <span>ร้านธีม (Theme Store)</span>
 
                         </button>
+                        <button onclick="switchTab('indexdesign')" id="nav-indexdesign" class="nav-btn flex items-center space-x-3 w-full px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-navy-700 hover:text-white transition-all">
+                            <i class="fa-solid fa-wand-magic-sparkles text-base w-5 text-center"></i>
+                            <span>ออกแบบหน้า Index</span>
+                        </button>
                         <button onclick="switchTab('sitestatus')" id="nav-sitestatus" class="nav-btn flex items-center space-x-3 w-full px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-navy-700 hover:text-white transition-all">
                             <i class="fa-solid fa-power-off text-base w-5 text-center"></i>
                             <span>เปิด / ปิดการใช้งานเว็บไซต์</span>
                             <span id="ssNavDot" class="hidden ml-auto w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                        </button>
+                        <button onclick="switchTab('files')" id="nav-files" class="nav-btn flex items-center space-x-3 w-full px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-300 hover:bg-navy-700 hover:text-white transition-all">
+                            <i class="fa-solid fa-folder-open text-base w-5 text-center"></i>
+                            <span>ทางลัดไฟล์ & เอกสาร</span>
                         </button>
                     </nav>
                 </div>
@@ -955,6 +963,156 @@
                 </div>
             </div>
 
+            <!-- ================= SECTION: ออกแบบหน้า Index (Index Designer) ================= -->
+            <div id="section-indexdesign" class="hidden space-y-4">
+                <style>
+                    .dk-in{width:100%;padding:6px 8px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#f1f5f9;font-size:12px}
+                    .dk-in:focus{outline:none;border-color:#f59e0b}
+                    .dk-col{width:38px;height:30px;padding:0;border:1px solid #334155;border-radius:8px;background:#1e293b;cursor:pointer}
+                    .dk-b{padding:6px 10px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:12px;font-weight:500;line-height:1.3;transition:.15s}
+                    .dk-b:hover:not(:disabled){background:#334155}.dk-b:disabled{opacity:.4;cursor:not-allowed}
+                    .dk-b.on{background:#f59e0b;border-color:#f59e0b;color:#0b132b;font-weight:700}
+                    .dk-l{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
+                    .dk-sec{border:1px solid #334155;border-radius:12px;background:rgba(15,23,42,.45)}
+                    .dk-sec>summary{cursor:pointer;padding:8px 10px;font-size:12px;font-weight:700;color:#fbbf24;list-style:none}
+                    .dk-sec>summary::-webkit-details-marker{display:none}
+                    .dk-secb{padding:4px 10px 10px;display:flex;flex-direction:column;gap:8px}
+                    #dkStageWrap{background:repeating-conic-gradient(#0f172a 0% 25%,#111c33 0% 50%) 0 0/20px 20px}
+                </style>
+                <div class="navy-card p-4 rounded-2xl border border-slate-700 shadow-xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> ออกแบบหน้า Index (ลากวาง • แคมเปญตามฤดูกาล)</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">แก้ได้ทั้งข้อความ สี ฟอนต์ ขนาด ตำแหน่ง • <b>บันทึก</b> = เก็บร่าง • <b>นำไปใช้งาน</b> = เปลี่ยนหน้า index จริง (ฟังก์ชันเหมือนเดิมทุกอย่าง) • ไม่ได้ออกแบบ = เหมือนต้นฉบับ</p>
+                        </div>
+                        <div id="dkStatus" class="px-3 py-1.5 rounded-xl text-xs font-semibold border bg-slate-700/60 text-slate-300 border-slate-600">กำลังโหลด...</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="dkTarget" class="dk-in" style="width:auto;min-width:200px;font-weight:700" onchange="dkSetTarget(this.value)"></select>
+                        <button id="dkUndo" class="dk-b" onclick="dkUndo()" title="ย้อนกลับ (Ctrl+Z)" disabled><i class="fa-solid fa-rotate-left"></i></button>
+                        <button id="dkRedo" class="dk-b" onclick="dkRedo()" title="ทำซ้ำ (Ctrl+Y)" disabled><i class="fa-solid fa-rotate-right"></i></button>
+                        <select id="dkAs" class="dk-in" style="width:auto" title="มุมมองผู้ใช้ในตัวอย่าง (บางส่วนของหน้า เช่น ปุ่มเข้าสู่ระบบ จะต่างกันตามสถานะล็อกอิน)" onchange="dkSetAs(this.value)"><option value="guest">👤 มุมมอง: ผู้เยี่ยมชม</option><option value="teacher">🧑‍🏫 มุมมอง: ครู</option><option value="student">🎓 มุมมอง: นักเรียน</option></select>
+                        <span class="w-px h-6 bg-slate-700"></span>
+                        <button class="dk-b on" data-dkdev="desktop" onclick="dkSetDevice('desktop')"><i class="fa-solid fa-desktop"></i> คอม</button>
+                        <button class="dk-b" data-dkdev="tablet" onclick="dkSetDevice('tablet')"><i class="fa-solid fa-tablet-screen-button"></i> แท็บเล็ต</button>
+                        <button class="dk-b" data-dkdev="mobile" onclick="dkSetDevice('mobile')"><i class="fa-solid fa-mobile-screen"></i> มือถือ</button>
+                        <span id="dkScale" class="text-[11px] text-slate-500"></span>
+                        <span class="w-px h-6 bg-slate-700"></span>
+                        <button id="dkViewBtn" class="dk-b" onclick="dkToggleView()">👁 ดูตัวอย่างเหมือนจริง</button>
+                        <div class="flex items-center gap-1"><input type="datetime-local" id="dkSimAt" class="dk-in" style="width:auto" title="จำลองวัน-เวลา เพื่อดูว่าแคมเปญไหนจะขึ้น"><button class="dk-b" onclick="dkSimulate()">📅 จำลองวันที่</button></div>
+                        <div class="flex-1"></div>
+                        <button class="dk-b" onclick="dkExport()" title="สำรองเป็นไฟล์"><i class="fa-solid fa-download"></i></button>
+                        <button class="dk-b" onclick="dkImport()" title="นำเข้าไฟล์"><i class="fa-solid fa-upload"></i></button>
+                        <button id="dkRollback" class="dk-b" onclick="dkRollback()" disabled><i class="fa-solid fa-clock-rotate-left"></i> ย้อนเวอร์ชัน</button>
+                        <button id="dkResetBtn" class="dk-b" onclick="dkReset()" title="รีเซ็ตกลับไปเป็นแบบเดิม (ย้อนกลับได้ด้วย Ctrl+Z)" style="border-color:rgba(244,63,94,.55);color:#fda4af"><i class="fa-solid fa-arrows-rotate"></i> รีเซ็ต</button>
+                        <button id="dkSaveBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-900 text-xs font-bold" onclick="dkSave()"><i class="fa-solid fa-floppy-disk"></i> บันทึก</button>
+                        <button id="dkPubBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 text-xs font-bold" onclick="dkPublish()"><i class="fa-solid fa-rocket"></i> นำไปใช้งาน</button>
+                    </div>
+                    <div id="dkLayerNote" class="hidden text-xs rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 px-3 py-2"></div>
+                    <div id="dkSimNote" class="hidden text-xs rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-200 px-3 py-2">👁 โหมดดูตัวอย่าง: คลิกเลือก/ลากไม่ได้ — กด “กลับไปแก้ไข” เพื่อออกแบบต่อ</div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-[270px_minmax(0,1fr)_320px] gap-4 items-start">
+                    <div id="dkLeft" class="navy-card rounded-2xl border border-slate-700 shadow-xl overflow-y-auto" style="max-height:82vh"></div>
+                    <div class="navy-card rounded-2xl border border-slate-700 shadow-xl p-2">
+                        <div class="flex flex-wrap items-center gap-2 px-1 pb-2">
+                            <button class="dk-b" onclick="dkZoomBy(-0.1)" title="ซูมออก"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <input id="dkZoomRange" type="range" min="25" max="200" step="5" value="100" style="width:150px;accent-color:#f59e0b" oninput="dkZoomSet(this.value/100)" title="ลากเพื่อซูม">
+                            <button class="dk-b" onclick="dkZoomBy(0.1)" title="ซูมเข้า"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                            <span id="dkZoomLbl" class="text-xs font-bold text-amber-300 text-center" style="min-width:44px">100%</span>
+                            <button id="dkZoomFitBtn" class="dk-b on" onclick="dkZoomFit()" title="ย่อให้พอดีความกว้างช่องแสดงผล"><i class="fa-solid fa-expand"></i> พอดีจอ</button>
+                            <button class="dk-b" onclick="dkZoomSet(1)" title="ขนาดจริง 100%">100%</button>
+                            <span class="text-[10px] text-slate-500 ml-auto">กด Ctrl + ล้อเมาส์ เพื่อซูม</span>
+                        </div>
+                        <div id="dkStageWrap" class="rounded-xl overflow-auto flex" style="max-height:82vh">
+                            <div id="dkHolder" style="position:relative;flex:none;margin:0 auto">
+                                <iframe id="dkFrame" title="ตัวอย่างหน้า index" style="border:0;background:#fff;position:absolute;left:0;top:0" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dkPanel" class="navy-card rounded-2xl border border-slate-700 shadow-xl overflow-y-auto" style="max-height:82vh"></div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: ทางลัดไฟล์ & เอกสาร ================= -->
+            <div id="section-files" class="hidden space-y-6">
+                <div class="navy-card p-6 rounded-2xl border border-slate-700 shadow-xl space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-folder-open text-amber-400 mr-2"></i>ทางลัดไฟล์ & เอกสาร</h3>
+                            <p class="text-xs text-slate-400 mt-1">เก็บลิงก์/รูปภาพที่ส่งไปแล้วไว้ในชีตสำรองไฟล์ (Google Sheet ใหม่) หาง่าย กดเปิดได้จากหน้านี้ทันที — ดัชนีชีตบันทึกที่ชีต Admin คอลัมน์ AL เป็นต้นไป (AL รหัส • AM ชื่อ • AN Sheet ID • AO ลิงก์ • AP สร้างเมื่อ • AQ สถานะ • AR ย้ายถังขยะเมื่อ • AS สร้างโดย)</p>
+                        </div>
+                        <div id="flStatus" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700/60 text-slate-300 border border-slate-600">กำลังโหลด...</div>
+                    </div>
+
+                    <!-- เลือก / สร้าง / ลบ ชีตสำรองไฟล์ -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="rounded-xl border border-slate-700 bg-navy-800/60 p-4 space-y-3">
+                            <label class="block text-xs font-medium text-slate-300">ชีตสำรองไฟล์ที่ใช้งาน</label>
+                            <select id="flSelect" onchange="flPick(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-700 border border-slate-700 text-sm text-slate-100"></select>
+                            <div class="flex flex-wrap gap-2">
+                                <a id="flOpenSheet" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold border border-emerald-500/30"><i class="fa-solid fa-table mr-1.5"></i>เปิด Google Sheet</a>
+                                <button type="button" id="flTrashBtn" onclick="flTrashCurrent()" class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold border border-rose-500/30"><i class="fa-solid fa-trash mr-1.5"></i>ลบชีตนี้ (ย้ายถังขยะ)</button>
+                                <button type="button" onclick="flLoad()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-medium"><i class="fa-solid fa-rotate mr-1"></i>รีเฟรช</button>
+                            </div>
+                        </div>
+                        <div class="rounded-xl border border-slate-700 bg-navy-800/60 p-4 space-y-3">
+                            <label class="block text-xs font-medium text-slate-300">สร้างชีตสำรองไฟล์ใหม่</label>
+                            <input id="flNewName" type="text" maxlength="80" placeholder="ตั้งชื่อ เช่น เอกสารส่งโรงเรียนปี 2569 (ไม่ใส่ก็ได้)" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-700 border border-slate-700 text-sm text-slate-100">
+                            <button type="button" id="flCreateBtn" onclick="flCreate()" class="gold-gradient hover:opacity-90 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs"><i class="fa-solid fa-plus mr-1.5"></i>สร้างการสำรองไฟล์ (สร้าง Google Sheet ใหม่)</button>
+                            <p class="text-[11px] text-slate-500">ลบแล้วสร้างใหม่ได้เสมอ — ลบเป็นถังขยะก่อน กู้คืนได้ หรือลบถาวรเพื่อล้างทิ้งทั้งชีตและรูป</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- เพิ่มทางลัด -->
+                <div id="flAddCard" class="navy-card p-6 rounded-2xl border border-slate-700 shadow-xl space-y-4">
+                    <h3 class="text-base font-bold text-white"><i class="fa-solid fa-circle-plus text-amber-400 mr-2"></i>เพิ่มทางลัด / เอกสาร</h3>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">รายละเอียด (ส่งอะไรไป / ส่งให้ใคร) <span class="text-rose-500">*</span></label>
+                        <textarea id="flDesc" rows="2" maxlength="500" placeholder="เช่น ส่งใบสมัครเข้าร่วมประกวดนวัตกรรมให้ สพฐ. วันที่ 5 ธ.ค." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-700 border border-slate-700 text-sm text-slate-100"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 max-w-md">
+                        <label class="fl-kind flex items-center gap-2 p-3 rounded-xl bg-navy-700 border border-slate-700 cursor-pointer">
+                            <input type="radio" name="flKind" value="link" checked class="accent-amber-500" onchange="flSetKind('link')">
+                            <span class="text-sm text-slate-100"><i class="fa-solid fa-link text-sky-400 mr-1.5"></i>ลิงก์</span>
+                        </label>
+                        <label class="fl-kind flex items-center gap-2 p-3 rounded-xl bg-navy-700 border border-slate-700 cursor-pointer">
+                            <input type="radio" name="flKind" value="image" class="accent-amber-500" onchange="flSetKind('image')">
+                            <span class="text-sm text-slate-100"><i class="fa-solid fa-image text-emerald-400 mr-1.5"></i>รูปภาพ</span>
+                        </label>
+                    </div>
+                    <div id="flLinkBox">
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">ลิงก์ (Google Drive / Docs / เว็บไซต์ ฯลฯ) <span class="text-rose-500">*</span></label>
+                        <input id="flUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-700 border border-slate-700 text-sm text-slate-100">
+                    </div>
+                    <div id="flImageBox" class="hidden">
+                        <label class="block text-xs font-medium text-slate-300 mb-1.5">เลือกรูปภาพ (เลือกได้หลายรูป — แต่ละรูปจะเป็น 1 ทางลัด ใช้รายละเอียดเดียวกัน) <span class="text-rose-500">*</span></label>
+                        <input id="flFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="w-full px-3 py-2 rounded-xl bg-navy-700 border border-slate-700 text-xs text-slate-300">
+                        <p class="text-[11px] text-slate-500 mt-1.5">รองรับ PNG / JPG / WEBP / GIF — ระบบย่อรูปใหญ่ให้อัตโนมัติ และเก็บไฟล์ใน Google Drive (ตั้งเป็น "ทุกคนที่มีลิงก์ดูได้" เพื่อให้แสดงในหน้านี้)</p>
+                    </div>
+                    <div id="flAddStatus" class="hidden text-xs rounded-xl bg-navy-800/70 border border-slate-700 p-3 text-slate-300"></div>
+                    <div class="flex justify-end">
+                        <button type="button" id="flAddBtn" onclick="flAdd()" class="gold-gradient hover:opacity-90 text-slate-950 font-bold px-6 py-2.5 rounded-xl text-xs"><i class="fa-solid fa-floppy-disk mr-1.5"></i>เพิ่มลงชีตสำรอง</button>
+                    </div>
+                </div>
+
+                <!-- รายการทางลัด -->
+                <div class="navy-card p-6 rounded-2xl border border-slate-700 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
+                        <h3 class="text-base font-bold text-white">ทางลัดที่เก็บไว้ <span id="flCount" class="text-slate-400 font-normal text-xs"></span></h3>
+                        <input id="flSearch" type="text" oninput="flRenderItems()" placeholder="ค้นหารายละเอียด / ลิงก์..." class="px-3.5 py-2 rounded-xl bg-navy-700 border border-slate-700 text-xs text-slate-100 w-full sm:w-64">
+                    </div>
+                    <div id="flList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- ถังขยะ -->
+                <div id="flTrashCard" class="hidden navy-card p-6 rounded-2xl border border-slate-700 shadow-xl space-y-3">
+                    <h3 class="text-base font-bold text-white"><i class="fa-solid fa-trash-can text-rose-400 mr-2"></i>ถังขยะชีตสำรองไฟล์</h3>
+                    <div id="flTrashList" class="space-y-2"></div>
+                </div>
+            </div>
+
             <div id="section-settings" class="hidden space-y-6">
                 <div class="navy-card p-6 rounded-2xl border border-slate-700">
                     <h3 class="text-lg font-bold text-white mb-4">ตั้งค่าระบบ</h3>
@@ -1006,7 +1164,7 @@
           return result;
         }
 
-        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxePHdMjeVd0mzRc7ZtHZ5jPfFPyWjI3IMCJ6LeMCRy4eTfCP6fV7ZsD8az2tdkMZrg/exec";
+        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhVUdoQ3qEEdraLTSvMSI0vU_3OGB7F_DrdaTNzvIHbyLS62OVPZE0ePQlxpd7vmJf/exec";
 
         let globalSchoolList = [];
         let globalAnnouncementList = [];
@@ -1024,7 +1182,7 @@
         ];
 
         function switchTab(tabName) {
-            const tabs = ['dashboard', 'data', 'announcements', 'update', 'themes', 'popups', 'sitestatus', 'settings'];
+            const tabs = ['dashboard', 'data', 'announcements', 'update', 'themes', 'popups', 'sitestatus', 'indexdesign', 'files', 'settings'];
             tabs.forEach(t => {
                 const sec = document.getElementById(`section-${t}`);
                 const btn = document.getElementById(`nav-${t}`);
@@ -1058,8 +1216,12 @@
             } else if (tabName === 'themes') {
                 initThemeForm();
                 fetchThemesFromSheet();
+            } else if (tabName === 'indexdesign') {
+                dkOpen();
             } else if (tabName === 'sitestatus') {
                 ssLoad();
+            } else if (tabName === 'files') {
+                flLoad();
             } else if (tabName === 'update') {
                 fetchGuidesFromSheet();
                 if (document.getElementById('guideVideoRows').children.length === 0) addGuideVideoRow();
@@ -1940,7 +2102,7 @@
             krub: ['Krub', 'Krub', 'Krub:wght@400;600;700'],
             pridi: ['Pridi (มีหัว)', 'Pridi', 'Pridi:wght@400;600;700']
         };
-        const THEME_SEL_PV = { page: '', nav: '.pv-nav', card: '.pv-card', side: '.pv-side', main: '.pv-main', btn: '.pv-btn', modal: '.pv-modal', mtitle: '.pv-mh', backdrop: '.pv-backdrop', input: '.pv-input', drop: '.pv-drop', tile: '.pv-tile', title: '.pv-main h2, .pv-mh', navTitle: '.pv-navtitle', user: '.pv-userinfo', userLabel: '.pv-userinfo strong', userVal: '.pv-userinfo span', home: '.pv-home', menu: '.pv-menu', sideHead: '.pv-side-h', sub: '.pv-sub', lnk: '.pv-clink', lbl: '.pv-lbl' };
+        const THEME_SEL_PV = { page: '', nav: '.pv-nav', card: '.pv-card', side: '.pv-side', main: '.pv-main', btn: '.pv-btn', modal: '.pv-modal', mtitle: '.pv-mh', backdrop: '.pv-backdrop', input: '.pv-input', drop: '.pv-drop', tile: '.pv-tile', title: '.pv-main h2, .pv-mh', navTitle: '.pv-navtitle', user: '.pv-userinfo', userLabel: '.pv-userinfo strong', userVal: '.pv-userinfo span', home: '.pv-home', menu: '.pv-menu', sideHead: '.pv-side-h', sub: '.pv-sub', lnk: '.pv-clink', lbl: '.pv-lbl', el: {navBtn: '.pv-nav .pv-btn, .pv-home, .pv-menu', navUser: '.pv-userinfo, .pv-nav-r', sideHead: '.pv-side-h', sideItem: '.pv-side-i', cover: '.pv-cover', subject: '.pv-sub', ctitle: '.pv-card > b', cdesc: '.pv-card > .pv-muted', clink: '.pv-clink', cbtn: '.pv-card .pv-btn', cdanger: '.pv-red, .pv-warnb', badge: '.pv-badge, .pv-ok, .pv-warn', fab: '.pv-fab', mhead: '.pv-mh', mfoot: '.pv-foot .pv-btn, .pv-dlgrow .pv-btn', flabel: '.pv-lbl, .pv-lbl2', finput: '.pv-input', tab: '.pv-tile, .pv-chip', drop: '.pv-drop', stat: '.pv-stat', task: '.pv-task', note: '.pv-note, .pv-status', muted: '.pv-main .pv-lead, .pv-tsub', trash: '.pv-trash', dlgText: '.pv-dlgp', h2: '.pv-main h2', band: '.pv-sbar, .pv-pills'} };
         const EMO_PALETTE = ['🌸', '⭐', '❤️', '💖', '🚀', '🐱', '🐶', '🐰', '🐻', '🍃', '❄️', '🎓', '📚', '🌈', '🔥', '👑', '🎵', '✨', '🦋', '🍓', '🍰', '🌙', '☁️', '🎀', '🧸', '🍀', '🎈', '🌻', '🫧', '🪐', '🎮', '🎉'];
         const POS_LIST = ['tl', 'tc', 'tr', 'ml', '', 'mr', 'bl', 'bc', 'br'];
         const POS_NAME = { tl: 'มุมซ้ายบน', tc: 'กลางบน', tr: 'มุมขวาบน', ml: 'กลางซ้าย', mr: 'กลางขวา', bl: 'มุมซ้ายล่าง', bc: 'กลางล่าง', br: 'มุมขวาล่าง' };
@@ -1953,6 +2115,7 @@
            (คัดลอกบล็อกนี้ทั้งก้อน START…END ไปวางแทนเอนจินเดิมในหน้าครู/นักเรียนได้เลย)
            เพิ่มใหม่: ความโปร่งใสกล่อง • สีตัวอักษรแยกส่วน • วิดีโอ • สติกเกอร์ปรับละเอียด • ไล่สี 3 สี/วงกลม • เงาตัวอักษร
            ================================================================================ */
+        const THEME_EL_KEYS = ["navBtn", "navUser", "sideHead", "sideItem", "cover", "subject", "ctitle", "cdesc", "clink", "cbtn", "cdanger", "badge", "fab", "mhead", "mfoot", "flabel", "finput", "tab", "drop", "stat", "task", "note", "muted", "trash", "dlgText", "h2", "band"];
         function thNum(v, a, b, d) { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : d; }
         function thImg(u) {
             u = String(u || '').trim();
@@ -1999,6 +2162,19 @@
                 /* ตัวอักษร / เคอร์เซอร์ */
                 font: inl(c.font, Object.keys(THEME_FONTS), ''), titleFont: inl(c.titleFont, Object.keys(THEME_FONTS), ''),
                 titleFx: inl(c.titleFx, ['gradient', 'shadow', 'glow', 'outline', 'rainbow'], ''),
+                cursorImg: thImg(c.cursorImg), cursorSize: thNum(c.cursorSize, 16, 128, 32), cursorHot: inl(c.cursorHot, ['tl', 'c'], 'tl'),
+                el: (function () {
+                    const r = {}, src = (c.el && typeof c.el === 'object') ? c.el : {}, NR = { bgA: [0, 100], bw: [0, 12], rad: [0, 80], fs: [8, 72], ls: [-3, 14], op: [0, 100] };
+                    THEME_EL_KEYS.forEach(function (k) {
+                        const e = src[k]; if (!e || typeof e !== 'object') return; const x = {};
+                        ['color', 'bg', 'bc'].forEach(function (p) { const h = hex0(e[p]); if (h) x[p] = h; });
+                        Object.keys(NR).forEach(function (p) { if (e[p] !== undefined && e[p] !== null && e[p] !== '' && isFinite(Number(e[p]))) x[p] = thNum(e[p], NR[p][0], NR[p][1], NR[p][0]); });
+                        const fw = inl(String(e.fw || ''), ['400', '500', '600', '700', '800', '900'], ''); if (fw) x.fw = fw;
+                        const sh = inl(e.sh, ['none', 'soft', 'strong', 'glow'], ''); if (sh) x.sh = sh;
+                        if (Object.keys(x).length) r[k] = x;
+                    });
+                    return r;
+                })(),
                 cursor: emo(c.cursor, 4), scrollTheme: bool(c.scrollTheme, 0),
                 /* พื้นหลัง */
                 bgGrad: hex0(c.bgGrad), bgAngle: thNum(c.bgAngle, 0, 360, 160), bgGrad2: hex0(c.bgGrad2), bgGradType: inl(c.bgGradType, ['radial'], ''),
@@ -2222,7 +2398,8 @@
             }
             if (c.scrollTheme) css += scope + ' *{scrollbar-color:' + acc + ' ' + _rgba(c.bg, 0.4) + ';scrollbar-width:thin;}\n' + scope + ' ::-webkit-scrollbar{width:10px;height:10px;}\n' + scope + ' ::-webkit-scrollbar-thumb{background:' + acc + ';border-radius:99px;border:2px solid transparent;background-clip:padding-box;}\n' + scope + ' ::-webkit-scrollbar-track{background:' + _rgba(c.bg, 0.35) + ';}\n';
             css += scope + ' ::selection{background:' + acc + ';color:' + v['--on-accent'] + ';}\n';
-            if (c.cursor) {
+            _thxCursor(scope, c);
+            if (c.cursor && !c.cursorImg) {
                 const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text x='2' y='26' font-size='24'>" + c.cursor + "</text></svg>";
                 css += scope + ',' + sel('*') + '{cursor:url("data:image/svg+xml,' + encodeURIComponent(svg) + '") 4 4,auto !important;}\n';
             }
@@ -2434,6 +2611,24 @@
                 '@keyframes thxZoom{0%{transform:scale(1.5);opacity:0}100%{transform:scale(1);opacity:1}}\n' +
                 '@keyframes thxFlip{0%{transform:perspective(900px) rotateX(-80deg);opacity:0}100%{transform:perspective(900px) rotateX(0);opacity:1}}\n' +
                 '@media (prefers-reduced-motion: reduce){' + scope + ' *{animation:none !important;transition:none !important;}}\n';
+            /* ---- ปรับละเอียดรายองค์ประกอบ (c.el) ---- */
+            if (c.el && S.el) {
+                const SHD = { soft: '0 2px 8px rgba(0,0,0,.28)', strong: '0 10px 28px rgba(0,0,0,.5)', none: 'none' };
+                Object.keys(c.el).forEach(function (k) {
+                    const e = c.el[k], s = S.el[k]; if (!e || !s) return;
+                    const d = [], im = ' !important';
+                    if (e.color) d.push('color:' + e.color + im);
+                    if (e.bg) { d.push('background-color:' + (e.bgA !== undefined && e.bgA < 100 ? _rgba(e.bg, e.bgA / 100) : e.bg) + im); if (k !== 'cover') d.push('background-image:none' + im); }
+                    if (e.bw !== undefined || e.bc) d.push('border:' + (e.bw !== undefined ? e.bw : 1) + 'px solid ' + (e.bc || acc) + im);
+                    if (e.rad !== undefined) d.push('border-radius:' + e.rad + 'px' + im);
+                    if (e.fs !== undefined) d.push('font-size:' + e.fs + 'px' + im);
+                    if (e.fw) d.push('font-weight:' + e.fw + im);
+                    if (e.ls !== undefined) d.push('letter-spacing:' + e.ls + 'px' + im);
+                    if (e.op !== undefined) d.push('opacity:' + (e.op / 100) + im);
+                    if (e.sh) d.push('box-shadow:' + (e.sh === 'glow' ? '0 0 16px ' + (e.bc || e.bg || acc) : SHD[e.sh]) + im);
+                    if (d.length) css += sel(s) + '{' + d.join(';') + '}\n';
+                });
+            }
             return css;
         }
 
@@ -2803,6 +2998,38 @@
             tg.__thx = { d: st.d, m: st.m, get L() { return st.L; } };
         }
         function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+                /* ===== เคอร์เซอร์เมาส์แบบรูปภาพ (ปรับขนาดได้) — ย่อรูปด้วย canvas แล้วใช้เป็น cursor ===== */
+        const _thxCur = { reg: {}, cache: {}, busy: {} };
+        function _thxCurPaint() {
+            let st = document.getElementById('thxCursorStyle'); if (!st) { st = document.createElement('style'); st.id = 'thxCursorStyle'; }
+            document.head.appendChild(st);
+            let r = '';
+            Object.keys(_thxCur.reg).forEach(function (sc) {
+                const q = _thxCur.reg[sc], u = _thxCur.cache[q.url + '|' + q.size]; if (!u) return;
+                const hx = q.hot === 'c' ? Math.round(q.size / 2) : 1;
+                r += sc + ',' + sc + ' *{cursor:url("' + u + '") ' + hx + ' ' + hx + ',auto !important;}\n';
+            });
+            st.textContent = r;
+        }
+        function _thxCursor(scope, c) {
+            if (!c || !c.cursorImg) { if (_thxCur.reg[scope]) { delete _thxCur.reg[scope]; _thxCurPaint(); } return; }
+            const url = c.cursorImg, size = c.cursorSize || 32, k = url + '|' + size;
+            _thxCur.reg[scope] = { url: url, size: size, hot: c.cursorHot };
+            if (_thxCur.cache[k]) { _thxCurPaint(); return; }
+            if (_thxCur.busy[k]) return; _thxCur.busy[k] = 1;
+            const im = new Image(); im.crossOrigin = 'anonymous';
+            im.onload = function () {
+                try {
+                    const w = im.naturalWidth || 1, h = im.naturalHeight || 1, f = Math.min(size / w, size / h), cv = document.createElement('canvas');
+                    cv.width = Math.max(1, Math.round(w * f)); cv.height = Math.max(1, Math.round(h * f));
+                    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+                    _thxCur.cache[k] = cv.toDataURL('image/png');
+                } catch (e) { _thxCur.cache[k] = url; }
+                _thxCurPaint();
+            };
+            im.onerror = function () { _thxCur.cache[k] = url; _thxCurPaint(); };
+            im.src = url;
+        }
         /* ============================ THEME ENGINE v4 END ============================ */
 
 
@@ -2825,7 +3052,7 @@
             return out;
         }
         function gv(path) { let o = TS; const p = path.split('.'); for (let i = 0; i < p.length; i++) { if (o == null) return ''; o = o[p[i]]; } return o == null ? '' : o; }
-        function tsSet(path, val) { const p = path.split('.'); let o = TS; for (let i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = val; }
+        function tsSet(path, val) { const p = path.split('.'); let o = TS; for (let i = 0; i < p.length - 1; i++) { if (o[p[i]] == null || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = val; }
         function fmtOut(path, v) {
             path = path.replace(/^pages\.[a-z]+\./, '');
             if (RAD_PATHS.indexOf(path) !== -1) return (v === '' || v < 0) ? 'ตามเดิม' : v + ' px';
@@ -2888,6 +3115,63 @@
         const OPT_FALL = [['', 'ไม่มี']];
 
         // ---------- สร้างหน้าฟอร์มทั้งหมด ----------
+        // ---------- ปรับละเอียดรายองค์ประกอบ (ใช้กับทุกหน้า: ครู / นักเรียน / ประวัติสั่งงาน / ประวัติส่งงาน) ----------
+        const EL_CAT = [
+            ['navBtn', 'ปุ่มบนแถบบน (กลับหน้าหลัก / เมนู)', 'แถบบน & เมนูข้าง', 'ทุกหน้า'],
+            ['navUser', 'กล่องข้อมูลผู้ใช้', 'แถบบน & เมนูข้าง', 'ทุกหน้า'],
+            ['sideHead', 'หัวเมนูข้าง', 'แถบบน & เมนูข้าง', 'ครู · นักเรียน'],
+            ['sideItem', 'รายการในเมนูข้าง / การ์ดห้องเรียน', 'แถบบน & เมนูข้าง', 'ครู · นักเรียน'],
+            ['h2', 'หัวข้อใหญ่ของหน้า', 'เนื้อหาหลัก', 'ทุกหน้า'],
+            ['band', 'แถบ/กล่องหัวห้อง • แถบเลือกชีต • แบนเนอร์', 'เนื้อหาหลัก', 'ครู · นักเรียน · ประวัติส่งงาน'],
+            ['note', 'กล่องข้อความแจ้ง / สถานะ', 'เนื้อหาหลัก', 'ทุกหน้า'],
+            ['muted', 'ข้อความรอง / คำอธิบายเล็ก', 'เนื้อหาหลัก', 'ทุกหน้า'],
+            ['stat', 'กล่องสถิติ', 'เนื้อหาหลัก', 'ประวัติสั่งงาน · ประวัติส่งงาน'],
+            ['task', 'แถวงานในประวัติสั่งงาน', 'การ์ด / รายการ', 'ประวัติสั่งงาน'],
+            ['cover', 'รูปปกการ์ด', 'การ์ด / รายการ', 'ครู · นักเรียน · ประวัติส่งงาน'],
+            ['subject', 'ชื่อวิชาบนการ์ด', 'การ์ด / รายการ', 'ทุกหน้า'],
+            ['ctitle', 'ชื่องาน / หัวข้อบนการ์ด', 'การ์ด / รายการ', 'ทุกหน้า'],
+            ['cdesc', 'รายละเอียด / ข้อมูลบนการ์ด', 'การ์ด / รายการ', 'ครู · นักเรียน · ประวัติส่งงาน'],
+            ['clink', 'กล่องลิงก์บนการ์ด', 'การ์ด / รายการ', 'ครู · นักเรียน'],
+            ['badge', 'ป้ายสถานะ', 'การ์ด / รายการ', 'ทุกหน้า'],
+            ['cbtn', 'ปุ่มหลักบนการ์ด', 'ปุ่ม', 'ทุกหน้า'],
+            ['cdanger', 'ปุ่มลบ / อันตราย', 'ปุ่ม', 'ทุกหน้า'],
+            ['fab', 'ปุ่มลอย ＋', 'ปุ่ม', 'ครู'],
+            ['tab', 'แท็บ / ชิป / ปุ่มเลือก', 'ปุ่ม', 'ทุกหน้า'],
+            ['mhead', 'หัวหน้าต่าง (Modal)', 'หน้าต่าง & ฟอร์ม', 'ทุกหน้า'],
+            ['mfoot', 'ปุ่มท้ายหน้าต่าง (บันทึก/ยืนยัน)', 'หน้าต่าง & ฟอร์ม', 'ทุกหน้า'],
+            ['dlgText', 'ข้อความในกล่องยืนยัน', 'หน้าต่าง & ฟอร์ม', 'ทุกหน้า'],
+            ['flabel', 'ป้ายชื่อช่องกรอก', 'หน้าต่าง & ฟอร์ม', 'ทุกหน้า'],
+            ['finput', 'ช่องกรอก / ช่องค้นหา', 'หน้าต่าง & ฟอร์ม', 'ทุกหน้า'],
+            ['drop', 'กล่องอัปโหลด / เลือกรูป', 'หน้าต่าง & ฟอร์ม', 'ครู · นักเรียน'],
+            ['trash', 'รายการในถังขยะ', 'หน้าต่าง & ฟอร์ม', 'ประวัติส่งงาน']
+        ];
+        function fNumEl(path, label, min, max, ph) { return `<div><label class="${LB}">${label}</label><input type="number" data-f="${path}" data-t="text" min="${min}" max="${max}" value="${esc(gv(path))}" placeholder="${ph || 'ตามเดิม'}" class="${IN}"></div>`; }
+        function fElBlock(c) {
+            const k = c[0], P = 'el.' + k + '.', used = !!(TS.el && TS.el[k] && Object.keys(TS.el[k]).some(x => TS.el[k][x] !== '' && TS.el[k][x] != null));
+            return `<details class="rounded-xl border border-slate-700/70 bg-navy-800/40" data-sec="el-${k}" ${OPEN_SEC.has('el-' + k) ? 'open' : ''}><summary class="cursor-pointer px-3 py-2 text-xs font-bold text-amber-300">${c[1]} <span class="text-slate-500 font-normal">· ${c[3]}</span>${used ? ' <span class="text-emerald-400">● ตั้งค่าแล้ว</span>' : ''}</summary>
+                <div class="p-3 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${fColorOpt(P + 'color', 'สีตัวอักษร')}${fColorOpt(P + 'bg', 'สีพื้น')}${fColorOpt(P + 'bc', 'สีขอบ')}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        ${fNumEl(P + 'bgA', 'ความทึบสีพื้น %', 0, 100)}${fNumEl(P + 'bw', 'ความหนาขอบ px', 0, 12)}${fNumEl(P + 'rad', 'มุมโค้ง px', 0, 80)}${fNumEl(P + 'op', 'ความทึบทั้งกล่อง %', 0, 100)}
+                        ${fNumEl(P + 'fs', 'ขนาดตัวอักษร px', 8, 72)}${fNumEl(P + 'ls', 'ระยะห่างตัวอักษร px', -3, 14)}
+                        ${fSelect(P + 'fw', 'ความหนาตัวอักษร', [['', 'ตามเดิม'], ['400', 'ปกติ'], ['500', 'กลาง'], ['600', 'ค่อนหนา'], ['700', 'หนา'], ['800', 'หนามาก'], ['900', 'หนาสุด']])}
+                        ${fSelect(P + 'sh', 'เงา', [['', 'ตามเดิม'], ['none', 'ไม่มีเงา'], ['soft', 'เงานุ่ม'], ['strong', 'เงาเข้ม'], ['glow', 'เรืองแสง']])}
+                    </div>
+                    <button type="button" data-elreset="${k}" class="px-3 py-1.5 rounded-lg border border-slate-600 text-[11px] text-slate-300 hover:text-rose-400">↺ ล้างค่าส่วนนี้</button>
+                </div></details>`;
+        }
+        function fElAll() {
+            const groups = []; EL_CAT.forEach(c => { if (groups.indexOf(c[2]) < 0) groups.push(c[2]); });
+            return `<p class="th-hint">ตั้งสี/พื้น/ขอบ/มุมโค้ง/ขนาดและความหนาตัวอักษร/เงา แยกทีละส่วนได้ในทุกหน้า — เว้นว่างไว้ = ใช้ค่าตามธีมเดิม (ส่วนไหนไม่มีในหน้านั้นจะไม่มีผล) ดูผลทันทีในตัวอย่างสดด้านบน</p>
+                <button type="button" data-elreset="*" class="px-3 py-1.5 rounded-lg border border-rose-500/40 text-[11px] text-rose-300 hover:bg-rose-500/10">↺ ล้างการปรับละเอียดทั้งหมด</button>`
+                + groups.map(g => `<div class="th-sub">${g}</div><div class="space-y-2">${EL_CAT.filter(c => c[2] === g).map(fElBlock).join('')}</div>`).join('');
+        }
+        document.addEventListener('click', function (e) {
+            const b = e.target.closest && e.target.closest('[data-elreset]'); if (!b || !TS) return;
+            const k = b.dataset.elreset;
+            if (k === '*') TS.el = {}; else if (TS.el) delete TS.el[k];
+            buildDesigner(); updateThemePreview();
+        });
         function buildDesigner() {
             const tplBtns = Object.keys(THEME_TEMPLATES).map(n => `<button type="button" data-tpl="${esc(n)}" class="px-3 py-1.5 rounded-lg border border-amber-500/50 text-xs text-amber-300 hover:bg-amber-500/10">${n}</button>`).join('');
             const preBtns = Object.keys(THEME_PRESETS).map(n => `<button type="button" data-pre="${esc(n)}" class="px-3 py-1.5 rounded-lg border border-slate-600 text-xs text-slate-300 hover:bg-navy-700 hover:text-amber-400">${n}</button>`).join('');
@@ -2984,7 +3268,14 @@
                         <div class="self-end">${fCheck('scrollTheme', 'แถบเลื่อน (scrollbar) เป็นสีธีม')}</div>
                         ${fSelect('textShadow', 'เงาตัวอักษรทั้งหน้า (ช่วยให้อ่านออกเวลาพื้นเป็นรูป)', [['', 'ไม่มี'], ['soft', 'เงานุ่ม'], ['strong', 'เงาเข้ม'], ['glow', 'เรืองแสง'], ['outline', 'ขอบตัวอักษร']])}
                     </div>
-                    ${fEmoji('cursor', 'เคอร์เซอร์เมาส์เป็นอีโมจิ (เว้นว่าง = ปกติ)', 'เช่น 🧸 🐱 👾')}`),
+                    ${fEmoji('cursor', 'เคอร์เซอร์เมาส์เป็นอีโมจิ (เว้นว่าง = ปกติ)', 'เช่น 🧸 🐱 👾')}
+                    <div class="th-sub">🖼️ เคอร์เซอร์เป็นรูปภาพ (ถ้าใส่รูป จะใช้รูปแทนอีโมจิ)</div>
+                    ${fImg('cursorImg', 'รูปเคอร์เซอร์ (แนะนำ PNG พื้นโปร่งใส / รูปสี่เหลี่ยมจัตุรัส)', 'cursor', 'อัปโหลดหรือวางลิงก์ — ระบบย่อรูปตามขนาดที่ตั้งให้อัตโนมัติ (ใหญ่สุด 128 px ตามข้อจำกัดของเบราว์เซอร์)')}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${fRange('cursorSize', 'ขนาดเคอร์เซอร์รูป', 16, 128, 2)}
+                        ${fSelect('cursorHot', 'จุดคลิกของเคอร์เซอร์', [['tl', 'มุมซ้ายบน (แบบลูกศร)'], ['c', 'กลางรูป']])}
+                    </div>`),
+                sec('elfine', '🔬', 'ปรับละเอียดรายองค์ประกอบ (ทุกซอกทุกมุม ทุกหน้า)', fElAll()),
                 sec('bg', 6, 'พื้นหลังหน้าเว็บ / บรรยากาศ / กรอบ', `
                     <p class="th-hint">ซ้อนกันได้ทุกแบบ: สีเรียบ (ข้อ 2) → ไล่สี → รูป → ลายอีโมจิ → บรรยากาศลอย → กรอบหน้าจอ</p>
                     <div class="th-sub">ไล่สี</div>
@@ -3638,14 +3929,14 @@
             const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
             cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
             let blob = await new Promise(r => cv.toBlob(r, 'image/webp', 0.86));
-            if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => cv.toBlob(r, kind === 'sticker' ? 'image/png' : 'image/jpeg', 0.86));
+            if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => cv.toBlob(r, (kind === 'sticker' || kind === 'cursor') ? 'image/png' : 'image/jpeg', 0.86));
             return blob;
         }
         async function uploadThemeImage(file, kind) {
             if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) throw new Error('รองรับเฉพาะ PNG / JPG / WEBP / GIF');
             let blob = file;
-            const keepGif = file.type === 'image/gif' && file.size <= 4 * 1024 * 1024; // GIF เล็กอัปทั้งไฟล์ เพื่อให้ยังขยับได้
-            if (!keepGif) blob = await shrinkImage(file, kind === 'bg' ? 1920 : (kind === 'sticker' ? 700 : 1400), kind);
+            const keepGif = kind !== 'cursor' && file.type === 'image/gif' && file.size <= 4 * 1024 * 1024; // GIF เล็กอัปทั้งไฟล์ เพื่อให้ยังขยับได้
+            if (!keepGif) blob = await shrinkImage(file, kind === 'cursor' ? 128 : kind === 'bg' ? 1920 : (kind === 'sticker' ? 700 : 1400), kind);
             const res = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'upload_theme_image', mimeType: blob.type, imageBase64: await blobToBase64(blob) }, 90000), 'อัปโหลดรูปไม่สำเร็จ');
             return res.url;
         }
@@ -4006,6 +4297,964 @@
             document.getElementById('themeFormTitle').innerText = 'ออกแบบธีมใหม่ลงร้าน';
             setTheme({}); buildDesigner();
         }
+
+        // ================= ทางลัดไฟล์ & เอกสาร (ชีตสำรองไฟล์ — ดัชนีที่ชีต Admin คอลัมน์ AL) =================
+        let flLibs = [], flCurrent = '', flItems = [], flKindNow = 'link';
+
+        function flSafeUrl(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"'<>\\]+$/i.test(u) ? u : ''; }
+        function flWho() { try { const t = JSON.parse(sessionStorage.getItem('loggedInTeacher') || 'null'); return (t && (t.email || t.fullName)) || ''; } catch (e) { return ''; } }
+        function flStatus(msg, cls) {
+            const el = document.getElementById('flStatus');
+            el.className = 'px-4 py-2 rounded-xl text-sm font-semibold border ' + (cls || 'bg-slate-700/60 text-slate-300 border-slate-600');
+            el.textContent = msg;
+        }
+        function flActiveLibs() { return flLibs.filter(l => l.status === 'active'); }
+
+        async function flLoad() {
+            flStatus('กำลังโหลด...');
+            try {
+                const d = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_list' }), 'โหลดรายการชีตไม่สำเร็จ');
+                flLibs = d.libs || [];
+                const act = flActiveLibs();
+                if (!act.some(l => l.id === flCurrent)) flCurrent = act.length ? act[act.length - 1].id : '';
+                flRenderLibs();
+                if (flCurrent) await flLoadItems(); else { flItems = []; flRenderItems(); }
+            } catch (e) {
+                flStatus('โหลดไม่สำเร็จ: ' + e.message, 'bg-rose-500/15 text-rose-300 border-rose-500/40');
+            }
+        }
+
+        function flRenderLibs() {
+            const act = flActiveLibs(), trash = flLibs.filter(l => l.status === 'trash');
+            const sel = document.getElementById('flSelect');
+            sel.innerHTML = act.length
+                ? act.map(l => `<option value="${escAttr(l.id)}"${l.id === flCurrent ? ' selected' : ''}>${esc(l.name || 'ไม่มีชื่อ')} — ${esc(l.createdAt)}</option>`).join('')
+                : '<option value="">— ยังไม่มีชีตสำรองไฟล์ กด "สร้างการสำรองไฟล์" —</option>';
+            const cur = act.find(l => l.id === flCurrent);
+            const a = document.getElementById('flOpenSheet');
+            const url = cur ? flSafeUrl(cur.url) : '';
+            if (url) { a.href = url; a.classList.remove('hidden'); } else { a.classList.add('hidden'); }
+            document.getElementById('flTrashBtn').classList.toggle('hidden', !cur);
+            document.getElementById('flAddCard').classList.toggle('opacity-50', !cur);
+            document.getElementById('flAddBtn').disabled = !cur;
+
+            const tc = document.getElementById('flTrashCard');
+            tc.classList.toggle('hidden', trash.length === 0);
+            document.getElementById('flTrashList').innerHTML = trash.map(l => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-navy-800/60 border border-slate-700">
+                    <div class="min-w-0"><p class="text-sm text-slate-100 font-semibold truncate">${esc(l.name || 'ไม่มีชื่อ')}</p><p class="text-[11px] text-slate-500">สร้าง ${esc(l.createdAt)} • ย้ายถังขยะ ${esc(l.trashedAt)}</p></div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="flManage('${escAttr(l.id)}','restore')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-500/30">กู้คืน</button>
+                        <button type="button" onclick="flManage('${escAttr(l.id)}','forever')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-semibold border border-rose-500/30">ลบถาวร</button>
+                    </div>
+                </div>`).join('');
+            if (!act.length) flStatus('ยังไม่มีชีตสำรองไฟล์', 'bg-amber-500/15 text-amber-300 border-amber-500/40');
+        }
+
+        async function flPick(id) { flCurrent = id; flRenderLibs(); if (id) await flLoadItems(); else { flItems = []; flRenderItems(); } }
+
+        async function flLoadItems() {
+            flStatus('กำลังโหลดทางลัด...');
+            try {
+                const d = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_items', libId: flCurrent }), 'โหลดทางลัดไม่สำเร็จ');
+                flItems = d.items || [];
+                flStatus('พร้อมใช้งาน • ' + flItems.length + ' รายการ', 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40');
+            } catch (e) {
+                flItems = [];
+                flStatus('โหลดทางลัดไม่สำเร็จ: ' + e.message, 'bg-rose-500/15 text-rose-300 border-rose-500/40');
+            }
+            flRenderItems();
+        }
+
+        function flRenderItems() {
+            const q = (document.getElementById('flSearch').value || '').trim().toLowerCase();
+            const list = flItems.filter(it => !q || (it.desc + ' ' + it.url).toLowerCase().indexOf(q) !== -1);
+            document.getElementById('flCount').textContent = flItems.length ? `(${list.length}/${flItems.length})` : '';
+            const box = document.getElementById('flList');
+            if (!list.length) {
+                box.innerHTML = `<div class="col-span-full text-center text-sm text-slate-500 py-8">${flCurrent ? 'ยังไม่มีทางลัด — เพิ่มได้จากฟอร์มด้านบน' : 'สร้างชีตสำรองไฟล์ก่อน แล้วจึงเพิ่มทางลัดได้'}</div>`;
+                return;
+            }
+            box.innerHTML = list.map(it => {
+                const href = flSafeUrl(it.url), thumb = flSafeUrl(it.thumb);
+                const media = it.kind === 'image' && thumb
+                    ? `<a href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" class="block h-36 bg-navy-900 overflow-hidden"><img src="${escAttr(thumb)}" referrerpolicy="no-referrer" loading="lazy" alt="" class="w-full h-full object-cover"></a>`
+                    : `<a href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center h-20 bg-navy-900 text-sky-400 text-3xl"><i class="fa-solid fa-link"></i></a>`;
+                return `<div class="rounded-xl border border-slate-700 bg-navy-800/60 overflow-hidden flex flex-col">
+                    ${media}
+                    <div class="p-3 flex-1 flex flex-col gap-2">
+                        <p class="text-sm text-slate-100 leading-relaxed break-words">${esc(it.desc)}</p>
+                        <p class="text-[11px] text-slate-500">${it.kind === 'image' ? '🖼️ รูปภาพ' : '🔗 ลิงก์'} • ${esc(it.createdAt)}</p>
+                        <div class="mt-auto flex flex-wrap gap-2">
+                            <a href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-900 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>เปิด</a>
+                            <button type="button" onclick="flCopy('${escAttr(it.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium"><i class="fa-regular fa-copy mr-1"></i>คัดลอกลิงก์</button>
+                            <button type="button" onclick="flDeleteItem('${escAttr(it.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-semibold border border-rose-500/30"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function flCopy(id) {
+            const it = flItems.find(x => x.id === id); if (!it) return;
+            (navigator.clipboard ? navigator.clipboard.writeText(it.url) : Promise.reject()).then(() => alert('คัดลอกลิงก์แล้ว')).catch(() => prompt('คัดลอกลิงก์นี้:', it.url));
+        }
+
+        function flSetKind(k) {
+            flKindNow = k === 'image' ? 'image' : 'link';
+            document.getElementById('flLinkBox').classList.toggle('hidden', flKindNow !== 'link');
+            document.getElementById('flImageBox').classList.toggle('hidden', flKindNow !== 'image');
+        }
+
+        async function flCreate() {
+            const name = document.getElementById('flNewName').value.trim();
+            const btn = document.getElementById('flCreateBtn'), old = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>กำลังสร้างชีต...';
+            try {
+                const d = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_create', name, updatedBy: flWho() }, 90000), 'สร้างชีตไม่สำเร็จ');
+                flLibs = d.libs || []; flCurrent = d.lib ? d.lib.id : flCurrent;
+                document.getElementById('flNewName').value = '';
+                flRenderLibs(); await flLoadItems();
+                alert('✅ สร้างชีตสำรองไฟล์ใหม่เรียบร้อยแล้ว');
+            } catch (e) { alert('❌ ' + e.message); }
+            finally { btn.disabled = false; btn.innerHTML = old; }
+        }
+
+        async function flManage(libId, op) {
+            const msg = op === 'forever' ? 'ลบถาวร? ชีตนี้และรูปที่อัปโหลดไว้จะถูกย้ายไปถังขยะของ Google Drive และกู้คืนจากหน้านี้ไม่ได้'
+                : (op === 'trash' ? 'ย้ายชีตสำรองไฟล์นี้ไปถังขยะ? (กู้คืนได้ภายหลัง)' : 'กู้คืนชีตนี้?');
+            if (!confirm(msg)) return;
+            try {
+                const d = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_manage', libId, op }, 60000), 'ดำเนินการไม่สำเร็จ');
+                flLibs = d.libs || [];
+                const act = flActiveLibs();
+                if (!act.some(l => l.id === flCurrent)) flCurrent = act.length ? act[act.length - 1].id : '';
+                flRenderLibs();
+                if (flCurrent) await flLoadItems(); else { flItems = []; flRenderItems(); }
+            } catch (e) { alert('❌ ' + e.message); }
+        }
+        function flTrashCurrent() { if (flCurrent) flManage(flCurrent, 'trash'); }
+
+        async function flAdd() {
+            if (!flCurrent) { alert('กรุณาสร้างชีตสำรองไฟล์ก่อน'); return; }
+            const desc = document.getElementById('flDesc').value.trim();
+            if (!desc) { alert('กรุณาระบุรายละเอียดว่าส่งอะไรไป'); return; }
+            const st = document.getElementById('flAddStatus'), btn = document.getElementById('flAddBtn');
+            let files = [], url = '';
+            if (flKindNow === 'link') {
+                url = flSafeUrl(document.getElementById('flUrl').value);
+                if (!url) { alert('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://'); return; }
+            } else {
+                files = Array.from(document.getElementById('flFiles').files || []);
+                if (!files.length) { alert('กรุณาเลือกรูปภาพก่อน'); return; }
+            }
+            btn.disabled = true; btn.classList.add('opacity-60'); st.classList.remove('hidden');
+            let ok = 0; const fails = [];
+            try {
+                if (flKindNow === 'link') {
+                    st.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>กำลังบันทึก...';
+                    ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_add_item', libId: flCurrent, kind: 'link', desc, url }, 60000), 'บันทึกไม่สำเร็จ');
+                    ok = 1;
+                } else {
+                    for (let i = 0; i < files.length; i++) {
+                        st.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>กำลังอัปโหลดรูปที่ ${i + 1} / ${files.length} ...`;
+                        try {
+                            const blob = await popupFileToBlob(files[i]);
+                            ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_add_item', libId: flCurrent, kind: 'image', desc, mimeType: blob.type, imageBase64: await blobToBase64(blob) }, 120000), 'อัปโหลดรูปไม่สำเร็จ');
+                            ok++;
+                        } catch (err) { fails.push(`${files[i].name}: ${err.message}`); }
+                    }
+                }
+            } catch (err) { fails.push(err.message); }
+            btn.disabled = false; btn.classList.remove('opacity-60');
+            st.innerHTML = `เพิ่มสำเร็จ ${ok} รายการ` + (fails.length ? `<br><span class="text-rose-400">ไม่สำเร็จ:<br>${fails.map(escAttr).join('<br>')}</span>` : '');
+            if (ok) {
+                document.getElementById('flDesc').value = ''; document.getElementById('flUrl').value = ''; document.getElementById('flFiles').value = '';
+                await flLoadItems();
+            }
+        }
+
+        async function flDeleteItem(id) {
+            if (!confirm('ลบทางลัดนี้ออกจากชีตสำรอง? (ถ้าเป็นรูปที่อัปโหลด ไฟล์รูปจะถูกย้ายไปถังขยะของ Drive ด้วย)')) return;
+            try {
+                ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'fl_delete_item', libId: flCurrent, itemId: id }, 60000), 'ลบไม่สำเร็จ');
+                await flLoadItems();
+            } catch (e) { alert('❌ ' + e.message); }
+        }
+
+        // =====================================================================
+        // ออกแบบหน้า Index (Index Designer) — แก้ไขแบบลากวาง + แคมเปญตามฤดูกาล
+        // =====================================================================
+        const DK_FONTS = ['Prompt', 'Kanit', 'Sarabun', 'Mitr', 'Mali', 'Itim', 'Sriracha', 'Pattaya', 'Charmonman', 'Srisakdi', 'Chakra Petch', 'K2D', 'Niramit', 'Athiti', 'Krub', 'Pridi', 'Bai Jamjuree', 'Maitree', 'Taviraj', 'Trirong', 'Thasadith', 'Fahkwang'];
+        const DK_ICONS = ['fa-solid fa-star', 'fa-solid fa-heart', 'fa-solid fa-bell', 'fa-solid fa-bullhorn', 'fa-solid fa-graduation-cap', 'fa-solid fa-book', 'fa-solid fa-pen', 'fa-solid fa-gift', 'fa-solid fa-snowflake', 'fa-solid fa-sun', 'fa-solid fa-moon', 'fa-solid fa-fire', 'fa-solid fa-trophy', 'fa-solid fa-lightbulb', 'fa-solid fa-flag', 'fa-solid fa-music', 'fa-solid fa-camera', 'fa-solid fa-users', 'fa-solid fa-house', 'fa-solid fa-check'];
+        const DK_PRESETS = [
+            { n: 'ปีใหม่', s: '12-29T00:00', e: '01-02T23:59', y: 1, fall: '🎆🎉✨', bn: '🎉 สวัสดีปีใหม่ ขอให้มีความสุขตลอดปี 🎉', bg: '#1d4ed8' },
+            { n: 'วันเด็กแห่งชาติ', s: '01-10T00:00', e: '01-12T23:59', y: 0, fall: '🎈⭐🎠', bn: '🎈 สุขสันต์วันเด็กแห่งชาติ 🎈', bg: '#f97316', note: 'วันเด็กตรงกับวันเสาร์ที่ 2 ของเดือนมกราคม — ตรวจสอบวันที่ทุกปี' },
+            { n: 'วันครู', s: '01-15T00:00', e: '01-17T23:59', y: 1, fall: '🌻📚', bn: '🌻 วันครู — ขอบคุณคุณครูทุกท่าน 🌻', bg: '#0f766e' },
+            { n: 'วาเลนไทน์', s: '02-13T00:00', e: '02-15T23:59', y: 1, fall: '❤️💕🌹', bn: '💕 Happy Valentine’s Day 💕', bg: '#be123c' },
+            { n: 'สงกรานต์', s: '04-12T00:00', e: '04-16T23:59', y: 1, fall: '💦🌼🌸', bn: '💦 สุขสันต์วันสงกรานต์ 💦', bg: '#0891b2' },
+            { n: 'เปิดเทอม', s: '05-12T00:00', e: '05-20T23:59', y: 0, fall: '🎒✏️📚', bn: '🎒 ยินดีต้อนรับสู่ภาคเรียนใหม่ 🎒', bg: '#4f46e5', note: 'วันเปิดเทอมเปลี่ยนตามปฏิทินโรงเรียน — ปรับวันที่เอง' },
+            { n: 'วันแม่แห่งชาติ', s: '08-10T00:00', e: '08-13T23:59', y: 1, fall: '💙🌸', bn: '💙 สุขสันต์วันแม่แห่งชาติ 💙', bg: '#2563eb' },
+            { n: 'ฮาโลวีน', s: '10-29T00:00', e: '10-31T23:59', y: 1, fall: '🎃👻🦇', bn: '🎃 Happy Halloween 🎃', bg: '#7c2d12' },
+            { n: 'ลอยกระทง', s: '', e: '', y: 0, fall: '🪷🕯️🌕', bn: '🪷 สุขสันต์วันลอยกระทง 🪷', bg: '#7c3aed', note: 'วันลอยกระทงเปลี่ยนทุกปี (ขึ้น 15 ค่ำ เดือน 12) — เลือกวันที่เอง' },
+            { n: 'วันพ่อแห่งชาติ', s: '12-04T00:00', e: '12-06T23:59', y: 1, fall: '💛🌼', bn: '💛 สุขสันต์วันพ่อแห่งชาติ 💛', bg: '#ca8a04' },
+            { n: 'คริสต์มาส', s: '12-22T00:00', e: '12-26T23:59', y: 1, fall: '❄️🎄⭐', bn: '🎄 Merry Christmas 🎄', bg: '#166534' },
+            { n: 'กำหนดเอง', s: '', e: '', y: 0, fall: '', bn: '', bg: '' }
+        ];
+        const DK = { design: null, target: 'base', sel: null, hist: [], fut: [], dirty: false, device: 'desktop', as: 'guest', view: false, sim: null, ready: false, loaded: false, tab: 'tools', last: 0, grp: '', liveSame: false, hasPrev: false, liveAt: '', draftAt: '', warned: false };
+        const dkEmpty = () => ({ v: 1, base: { ov: {}, custom: [], g: {} }, campaigns: [] });
+        const dkEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const dk$ = id => document.getElementById(id);
+        const dkRid = () => 'c_' + Math.random().toString(36).slice(2, 9);
+
+        function dkToast(msg, bad) {
+            let t = dk$('dkToast');
+            if (!t) { t = document.createElement('div'); t.id = 'dkToast'; t.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .3s'; document.body.appendChild(t); }
+            t.style.background = bad ? '#be123c' : '#0f172a'; t.style.color = '#fff'; t.style.border = '1px solid ' + (bad ? '#fb7185' : '#f59e0b');
+            t.textContent = msg; t.style.opacity = '1'; clearTimeout(t._t); t._t = setTimeout(() => { t.style.opacity = '0'; }, 2600);
+        }
+        function dkLayer() { return DK.target === 'base' ? DK.design.base : (DK.design.campaigns.find(c => c.id === DK.target) || DK.design.base); }
+        function dkCamp() { return DK.design.campaigns.find(c => c.id === DK.target) || null; }
+        function dkNorm(l) { l.ov = l.ov || {}; l.custom = l.custom || []; l.g = l.g || {}; return l; }
+        function dkParse(str) {
+            try { const d = typeof str === 'string' ? JSON.parse(str) : str; if (d && d.base) { dkNorm(d.base); d.campaigns = (d.campaigns || []).map(dkNorm); d.v = 1; return d; } } catch (e) { }
+            return dkEmpty();
+        }
+
+        // ---------- ส่งข้อความหา iframe ----------
+        function dkSend(m) { const f = dk$('dkFrame'); if (f && f.contentWindow) f.contentWindow.postMessage(m, location.origin); }
+        function dkPush() { dkSend({ dk: 'config', design: JSON.stringify(DK.design), target: DK.target, sim: DK.sim }); }
+        function dkMode() { dkSend({ dk: 'mode', view: DK.view, sim: DK.sim }); }
+        window.addEventListener('message', e => {
+            if (e.origin !== location.origin || !e.data || !e.data.dk) return;
+            const m = e.data;
+            if (m.dk === 'ready') { DK.ready = true; dkPush(); dkMode(); }
+            else if (m.dk === 'select') dkOnSelect(m.info, m.refresh);
+            else if (m.dk === 'patch') dkApplyPatch(m.key, m.custom, m.patch);
+            else if (m.dk === 'addCustom') dkAddCustom(m);
+            else if (m.dk === 'key') dkKey(m.k, m.shift);
+        });
+
+        // ---------- ประวัติ (Undo / Redo) ----------
+        function dkChange(grp, fn) {
+            const now = Date.now();
+            if (grp !== DK.grp || now - DK.last > 700) { DK.hist.push(JSON.stringify(DK.design)); if (DK.hist.length > 80) DK.hist.shift(); DK.fut = []; }
+            DK.grp = grp; DK.last = now;
+            fn(); DK.dirty = true; dkStatus(); dkPush(); dkUndoBtns();
+        }
+        function dkUndo() { if (!DK.hist.length) return; DK.fut.push(JSON.stringify(DK.design)); DK.design = dkParse(DK.hist.pop()); dkAfterHist(); }
+        function dkRedo() { if (!DK.fut.length) return; DK.hist.push(JSON.stringify(DK.design)); DK.design = dkParse(DK.fut.pop()); dkAfterHist(); }
+        function dkAfterHist() {
+            if (DK.target !== 'base' && !dkCamp()) DK.target = 'base';
+            DK.dirty = true; DK.grp = ''; dkStatus(); dkPush(); dkUndoBtns(); dkRenderTargets(); dkRenderLeft(); dkRenderPanel();
+        }
+        function dkUndoBtns() {
+            const u = dk$('dkUndo'), r = dk$('dkRedo');
+            if (u) u.disabled = !DK.hist.length; if (r) r.disabled = !DK.fut.length;
+        }
+
+        // ---------- อ่าน/เขียนค่าขององค์ประกอบที่เลือก ----------
+        function dkFindCustom(id) {
+            const L = dkLayer(); let c = L.custom.find(x => x.id === id);
+            if (c) return { c, own: true };
+            c = DK.design.base.custom.find(x => x.id === id);
+            return c ? { c, own: DK.target === 'base' } : null;
+        }
+        function dkEntry(create) {                 // ตัวที่ใช้แก้ไข (เลเยอร์ปัจจุบัน)
+            const s = DK.sel; if (!s) return null;
+            if (s.info.custom) { const f = dkFindCustom(s.key.slice(2)); return f && f.own ? f.c : null; }
+            const L = dkLayer();
+            if (!L.ov[s.key] && create) L.ov[s.key] = {};
+            return L.ov[s.key] || null;
+        }
+        function dkEff() {                          // ค่าที่มีผลจริง (หน้าหลัก + แคมเปญ) ไว้แสดงในแผง
+            const s = DK.sel; if (!s) return {};
+            if (s.info.custom) { const f = dkFindCustom(s.key.slice(2)); return f ? f.c : {}; }
+            const a = DK.design.base.ov[s.key] || {}, b = DK.target === 'base' ? {} : ((dkLayer().ov[s.key]) || {});
+            return Object.assign({}, a, b, { s: Object.assign({}, a.s, b.s) });
+        }
+        function dkApplyPatch(key, custom, patch) {
+            if (custom) {
+                const f = dkFindCustom(key.slice(2));
+                if (!f) return;
+                if (!f.own) { dkToast('องค์ประกอบนี้เป็นของ “หน้าหลัก” — กลับไปแก้ที่หน้าหลักแทน', true); dkPush(); return; }
+                dkChange('patch', () => { Object.keys(patch).forEach(k => { if (patch[k] === null) delete f.c[k]; else f.c[k] = patch[k]; }); });
+            } else {
+                dkChange('patch', () => {
+                    const L = dkLayer(); const e = L.ov[key] = L.ov[key] || {};
+                    Object.keys(patch).forEach(k => { if (patch[k] === null) delete e[k]; else if (k === 's') e.s = Object.assign({}, e.s, patch.s); else e[k] = patch[k]; });
+                    if (!Object.keys(e).length) delete L.ov[key];
+                });
+            }
+            dkSyncPanelValues();
+        }
+        function dkO(prop, val) {                    // ตั้งค่า property ทั่วไป ('' = ล้าง)
+            const s = DK.sel; if (!s) return;
+            if (s.info.custom && !dkFindCustom(s.key.slice(2)).own) { dkToast('องค์ประกอบนี้เป็นของ “หน้าหลัก”', true); return; }
+            dkChange('o:' + s.key + prop, () => {
+                const e = dkEntry(true);
+                if (val === '' || val === null || val === false || (typeof val === 'number' && isNaN(val))) delete e[prop]; else e[prop] = val;
+                if (!s.info.custom && !Object.keys(e).length) delete dkLayer().ov[s.key];
+            });
+        }
+        function dkOM(obj) {                        // ตั้งหลาย property ในครั้งเดียว (undo ครั้งเดียว)
+            const s = DK.sel; if (!s) return;
+            if (s.info.custom && !dkFindCustom(s.key.slice(2)).own) { dkToast('องค์ประกอบนี้เป็นของ “หน้าหลัก”', true); return; }
+            dkChange('om:' + s.key + Object.keys(obj).join(','), () => {
+                const e = dkEntry(true);
+                Object.keys(obj).forEach(k => { const v = obj[k]; if (v === '' || v === null || v === false || (typeof v === 'number' && isNaN(v))) delete e[k]; else e[k] = v; });
+                if (!s.info.custom && !Object.keys(e).length) delete dkLayer().ov[s.key];
+            });
+        }
+        function dkS(css, val) {
+            const s = DK.sel; if (!s) return;
+            if (s.info.custom && !dkFindCustom(s.key.slice(2)).own) { dkToast('องค์ประกอบนี้เป็นของ “หน้าหลัก”', true); return; }
+            dkChange('s:' + s.key + css, () => {
+                const e = dkEntry(true); e.s = e.s || {};
+                if (val === '' || val == null) delete e.s[css]; else e.s[css] = String(val);
+                if (!Object.keys(e.s).length) delete e.s;
+                if (!s.info.custom && !Object.keys(e).length) delete dkLayer().ov[s.key];
+            });
+        }
+        function dkArOf() {                          // สัดส่วนกว้าง/สูงของรูปที่เลือก
+            const s = DK.sel; if (!s) return 0; const e = dkEff(), cs = s.info.cs || {};
+            return +e.ar || (cs.height > 0 ? cs.width / cs.height : 0);
+        }
+        function dkNum(prop, v) {
+            const s = DK.sel, n = v === '' ? '' : parseFloat(v);
+            if (s && (prop === 'w' || prop === 'h') && n !== '' && !isNaN(n)) {
+                const e = dkEff(), isImg = s.info.custom ? e.type === 'image' : s.info.isImg, ar = dkArOf();
+                if (isImg && e.lock !== 0 && ar > 0) {            // ล็อกสัดส่วน (ค่าเริ่มต้น = ล็อก)
+                    return dkOM(prop === 'w' ? { w: n, h: Math.round(n / ar) } : { h: n, w: Math.round(n * ar) });
+                }
+            }
+            dkO(prop, n);
+        }
+        function dkImgNatural() {                    // คืนสัดส่วนเดิมของรูป
+            const s = DK.sel; if (!s) return; const e = dkEff();
+            const src = e.src || s.info.src; if (!src) return;
+            dkImgRatio(src).then(ar => {
+                if (!ar) { dkToast('อ่านสัดส่วนรูปไม่ได้', true); return; }
+                const w = Math.round(+e.w || (s.info.cs && s.info.cs.width) || 220);
+                dkOM({ ar: ar, w: w, h: Math.round(w / ar) }); dkRenderPanel(); dkToast('คืนสัดส่วนเดิมของรูปแล้ว');
+            });
+        }
+        function dkPx(css, v, unit) { dkS(css, v === '' ? '' : (parseFloat(v) + (unit == null ? 'px' : unit))); }
+        function dkResetSel() {
+            const s = DK.sel; if (!s) return;
+            if (s.info.custom) return dkDeleteSel();
+            dkChange('reset', () => { delete dkLayer().ov[s.key]; }); dkRenderPanel(); dkToast('คืนค่าเดิมของกล่องนี้แล้ว');
+        }
+        function dkDeleteSel() {
+            const s = DK.sel; if (!s) return;
+            if (s.info.custom) {
+                const f = dkFindCustom(s.key.slice(2)); if (!f || !f.own) { dkToast('องค์ประกอบนี้เป็นของ “หน้าหลัก”', true); return; }
+                dkChange('del', () => { const L = dkLayer(); L.custom = L.custom.filter(x => x.id !== s.key.slice(2)); });
+                DK.sel = null; dkRenderPanel(); dkRenderLeft();
+            } else { dkO('hide', 1); dkToast('ซ่อนกล่องนี้แล้ว (กดยกเลิกซ่อนในแผงด้านขวาได้)'); dkRenderPanel(); }
+        }
+        function dkDup() {
+            const s = DK.sel; if (!s || !s.info.custom) return;
+            const f = dkFindCustom(s.key.slice(2)); if (!f || !f.own) return;
+            const n = JSON.parse(JSON.stringify(f.c)); n.id = dkRid(); n.y = (+n.y || 0) + 24; n.x = (+n.x || 0) + 2;
+            dkChange('dup', () => { dkLayer().custom.push(n); });
+            DK.sel = null; dkRenderLeft(); setTimeout(() => dkSend({ dk: 'select', key: 'c:' + n.id }), 80);
+        }
+        function dkKey(k, shift) {
+            if (k === 'z') { shift ? dkRedo() : dkUndo(); }
+            else if (k === 'y') dkRedo();
+            else if (k === 's') dkSave();
+            else if (k === 'd') dkDup();
+            else if (k === 'del') dkDeleteSel();
+        }
+        document.addEventListener('keydown', e => {
+            const sec = dk$('section-indexdesign'); if (!sec || sec.classList.contains('hidden')) return;
+            const tag = (e.target.tagName || '').toLowerCase(); if (/input|textarea|select/.test(tag) || e.target.isContentEditable) return;
+            const ctrl = e.ctrlKey || e.metaKey;
+            if (ctrl && /^[zyds]$/i.test(e.key)) { e.preventDefault(); dkKey(e.key.toLowerCase(), e.shiftKey); }
+        });
+
+        // ---------- เลือกองค์ประกอบ ----------
+        function dkOnSelect(info, refresh) {
+            if (!info) { DK.sel = null; dkRenderPanel(); return; }
+            if (refresh && DK.sel && DK.sel.key === info.key) { DK.sel.info = info; return; }
+            DK.sel = { key: info.key, info }; dkRenderPanel();
+        }
+        function dkSyncPanelValues() { }
+
+        // ---------- เพิ่มองค์ประกอบใหม่ ----------
+        function dkAdd(type, extra) { dkSend({ dk: 'add', type, extra: extra || {} }); }
+        function dkAddCustom(m) {
+            const id = dkRid(), x = m.x, y = m.y, t = m.type, ex = m.extra || {};
+            let c = { id, type: t, blk: m.blk, x, y, z: 30 };
+            if (t === 'text') c = Object.assign(c, { t: 'ข้อความใหม่', w: 260, s: { fontSize: '28px', color: '#ffffff', fontWeight: '700', textShadow: '0 2px 8px rgba(0,0,0,.5)' } });
+            else if (t === 'heading') { c.type = 'text'; Object.assign(c, { t: 'หัวข้อใหญ่', w: 420, s: { fontSize: '56px', color: '#ffffff', fontWeight: '800', textShadow: '0 3px 14px rgba(0,0,0,.55)' } }); }
+            else if (t === 'button') Object.assign(c, { t: 'กดที่นี่', href: '#', w: 170, h: 48 });
+            else if (t === 'image') {
+                const ar = +ex.ar || 0; let w = 220, h = 220;
+                if (ar >= 1) { w = 260; h = Math.round(260 / ar); } else if (ar > 0) { h = 260; w = Math.round(260 * ar); }
+                Object.assign(c, { src: ex.src || '', w: w, h: h, ar: ar || 1, lock: 1, pin: 'float', s: { borderRadius: '0px', objectFit: ar ? 'contain' : 'cover' } });
+            }
+            else if (t === 'rect') { c.type = 'shape'; Object.assign(c, { w: 220, h: 130, s: { backgroundColor: '#f59e0b', borderRadius: '18px' } }); }
+            else if (t === 'circle') { c.type = 'shape'; Object.assign(c, { w: 140, h: 140, s: { backgroundColor: '#38bdf8', borderRadius: '999px' } }); }
+            else if (t === 'emoji') Object.assign(c, { t: ex.emoji || '⭐', s: { fontSize: '64px' } });
+            dkChange('add', () => { dkLayer().custom.push(c); });
+            DK.sel = null; dkRenderLeft();
+            setTimeout(() => dkSend({ dk: 'select', key: 'c:' + id }), 90);
+        }
+        function dkPickFile(cb, kind) {
+            const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/webp,image/gif';
+            inp.onchange = async () => {
+                const f = inp.files[0]; if (!f) return;
+                dkToast('⏳ กำลังอัปโหลดรูป…');
+                try { const url = await uploadThemeImage(f, kind || 'sticker'); cb(url); dkToast('✓ อัปโหลดแล้ว'); }
+                catch (e) { dkToast(e.message || 'อัปโหลดไม่สำเร็จ', true); }
+            };
+            inp.click();
+        }
+        function dkImgRatio(url) {
+            return new Promise(res => {
+                const im = new Image(); im.onload = () => res(im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 0); im.onerror = () => res(0);
+                try { im.src = (typeof thImg === 'function' ? (thImg(url) || url) : url); } catch (e) { im.src = url; }
+            });
+        }
+        function dkAddImage() { dkPickFile(async url => { const ar = await dkImgRatio(url); dkAdd('image', { src: url, ar: ar }); }, 'sticker'); }
+        function dkAddEmoji() { const v = prompt('พิมพ์/วางอีโมจิ หรือสติกเกอร์ที่ต้องการ (เช่น 🎓 🌸 ❄️)', '🎓'); if (v && v.trim()) dkAdd('emoji', { emoji: Array.from(v.trim()).slice(0, 4).join('') }); }
+
+        // ---------- ค่าสี ----------
+        function dkRgb(str) {
+            const m = String(str || '').match(/rgba?\(([^)]+)\)/); if (!m) return { hex: '#000000', a: 1 };
+            const p = m[1].split(',').map(x => parseFloat(x));
+            return { hex: '#' + [0, 1, 2].map(i => ('0' + Math.round(p[i]).toString(16)).slice(-2)).join(''), a: p.length > 3 ? p[3] : 1 };
+        }
+        function dkRgba(hex, a) { a = +a; if (!(a < 1)) return hex; const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+        function dkHtmlToPlain(h) { const d = document.createElement('div'); d.innerHTML = String(h || '').replace(/<br\s*\/?>/gi, '\n'); return d.textContent; }
+        function dkPlainToHtml(t) { return dkEsc(t).replace(/\n/g, '<br>'); }
+
+        // ---------- แผงคุณสมบัติด้านขวา ----------
+        const SHADOWS = { '': 'ไม่มี', '0 2px 8px rgba(0,0,0,.18)': 'เล็ก', '0 10px 30px rgba(0,0,0,.28)': 'กลาง', '0 22px 60px rgba(0,0,0,.45)': 'ใหญ่', '0 0 24px rgba(251,191,36,.75)': 'เรืองแสงทอง', '0 0 24px rgba(56,189,248,.75)': 'เรืองแสงฟ้า' };
+        const TSHADOWS = { '': 'ไม่มี', '0 1px 3px rgba(0,0,0,.45)': 'นุ่ม', '0 3px 12px rgba(0,0,0,.7)': 'เข้ม', '0 0 14px rgba(251,191,36,.95)': 'เรืองแสงทอง', '0 0 14px rgba(56,189,248,.95)': 'เรืองแสงฟ้า', '2px 2px 0 #000': 'ขอบแข็ง' };
+        function dkSel(opts, cur, fn, extra) {
+            return '<select class="dk-in" ' + (extra || '') + ' onchange="' + fn + '">' + Object.keys(opts).map(k => '<option value="' + dkEsc(k) + '"' + (String(k) === String(cur) ? ' selected' : '') + '>' + dkEsc(opts[k]) + '</option>').join('') + '</select>';
+        }
+        function dkField(label, inner, cls) { return '<div class="' + (cls || '') + '"><span class="dk-l">' + label + '</span>' + inner + '</div>'; }
+        function dkNumIn(val, fn, o) { o = o || {}; return '<input type="number" class="dk-in" value="' + (val === '' || val == null || isNaN(val) ? '' : val) + '"' + (o.min != null ? ' min="' + o.min + '"' : '') + (o.max != null ? ' max="' + o.max + '"' : '') + ' step="' + (o.step || 1) + '" placeholder="' + (o.ph || 'อัตโนมัติ') + '" oninput="' + fn + '">'; }
+        function dkSec(title, icon, body, open) { return '<details class="dk-sec" ' + (open ? 'open' : '') + '><summary><i class="fa-solid ' + icon + '"></i> ' + title + '</summary><div class="dk-secb">' + body + '</div></details>'; }
+
+        function dkRenderPanel() {
+            const box = dk$('dkPanel'); if (!box) return;
+            const s = DK.sel;
+            if (!s) {
+                box.innerHTML = '<div class="p-4 text-xs text-slate-400 leading-relaxed space-y-2"><div class="text-amber-300 font-bold text-sm"><i class="fa-solid fa-hand-pointer"></i> ยังไม่ได้เลือกอะไร</div>' +
+                    '<p>• <b>คลิก</b> ที่ข้อความ/กล่อง/รูป/ปุ่มในหน้าตัวอย่างเพื่อเลือก</p><p>• <b>ลาก</b> เพื่อย้าย • ลากจุดที่ขอบเพื่อ<b>ย่อ-ขยาย</b> • ลากจุดกลมด้านบนเพื่อ<b>หมุน</b></p>' +
+                    '<p>• <b>ดับเบิลคลิก</b> ที่ข้อความเพื่อพิมพ์แก้ในหน้าได้เลย (Esc = เสร็จ)</p><p>• ปุ่มลูกศรบนคีย์บอร์ด = ขยับทีละ 1px (Shift = 10px)</p><p>• <b>Ctrl+Z / Ctrl+Y</b> ย้อน/ทำซ้ำ • <b>Ctrl+S</b> บันทึก • <b>Ctrl+D</b> ทำซ้ำชิ้นที่เพิ่มเอง</p>' +
+                    '<p>• เลือกกล่องใหญ่ไม่โดน? เลือกชิ้นเล็กก่อนแล้วกดปุ่ม <b>↑ กล่องแม่</b></p></div>';
+                return;
+            }
+            const i = s.info, e = dkEff(), st = e.s || {}, cs = i.cs, isC = i.custom, ct = i.ctype;
+            const own = !isC || (dkFindCustom(s.key.slice(2)) || {}).own;
+            let h = '<div class="p-3 space-y-2">';
+            h += '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-[11px] text-amber-300 font-bold truncate" title="' + dkEsc(i.label) + '">' + dkEsc(i.label) + '</div>' +
+                '<div class="text-[10px] text-slate-500">' + (isC ? 'องค์ประกอบที่เพิ่มเอง' : 'องค์ประกอบเดิมของหน้า') + (DK.target !== 'base' ? ' • กำลังแก้ในแคมเปญ' : '') + '</div></div></div>';
+            if (!own) h += '<div class="text-[11px] rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 p-2">ชิ้นนี้เป็นของ “หน้าหลัก” — สลับไปแก้ที่หน้าหลักเพื่อเปลี่ยน</div>';
+            h += '<div class="flex flex-wrap gap-1.5">' +
+                (i.hasParent ? '<button class="dk-b" onclick="dkSend({dk:\'parent\'})">↑ กล่องแม่</button>' : '') +
+                '<button class="dk-b" onclick="dkSend({dk:\'child\'})">↓ กล่องลูก</button>' +
+                (isC ? '<button class="dk-b" onclick="dkDup()">⧉ ทำซ้ำ</button><button class="dk-b" style="color:#fb7185" onclick="dkDeleteSel()">🗑 ลบ</button>' : '<button class="dk-b" onclick="dkResetSel()">↺ คืนค่าเดิม</button>') + '</div>';
+
+            // ----- ข้อความ -----
+            if (i.hasText || (isC && (ct === 'text' || ct === 'button' || ct === 'emoji'))) {
+                let b = '';
+                if (isC) b += '<textarea class="dk-in" rows="3" oninput="dkO(\'t\',dkPlainToHtml(this.value))">' + dkEsc(dkHtmlToPlain(e.t)) + '</textarea>';
+                else if (i.noText) b += '<p class="text-[11px] text-slate-500">ตัวเลขนี้ดึงจากระบบอัตโนมัติ แก้ได้เฉพาะสไตล์</p>';
+                else if (i.leaf) b += '<textarea class="dk-in" rows="3" oninput="dkO(\'t\',dkPlainToHtml(this.value))">' + dkEsc(e.t != null ? dkHtmlToPlain(e.t) : i.plain) + '</textarea>';
+                else b += '<button class="dk-b w-full" onclick="dkSend({dk:\'edittext\'})">✎ พิมพ์แก้ข้อความในหน้าตัวอย่าง</button><p class="text-[10px] text-slate-500 mt-1">กล่องนี้มีหลายส่วน (ไอคอน/ข้อความผสม) — หรือดับเบิลคลิกที่ตัวหนังสือโดยตรง</p>';
+                const fm = String(st.fontFamily || cs.fontFamily || '').match(/'([^']+)'/), curF = st.fontFamily ? (fm ? fm[1] : '') : '';
+                const fopt = { '': 'ค่าเดิมของหน้า' }; DK_FONTS.forEach(f => fopt[f] = f);
+                b += '<div class="grid grid-cols-2 gap-2">' +
+                    dkField('ฟอนต์', dkSel(fopt, curF, "dkS('fontFamily',this.value?\"'\"+this.value+\"', sans-serif\":'')"), 'col-span-2') +
+                    dkField('ขนาด (px)', dkNumIn(st.fontSize ? parseFloat(st.fontSize) : Math.round(cs.fontSize), "dkPx('fontSize',this.value)", { min: 8, max: 200, ph: '' })) +
+                    dkField('น้ำหนัก', dkSel({ '': 'เดิม', 300: 'บาง', 400: 'ปกติ', 500: 'กลาง', 600: 'หนา', 700: 'หนามาก', 800: 'หนาพิเศษ' }, st.fontWeight || '', "dkS('fontWeight',this.value)")) +
+                    dkField('สีตัวอักษร', '<div class="flex gap-1"><input type="color" class="dk-col" value="' + dkRgb(st.color || cs.color).hex + '" oninput="dkTextColor(this.value)"><button class="dk-b" onclick="dkTextColor(\'\')">เดิม</button></div>') +
+                    dkField('เงาตัวอักษร', dkSel(TSHADOWS, st.textShadow || '', "dkS('textShadow',this.value)")) +
+                    dkField('ระยะห่างตัวอักษร', dkNumIn(st.letterSpacing ? parseFloat(st.letterSpacing) : '', "dkPx('letterSpacing',this.value)", { step: 0.5, ph: '0' })) +
+                    dkField('ความสูงบรรทัด', dkNumIn(st.lineHeight || '', "dkS('lineHeight',this.value)", { step: 0.1, min: 0.8, max: 4 })) +
+                    '</div>' +
+                    '<div class="flex flex-wrap gap-1.5">' +
+                    '<button class="dk-b ' + (st.fontStyle === 'italic' ? 'on' : '') + '" onclick="dkS(\'fontStyle\',\'' + (st.fontStyle === 'italic' ? '' : 'italic') + '\');dkRenderPanel()"><i>I</i> เอียง</button>' +
+                    '<button class="dk-b ' + (/underline/.test(st.textDecoration || '') ? 'on' : '') + '" onclick="dkS(\'textDecoration\',\'' + (/underline/.test(st.textDecoration || '') ? '' : 'underline') + '\');dkRenderPanel()"><u>U</u> ขีดเส้นใต้</button>' +
+                    '<button class="dk-b ' + (st.textTransform === 'uppercase' ? 'on' : '') + '" onclick="dkS(\'textTransform\',\'' + (st.textTransform === 'uppercase' ? '' : 'uppercase') + '\');dkRenderPanel()">AA</button>' +
+                    ['left', 'center', 'right'].map((a, k) => '<button class="dk-b ' + (st.textAlign === a ? 'on' : '') + '" onclick="dkS(\'textAlign\',\'' + (st.textAlign === a ? '' : a) + '\');dkRenderPanel()"><i class="fa-solid fa-align-' + a + '"></i></button>').join('') + '</div>' +
+                    '<div class="rounded-lg border border-slate-700 p-2 space-y-1"><span class="dk-l">ไล่สีข้อความ (Gradient)</span><div class="flex gap-1 items-center"><input type="color" id="dkTg1" class="dk-col" value="#fde68a"><input type="color" id="dkTg2" class="dk-col" value="#f59e0b"><button class="dk-b" onclick="dkTextGrad()">ใช้</button><button class="dk-b" onclick="dkTextGrad(true)">ล้าง</button></div></div>';
+                h += dkSec('ข้อความ', 'fa-font', b, true);
+            }
+
+            // ----- พื้นหลัง / รูป -----
+            if (!i.isImg || isC) {
+                const bgc = dkRgb(st.backgroundColor || cs.backgroundColor);
+                const gm = String(st.backgroundImage || '').match(/linear-gradient\((\d+)deg,\s*(#[0-9a-f]{6}),\s*(#[0-9a-f]{6})\)/i);
+                let b = '<div class="grid grid-cols-2 gap-2">' +
+                    dkField('สีพื้น', '<div class="flex gap-1"><input type="color" id="dkBgC" class="dk-col" value="' + bgc.hex + '" oninput="dkBgColor()"><button class="dk-b" onclick="dkS(\'backgroundColor\',\'transparent\');dkS(\'backgroundImage\',\'none\');dkRenderPanel()">โปร่ง</button><button class="dk-b" onclick="dkS(\'backgroundColor\',\'\');dkS(\'backgroundImage\',\'\');dkRenderPanel()">เดิม</button></div>') +
+                    dkField('ความทึบสี', '<input type="range" id="dkBgA" min="0" max="100" value="' + Math.round(bgc.a * 100) + '" class="w-full" oninput="dkBgColor()">') +
+                    '</div>' +
+                    '<div class="rounded-lg border border-slate-700 p-2 space-y-1"><span class="dk-l">พื้นหลังไล่สี</span><div class="flex gap-1 items-center"><input type="color" id="dkGr1" class="dk-col" value="' + (gm ? gm[2] : '#1e3a8a') + '"><input type="color" id="dkGr2" class="dk-col" value="' + (gm ? gm[3] : '#7c3aed') + '"><input type="number" id="dkGrA" class="dk-in" style="width:62px" value="' + (gm ? gm[1] : 135) + '" min="0" max="360"><button class="dk-b" onclick="dkGrad()">ใช้</button></div></div>' +
+                    '<div class="rounded-lg border border-slate-700 p-2 space-y-1"><span class="dk-l">รูปพื้นหลังของกล่อง</span><div class="flex gap-1"><button class="dk-b" onclick="dkPickFile(u=>{dkO(\'bg\',u);dkRenderPanel()},\'bg\')">⬆ อัปโหลด</button><button class="dk-b" onclick="dkO(\'bg\',\'\');dkRenderPanel()">ล้าง</button></div>' +
+                    '<input class="dk-in" placeholder="หรือวางลิงก์รูป https://…" value="' + dkEsc(e.bg || '') + '" onchange="dkO(\'bg\',this.value.trim());dkRenderPanel()">' +
+                    dkSel({ cover: 'เต็มกล่อง (cover)', contain: 'พอดี (contain)' }, e.bgs || 'cover', "dkO('bgs',this.value)") + '</div>' +
+                    dkField('ความโปร่งใสทั้งกล่อง', '<input type="range" min="0" max="100" value="' + Math.round((st.opacity != null ? +st.opacity : +cs.opacity) * 100) + '" class="w-full" oninput="dkS(\'opacity\',(this.value/100).toFixed(2))">');
+                h += dkSec('พื้นหลัง & สี', 'fa-fill-drip', b, false);
+            }
+            if (i.isImg || (isC && ct === 'image')) {
+                h += dkSec('รูปภาพ', 'fa-image', '<div class="flex gap-1"><button class="dk-b" onclick="dkPickFile(u=>{dkO(\'src\',u);dkRenderPanel()},\'sticker\')">⬆ เปลี่ยนรูป (อัปโหลด)</button></div>' +
+                    '<input class="dk-in" placeholder="หรือวางลิงก์รูป https://…" value="' + dkEsc(e.src || i.src || '') + '" onchange="dkO(\'src\',this.value.trim())">' +
+                    dkSel({ cover: 'เต็มกรอบ (ตัดขอบ)', contain: 'เห็นครบทั้งรูป', fill: 'ยืดเต็ม' }, st.objectFit || '', "dkS('objectFit',this.value)") +
+                    '<div class="grid grid-cols-2 gap-2 mt-2">' + dkField('กว้าง (px)', dkNumIn(e.w || '', "dkNum('w',this.value)", { min: 10, ph: Math.round(cs.width) })) + dkField('สูง (px)', dkNumIn(e.h || '', "dkNum('h',this.value)", { min: 10, ph: Math.round(cs.height) })) + '</div>' +
+                    '<label class="flex items-center gap-2 text-xs text-slate-300 mt-1"><input type="checkbox" ' + (e.lock !== 0 ? 'checked' : '') + ' onchange="dkO(\'lock\',this.checked?\'\':0)"> 🔒 ล็อกสัดส่วน (ปรับกว้าง → สูงตามอัตโนมัติ)</label>' +
+                    '<button class="dk-b mt-1" onclick="dkImgNatural()">⤢ คืนสัดส่วนเดิมของรูป</button>' +
+                    dkField('ความโปร่งใส', '<input type="range" min="0" max="100" value="' + Math.round((st.opacity != null ? +st.opacity : +cs.opacity) * 100) + '" class="w-full" oninput="dkS(\'opacity\',(this.value/100).toFixed(2))">'), true);
+            }
+            if (i.icon) {
+                h += dkSec('ไอคอน', 'fa-icons', '<div class="flex flex-wrap gap-1">' + DK_ICONS.map(c => '<button class="dk-b" style="width:34px;padding:6px 0" title="' + c + '" onclick="dkO(\'ic\',\'' + c + '\');dkRenderPanel()"><i class="' + c + '"></i></button>').join('') + '</div>' +
+                    '<input class="dk-in" placeholder="หรือพิมพ์คลาส FontAwesome เช่น fa-solid fa-rocket" value="' + dkEsc(e.ic || i.icon) + '" onchange="dkO(\'ic\',this.value.trim())">', true);
+            }
+            if (i.isLink) {
+                h += dkSec('ลิงก์', 'fa-link', '<input class="dk-in" placeholder="เช่น login.html หรือ https://…" value="' + dkEsc(e.href != null ? e.href : i.href) + '" onchange="dkO(\'href\',this.value.trim())">' +
+                    '<label class="flex items-center gap-2 text-xs text-slate-300 mt-1"><input type="checkbox" ' + (e.tgt === 1 ? 'checked' : '') + ' onchange="dkO(\'tgt\',this.checked?1:\'\')"> เปิดในแท็บใหม่</label>' +
+                    '<p class="text-[10px] text-slate-500">อนุญาตเฉพาะ http(s), หน้า .html, #หัวข้อ, mailto:, tel:</p>', false);
+            }
+
+            // ----- กรอบ / เงา -----
+            let bb = '<div class="grid grid-cols-2 gap-2">' +
+                dkField('มุมโค้ง (px)', dkNumIn(st.borderRadius ? parseFloat(st.borderRadius) : Math.round(cs.borderRadius), "dkPx('borderRadius',this.value)", { min: 0, max: 999, ph: '' })) +
+                dkField('ความหนาขอบ', dkNumIn(st.borderWidth ? parseFloat(st.borderWidth) : cs.borderWidth, "dkBorder('w',this.value)", { min: 0, max: 20, ph: '' })) +
+                dkField('สีขอบ', '<input type="color" class="dk-col" value="' + dkRgb(st.borderColor || cs.borderColor).hex + '" oninput="dkBorder(\'c\',this.value)">') +
+                dkField('ลักษณะขอบ', dkSel({ '': 'เดิม', solid: 'ทึบ', dashed: 'ประ', dotted: 'จุด', double: 'คู่' }, st.borderStyle || '', "dkBorder('s',this.value)")) +
+                dkField('เงากล่อง', dkSel(SHADOWS, st.boxShadow || '', "dkS('boxShadow',this.value)"), 'col-span-2') +
+                dkField('เบลอฉากหลัง (กระจกฝ้า)', dkNumIn(st.backdropFilter ? parseFloat((st.backdropFilter.match(/blur\(([\d.]+)/) || [0, ''])[1]) : '', "dkS('backdropFilter',this.value===''?'':'blur('+this.value+'px)')", { min: 0, max: 40, ph: '0' }), 'col-span-2') +
+                '</div>';
+            h += dkSec('กรอบ & เงา', 'fa-vector-square', bb, false);
+
+            // ----- ตำแหน่ง / ขนาด -----
+            let pb = '<div class="grid grid-cols-2 gap-2">' +
+                dkField('กว้าง (px)', dkNumIn(e.w || '', "dkNum('w',this.value)", { min: 10, ph: Math.round(cs.width) })) +
+                dkField('สูง (px)', dkNumIn(e.h || '', "dkNum('h',this.value)", { min: 10, ph: Math.round(cs.height) })) +
+                dkField(isC ? 'ซ้าย (%)' : 'เลื่อนแนวนอน (px)', dkNumIn(e.x == null ? '' : e.x, "dkNum('x',this.value)", { step: isC ? 0.5 : 1, ph: '0' })) +
+                dkField(isC ? 'บน (px)' : 'เลื่อนแนวตั้ง (px)', dkNumIn(e.y == null ? '' : e.y, "dkNum('y',this.value)", { ph: '0' })) +
+                dkField('หมุน (องศา)', dkNumIn(e.r == null ? '' : e.r, "dkNum('r',this.value)", { min: -360, max: 360, ph: '0' })) +
+                dkField('ชั้นซ้อน (z-index)', dkNumIn(e.z == null ? '' : e.z, "dkNum('z',this.value);dkRenderLeft()", { min: -999, max: 999, ph: 'เดิม' })) +
+                (isC ? dkField('การวางตำแหน่ง', dkSel(DK_PIN, e.pin || 'float', "dkO('pin',this.value==='float'?'':this.value);dkRenderLeft()") + '<p class="text-[10px] text-slate-500 mt-1">ลอย = ซ้อนบนเนื้อหา • ติดพื้นหลัง = อยู่หลังเนื้อหาทั้งหมด เลื่อนไปกับหน้า • ตรึงจอ = อยู่กับที่เมื่อเลื่อนหน้า</p>', 'col-span-2') : '') +
+                dkField('เรียงเลเยอร์', '<div class="flex gap-1"><button class="dk-b" title="ไว้หน้าสุด" onclick="dkZop(null,\'front\')">⤒ หน้าสุด</button><button class="dk-b" title="เลื่อนขึ้น 1 ชั้น" onclick="dkZop(null,\'up\')">▲</button><button class="dk-b" title="เลื่อนลง 1 ชั้น" onclick="dkZop(null,\'down\')">▼</button><button class="dk-b" title="ไว้หลังสุด" onclick="dkZop(null,\'back\')">⤓ หลังสุด</button></div>', 'col-span-2') +
+                (isC ? '' : dkField('ลำดับในแถว (order)', dkNumIn(e.ord == null ? '' : e.ord, "dkNum('ord',this.value)", { min: -20, max: 50, ph: 'เดิม' }), 'col-span-2')) +
+                dkField('ระยะห่างภายใน (padding px)', dkNumIn(st.padding ? parseFloat(st.padding) : '', "dkPx('padding',this.value)", { min: 0, ph: 'เดิม' }), 'col-span-2') +
+                '</div>' +
+                '<div class="flex flex-wrap gap-3 text-xs text-slate-300 pt-1">' +
+                '<label class="flex items-center gap-1.5"><input type="checkbox" ' + (e.hide ? 'checked' : '') + ' onchange="dkO(\'hide\',this.checked?1:\'\')"> ซ่อน</label>' +
+                '<label class="flex items-center gap-1.5"><input type="checkbox" ' + (e.hm ? 'checked' : '') + ' onchange="dkO(\'hm\',this.checked?1:\'\')"> ซ่อนบนมือถือ</label>' +
+                '<label class="flex items-center gap-1.5"><input type="checkbox" ' + (e.hd ? 'checked' : '') + ' onchange="dkO(\'hd\',this.checked?1:\'\')"> ซ่อนบนคอม</label></div>' +
+                '<button class="dk-b" onclick="dkO(\'w\',\'\');dkO(\'h\',\'\');dkRenderPanel()">ขนาดอัตโนมัติ</button>';
+            h += dkSec('ตำแหน่ง & ขนาด', 'fa-up-down-left-right', pb, false);
+            h += '</div>';
+            box.innerHTML = h;
+        }
+        // ---------- เลเยอร์ (ลำดับหน้า-หลัง) ----------
+        const DK_PIN = { float: '🎈 ลอยอิสระ (ซ้อนบนเนื้อหา)', bg: '🖼 ติดพื้นหลังหน้า (อยู่หลังเนื้อหา)', fix: '📌 ตรึงบนหน้าจอ' };
+        function dkLayerItems() {                   // ชิ้นที่เพิ่มเองที่มีผลจริง (หน้าหลัก + เลเยอร์ปัจจุบัน)
+            const L = dkLayer(), out = [];
+            DK.design.base.custom.forEach(c => out.push({ c, own: DK.target === 'base' }));
+            if (DK.target !== 'base') L.custom.forEach(c => out.push({ c, own: true }));
+            return out;
+        }
+        function dkZ(c) { return c && c.z != null && !isNaN(+c.z) ? +c.z : 30; }
+        function dkZop(id, op) {
+            let c, group, isOv = false, cur;
+            if (id == null) {
+                const s = DK.sel; if (!s) { dkToast('เลือกชิ้นก่อน', true); return; }
+                if (s.info.custom) id = s.key.slice(2); else isOv = true;
+            }
+            if (!isOv) {
+                const f = dkFindCustom(id); if (!f) return;
+                if (!f.own) { dkToast('ชิ้นนี้เป็นของ “หน้าหลัก” — กลับไปแก้ที่หน้าหลัก', true); return; }
+                c = f.c; cur = dkZ(c);
+                group = dkLayerItems().filter(x => x.c.id !== id && (x.c.pin || 'float') === (c.pin || 'float')).map(x => dkZ(x.c));
+            } else {
+                cur = dkEff().z != null ? +dkEff().z : 0;
+                group = dkLayerItems().map(x => dkZ(x.c));
+            }
+            let nz = cur;
+            const hi = group.filter(z => z > cur).sort((a, b) => a - b), lo = group.filter(z => z < cur).sort((a, b) => b - a), tie = group.some(z => z === cur);
+            if (op === 'front') nz = Math.max(cur, ...(group.length ? group : [cur])) + 10;
+            else if (op === 'back') nz = Math.min(cur, ...(group.length ? group : [cur])) - 10;
+            else if (op === 'up') { if (tie) nz = cur + 1; else if (hi.length) nz = hi[0] + 1; else { dkToast('อยู่หน้าสุดแล้ว'); return; } }
+            else if (op === 'down') { if (tie) nz = cur - 1; else if (lo.length) nz = lo[0] - 1; else { dkToast('อยู่หลังสุดแล้ว'); return; } }
+            nz = Math.max(-999, Math.min(999, nz));
+            if (nz === cur && !isOv) { dkToast(op === 'front' ? 'อยู่หน้าสุดแล้ว' : op === 'back' ? 'อยู่หลังสุดแล้ว' : 'ไม่มีการเปลี่ยนแปลง'); return; }
+            if (isOv) dkO('z', nz);
+            else dkChange('z:' + id, () => { c.z = nz; });
+            dkRenderLeft(); dkRenderPanel();
+        }
+        function dkLayerList() {
+            const items = dkLayerItems().slice().sort((a, b) => dkZ(b.c) - dkZ(a.c));
+            if (!items.length) return '<p class="text-[11px] text-slate-500">ยังไม่มีชิ้นที่เพิ่มเอง — เพิ่มรูป/ข้อความด้านบน แล้วจะมาเรียงชั้นที่นี่</p>';
+            const ic = { text: '🔤', button: '🔘', image: '🖼', shape: '⬛', emoji: '😀' };
+            return '<p class="text-[10px] text-slate-500 mb-1">บนสุด = อยู่หน้าสุด • แยกตามโหมดการวาง</p>' + items.map(x => {
+                const c = x.c, sel = DK.sel && DK.sel.key === 'c:' + c.id, d = x.own ? '' : ' disabled style="opacity:.35"';
+                const pinTag = c.pin === 'bg' ? '<span class="text-[9px] px-1 rounded bg-sky-500/20 text-sky-300">พื้นหลัง</span>' : c.pin === 'fix' ? '<span class="text-[9px] px-1 rounded bg-violet-500/20 text-violet-300">ตรึง</span>' : '';
+                return '<div class="flex items-center gap-1 mb-1 rounded-lg ' + (sel ? 'bg-amber-500/15' : '') + '">' +
+                    '<button class="dk-b flex-1 text-left truncate" onclick="dkSend({dk:\'select\',key:\'c:' + c.id + '\'})">' + (ic[c.type] || '▫') + ' ' + dkEsc((dkHtmlToPlain(c.t) || (c.type === 'image' ? 'รูปภาพ' : c.type)).slice(0, 16)) + ' ' + pinTag + (x.own ? '' : ' <span class="text-[9px] text-slate-500">(หลัก)</span>') + '</button>' +
+                    '<button class="dk-b" style="padding:4px 6px" title="หน้าสุด"' + d + ' onclick="dkZop(\'' + c.id + '\',\'front\')">⤒</button>' +
+                    '<button class="dk-b" style="padding:4px 6px" title="ขึ้น"' + d + ' onclick="dkZop(\'' + c.id + '\',\'up\')">▲</button>' +
+                    '<button class="dk-b" style="padding:4px 6px" title="ลง"' + d + ' onclick="dkZop(\'' + c.id + '\',\'down\')">▼</button>' +
+                    '<button class="dk-b" style="padding:4px 6px" title="หลังสุด"' + d + ' onclick="dkZop(\'' + c.id + '\',\'back\')">⤓</button>' +
+                    '<button class="dk-b" style="padding:4px 6px" title="ซ่อน/แสดง"' + d + ' onclick="dkToggleHide(\'' + c.id + '\')">' + (c.hide ? '🙈' : '👁') + '</button></div>';
+            }).join('');
+        }
+        function dkToggleHide(id) {
+            const f = dkFindCustom(id); if (!f || !f.own) return;
+            dkChange('hide:' + id, () => { if (f.c.hide) delete f.c.hide; else f.c.hide = 1; });
+            dkRenderLeft();
+        }
+        function dkTextColor(hex) { dkS('color', hex); dkS('-webkit-text-fill-color', hex); }
+        function dkTextGrad(clear) {
+            const c1 = dk$('dkTg1').value, c2 = dk$('dkTg2').value;
+            const m = { backgroundImage: clear ? '' : 'linear-gradient(90deg,' + c1 + ',' + c2 + ')', '-webkit-background-clip': clear ? '' : 'text', 'background-clip': clear ? '' : 'text', '-webkit-text-fill-color': clear ? '' : 'transparent' };
+            Object.keys(m).forEach(k => dkS(k, m[k]));
+        }
+        function dkBgColor() { dkS('backgroundColor', dkRgba(dk$('dkBgC').value, dk$('dkBgA').value / 100)); dkS('backgroundImage', 'none'); }
+        function dkGrad() { dkS('backgroundImage', 'linear-gradient(' + (parseInt(dk$('dkGrA').value, 10) || 0) + 'deg,' + dk$('dkGr1').value + ',' + dk$('dkGr2').value + ')'); }
+        function dkBorder(k, v) {
+            const e = dkEff().s || {};
+            if (k === 'w') { dkPx('borderWidth', v); if (v !== '' && !e.borderStyle) dkS('borderStyle', 'solid'); }
+            else if (k === 'c') { dkS('borderColor', v); if (!e.borderStyle) dkS('borderStyle', 'solid'); if (!e.borderWidth) dkPx('borderWidth', 2); }
+            else dkS('borderStyle', v);
+        }
+
+        // ---------- ฝั่งซ้าย: เครื่องมือ / แคมเปญ ----------
+        function dkTab(t) { DK.tab = t; dkRenderLeft(); }
+        function dkG(k, v) { dkChange('g:' + k, () => { const g = dkLayer().g; if (v === '' || v == null) delete g[k]; else g[k] = v; }); }
+        function dkRenderLeft() {
+            const box = dk$('dkLeft'); if (!box) return;
+            const L = dkLayer(), g = L.g;
+            let h = '<div class="flex gap-1 p-2 border-b border-slate-700"><button class="dk-b flex-1 ' + (DK.tab === 'tools' ? 'on' : '') + '" onclick="dkTab(\'tools\')">🧰 เครื่องมือ</button><button class="dk-b flex-1 ' + (DK.tab === 'camp' ? 'on' : '') + '" onclick="dkTab(\'camp\')">🎄 แคมเปญ</button></div><div class="p-3 space-y-3">';
+            if (DK.tab === 'tools') {
+                h += '<div><span class="dk-l">เพิ่มองค์ประกอบ (วางกลางจอตัวอย่าง แล้วลากได้)</span><div class="grid grid-cols-3 gap-1.5">' +
+                    '<button class="dk-b" onclick="dkAdd(\'heading\')"><i class="fa-solid fa-heading"></i><br>หัวข้อ</button>' +
+                    '<button class="dk-b" onclick="dkAdd(\'text\')"><i class="fa-solid fa-font"></i><br>ข้อความ</button>' +
+                    '<button class="dk-b" onclick="dkAdd(\'button\')"><i class="fa-solid fa-hand-pointer"></i><br>ปุ่ม</button>' +
+                    '<button class="dk-b" onclick="dkAddImage()"><i class="fa-solid fa-image"></i><br>รูปภาพ</button>' +
+                    '<button class="dk-b" onclick="dkAdd(\'rect\')"><i class="fa-regular fa-square"></i><br>สี่เหลี่ยม</button>' +
+                    '<button class="dk-b" onclick="dkAdd(\'circle\')"><i class="fa-regular fa-circle"></i><br>วงกลม</button>' +
+                    '<button class="dk-b col-span-3" onclick="dkAddEmoji()">😀 อีโมจิ / สติกเกอร์</button></div></div>';
+                h += '<div><span class="dk-l">เปิดส่วนที่ซ่อนอยู่ในตัวอย่าง</span><div class="flex flex-wrap gap-1"><button class="dk-b" onclick="dkSend({dk:\'ui\',what:\'sidebar\'})">เมนูข้าง</button><button class="dk-b" onclick="dkSend({dk:\'ui\',what:\'news\'})">ช่องประกาศ</button><button class="dk-b" onclick="dkSend({dk:\'ui\',what:\'mobilemenu\'})">เมนูมือถือ</button><button class="dk-b" onclick="dkSend({dk:\'ui\',what:\'close\'})">ปิด</button></div></div>';
+                const fopt = { '': 'ค่าเดิม (Prompt)' }; DK_FONTS.forEach(f => fopt[f] = f);
+                h += dkSec('ตั้งค่าทั้งหน้า', 'fa-globe',
+                    dkField('ฟอนต์ทั้งหน้า', dkSel(fopt, g.font || '', "dkG('font',this.value)")) +
+                    '<div class="grid grid-cols-2 gap-2 mt-2">' +
+                    dkField('สีพื้นหลังหน้า', '<div class="flex gap-1"><input type="color" class="dk-col" value="' + (g.bg || '#f8fafc') + '" oninput="dkG(\'bg\',this.value)"><button class="dk-b" onclick="dkG(\'bg\',\'\');dkRenderLeft()">เดิม</button></div>') +
+                    dkField('สีข้อความหลัก', '<div class="flex gap-1"><input type="color" class="dk-col" value="' + (g.text || '#1e293b') + '" oninput="dkG(\'text\',this.value)"><button class="dk-b" onclick="dkG(\'text\',\'\');dkRenderLeft()">เดิม</button></div>') + '</div>' +
+                    '<div class="flex gap-1 mt-2"><button class="dk-b" onclick="dkPickFile(u=>{dkG(\'bgImg\',u);dkRenderLeft()},\'bg\')">⬆ รูปพื้นหลังหน้า</button><button class="dk-b" onclick="dkG(\'bgImg\',\'\');dkRenderLeft()">ล้าง</button></div>', true);
+                h += dkSec('แถบประกาศด้านบน', 'fa-flag',
+                    '<input class="dk-in" placeholder="ข้อความ (เว้นว่างและไม่มีรูป = ไม่แสดงแถบ)" value="' + dkEsc(dkHtmlToPlain(g.bnT || '')) + '" oninput="dkG(\'bnT\',dkPlainToHtml(this.value))">' +
+                    '<div class="grid grid-cols-2 gap-2 mt-2">' + dkField('สีพื้น', '<input type="color" class="dk-col" value="' + (g.bnBg || '#b45309') + '" oninput="dkG(\'bnBg\',this.value)">') + dkField('สีตัวอักษร', '<input type="color" class="dk-col" value="' + (g.bnC || '#ffffff') + '" oninput="dkG(\'bnC\',this.value)">') + '</div>' +
+                    '<input class="dk-in mt-2" placeholder="ลิงก์เมื่อคลิก (ไม่บังคับ)" value="' + dkEsc(g.bnLink || '') + '" onchange="dkG(\'bnLink\',this.value.trim())">' +
+                    dkBannerImg(g), false);
+                h += dkSec('เอฟเฟกต์ของตกลงมา', 'fa-snowflake',
+                    '<input class="dk-in" placeholder="อีโมจิ เช่น ❄️🎄 (เว้นว่าง = ปิด)" value="' + dkEsc(g.fall || '') + '" oninput="dkG(\'fall\',this.value.trim())">' +
+                    '<div class="flex flex-wrap gap-1 mt-1">' + ['❄️', '🌸', '🍂', '🎆', '❤️', '💦', '⭐', '🎃', '🪷'].map(x => '<button class="dk-b" style="padding:4px 8px" onclick="dkG(\'fall\',\'' + x + '\');dkRenderLeft()">' + x + '</button>').join('') + '</div>' +
+                    '<div class="grid grid-cols-3 gap-2 mt-2">' + dkField('จำนวน', dkNumIn(g.fallN || '', "dkG('fallN',this.value)", { min: 3, max: 60, ph: '18' })) + dkField('ช้า-เร็ว (วิ)', dkNumIn(g.fallSp || '', "dkG('fallSp',this.value)", { min: 4, max: 40, ph: '12' })) + dkField('ขนาด', dkNumIn(g.fallSz || '', "dkG('fallSz',this.value)", { min: 10, max: 60, ph: '22' })) + '</div>', false);
+                // รายการที่เพิ่มเอง
+                const ovk = Object.keys(L.ov);
+                h += dkSec('ชั้นซ้อน (เลเยอร์) • ชิ้นที่เพิ่มเอง (' + dkLayerItems().length + ')', 'fa-layer-group', dkLayerList(), true);
+                h += '<div><span class="dk-l">แก้ไขของเดิม (' + ovk.length + ')</span>' +
+                    ovk.map(k => '<div class="flex items-center gap-1 text-[11px] mb-1"><button class="dk-b flex-1 text-left truncate" title="' + dkEsc(k) + '" onclick="dkSend({dk:\'select\',key:\'' + dkEsc(k).replace(/'/g, '') + '\'})">✎ ' + dkEsc(k.split('/').slice(-2).join('/')) + '</button></div>').join('') +
+                    '<button class="dk-b mt-1" style="color:#fb7185" onclick="dkClearLayer()">ล้างการแก้ไขทั้งหมดของเลเยอร์นี้</button></div>';
+            } else h += dkRenderCamp();
+            h += '</div>';
+            box.innerHTML = h;
+        }
+        // ---------- รูปในแถบประกาศ ----------
+        function dkGM(obj) {                        // ตั้งค่าหลายตัวของ g ในครั้งเดียว
+            dkChange('gm:' + Object.keys(obj).join(','), () => { const g = dkLayer().g; Object.keys(obj).forEach(k => { const v = obj[k]; if (v === '' || v == null || (typeof v === 'number' && isNaN(v))) delete g[k]; else g[k] = v; }); });
+        }
+        function dkBnPick() {
+            dkPickFile(async url => { const ar = await dkImgRatio(url); const h = 40; dkGM({ bnImg: url, bnImgAr: ar || '', bnImgH: h, bnImgW: ar ? Math.round(h * ar) : '' }); dkRenderLeft(); }, 'sticker');
+        }
+        function dkBnSize(k, v) {
+            const g = dkLayer().g, n = v === '' ? '' : parseFloat(v), ar = +g.bnImgAr || 0;
+            if (n !== '' && !isNaN(n) && g.bnImgLk !== 0 && ar > 0 && (k === 'bnImgW' || k === 'bnImgH')) {
+                return dkGM(k === 'bnImgW' ? { bnImgW: n, bnImgH: Math.round(n / ar) } : { bnImgH: n, bnImgW: Math.round(n * ar) });
+            }
+            dkG(k, n);
+        }
+        function dkBannerImg(g) {
+            const u = g.bnImg ? (typeof thImg === 'function' ? (thImg(g.bnImg) || g.bnImg) : g.bnImg) : '';
+            const as = g.bnImgAs || 'inline';
+            return '<div class="rounded-lg border border-slate-700 p-2 space-y-2 mt-2"><span class="dk-l">🖼 รูปในแถบประกาศ</span>' +
+                (u ? '<div style="height:48px;border-radius:8px;border:1px solid #334155;background:#0f172a url(\'' + dkEsc(u) + '\') center/contain no-repeat"></div>' : '') +
+                '<div class="flex gap-1"><button class="dk-b" onclick="dkBnPick()">⬆ ' + (g.bnImg ? 'เปลี่ยนรูป' : 'อัปโหลดรูป') + '</button><button class="dk-b" onclick="dkGM({bnImg:\'\',bnImgAr:\'\',bnImgW:\'\',bnImgH:\'\'});dkRenderLeft()">ล้าง</button></div>' +
+                '<input class="dk-in" placeholder="หรือวางลิงก์รูป https://…" value="' + dkEsc(g.bnImg || '') + '" onchange="dkGM({bnImg:this.value.trim(),bnImgAr:\'\'});dkRenderLeft()">' +
+                (g.bnImg ? (
+                    dkField('รูปแสดงแบบ', dkSel({ inline: 'รูปในแถบ (อยู่ข้างข้อความ)', bg: 'รูปเป็นพื้นหลังของแถบ' }, as, "dkG('bnImgAs',this.value==='inline'?'':this.value);dkRenderLeft()")) +
+                    (as === 'inline' ? dkField('ตำแหน่งรูป', dkSel({ left: 'ซ้ายของข้อความ', right: 'ขวาของข้อความ', center: 'กลาง (ข้อความอยู่ใต้/ไม่แสดง)' }, g.bnImgPos || 'left', "dkG('bnImgPos',this.value)")) : dkField('การจัดรูป', dkSel({ cover: 'เต็มแถบ (ตัดขอบ)', contain: 'เห็นครบทั้งรูป', repeat: 'ซ้ำเป็นลาย' }, g.bnImgFit || 'cover', "dkG('bnImgFit',this.value)"))) +
+                    (as === 'inline' ? '<div class="grid grid-cols-2 gap-2">' + dkField('กว้างรูป (px)', dkNumIn(g.bnImgW || '', "dkBnSize('bnImgW',this.value)", { min: 8, max: 800, ph: 'auto' })) + dkField('สูงรูป (px)', dkNumIn(g.bnImgH || '', "dkBnSize('bnImgH',this.value)", { min: 8, max: 400, ph: '40' })) + '</div>' +
+                        '<label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" ' + (g.bnImgLk !== 0 ? 'checked' : '') + ' onchange="dkG(\'bnImgLk\',this.checked?\'\':0)"> 🔒 ล็อกสัดส่วนรูป</label>' : '') +
+                    dkField('ความสูงของแถบ (px)', dkNumIn(g.bnH || '', "dkBnSize('bnH',this.value)", { min: 24, max: 600, ph: 'อัตโนมัติ' }))
+                ) : '<p class="text-[10px] text-slate-500">ใส่รูปแล้วจะกำหนดขนาด/ตำแหน่งได้ที่นี่ (ใช้ได้ทั้งหน้าหลักและแคมเปญ)</p>') + '</div>';
+        }
+        function dkClearLayer() {
+            if (!confirm('ล้างการแก้ไขทั้งหมดของ ' + (DK.target === 'base' ? 'หน้าหลัก' : 'แคมเปญนี้') + ' ให้กลับเป็นต้นฉบับ? (ย้อนกลับได้ด้วย Ctrl+Z ก่อนกดบันทึก)')) return;
+            dkChange('clear', () => { const L = dkLayer(); L.ov = {}; L.custom = []; L.g = {}; });
+            DK.sel = null; dkRenderPanel(); dkRenderLeft();
+        }
+
+        // ---------- แคมเปญตามฤดูกาล ----------
+        function dkInWindow(c, now) {
+            const s = Date.parse((c.start || '') + ':00+07:00'), e = Date.parse((c.end || '') + ':00+07:00'), TZ = 7 * 3600 * 1000;
+            if (isNaN(s) || isNaN(e) || e < s) return false;
+            if (!c.yearly) return now >= s && now <= e;
+            const d = new Date(s + TZ), y0 = new Date(now + TZ).getUTCFullYear();
+            for (let y = y0 - 1; y <= y0; y++) { const st = Date.UTC(y, d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes()) - TZ; if (now >= st && now <= st + (e - s)) return true; }
+            return false;
+        }
+        function dkCampStatus(c) {
+            if (c.enabled === false) return ['ปิดใช้งาน', 'bg-slate-700 text-slate-300'];
+            const now = Date.now();
+            if (isNaN(Date.parse(c.start + ':00+07:00')) || isNaN(Date.parse(c.end + ':00+07:00'))) return ['ยังไม่ตั้งวันที่', 'bg-rose-500/20 text-rose-300'];
+            if (dkInWindow(c, now)) return ['● กำลังใช้งานอยู่', 'bg-emerald-500/20 text-emerald-300'];
+            const s = Date.parse(c.start + ':00+07:00'), e = Date.parse(c.end + ':00+07:00');
+            if (!c.yearly && now > e) return ['สิ้นสุดแล้ว', 'bg-slate-700 text-slate-400'];
+            return ['รอถึงวันเริ่ม', 'bg-amber-500/20 text-amber-300'];
+        }
+        function dkRenderCamp() {
+            let h = '<p class="text-[11px] text-slate-400 leading-relaxed">แคมเปญ = ดีไซน์ที่ <b>ซ้อนทับ</b> หน้าหลัก เฉพาะช่วงวันที่กำหนด (เวลาไทย) พอพ้นช่วง หน้า index กลับเป็นหน้าหลักเอง ส่วนที่ไม่ได้แก้ยังเหมือนต้นฉบับ • ถ้าหลายแคมเปญซ้อนกัน ตัวที่ “ลำดับ” มากกว่าจะอยู่ทับ</p>';
+            h += '<div class="flex gap-1"><select id="dkPreset" class="dk-in">' + DK_PRESETS.map((p, i) => '<option value="' + i + '">' + p.n + '</option>').join('') + '</select><button class="dk-b on" onclick="dkAddCamp()">+ เพิ่ม</button></div>';
+            h += '<button class="dk-b w-full ' + (DK.target === 'base' ? 'on' : '') + '" onclick="dkSetTarget(\'base\')">🏠 แก้ไขหน้าหลัก (ใช้ตลอดเวลา)</button>';
+            DK.design.campaigns.forEach(c => {
+                const stt = dkCampStatus(c), act = DK.target === c.id;
+                h += '<div class="rounded-xl border ' + (act ? 'border-amber-400 bg-amber-500/5' : 'border-slate-700 bg-navy-800/60') + ' p-2.5 space-y-1.5">' +
+                    '<div class="flex items-center gap-1.5"><input class="dk-in" style="font-weight:700" value="' + dkEsc(c.name) + '" onchange="dkCampSet(\'' + c.id + '\',\'name\',this.value)"><label class="flex items-center gap-1 text-[11px] text-slate-300 shrink-0"><input type="checkbox" ' + (c.enabled !== false ? 'checked' : '') + ' onchange="dkCampSet(\'' + c.id + '\',\'enabled\',this.checked);dkRenderLeft()"> ใช้</label></div>' +
+                    '<span class="inline-block text-[10px] px-2 py-0.5 rounded-full ' + stt[1] + '">' + stt[0] + '</span>' +
+                    '<div class="grid grid-cols-1 gap-1"><span class="dk-l">เริ่ม</span><input type="datetime-local" class="dk-in" value="' + dkEsc(c.start || '') + '" onchange="dkCampSet(\'' + c.id + '\',\'start\',this.value);dkRenderLeft()"><span class="dk-l">สิ้นสุด</span><input type="datetime-local" class="dk-in" value="' + dkEsc(c.end || '') + '" onchange="dkCampSet(\'' + c.id + '\',\'end\',this.value);dkRenderLeft()"></div>' +
+                    '<div class="flex items-center justify-between gap-2 text-[11px] text-slate-300"><label class="flex items-center gap-1"><input type="checkbox" ' + (c.yearly ? 'checked' : '') + ' onchange="dkCampSet(\'' + c.id + '\',\'yearly\',this.checked);dkRenderLeft()"> ทำซ้ำทุกปี</label><label class="flex items-center gap-1">ลำดับ <input type="number" class="dk-in" style="width:54px" value="' + (c.priority || 0) + '" onchange="dkCampSet(\'' + c.id + '\',\'priority\',parseInt(this.value,10)||0)"></label></div>' +
+                    (c.note ? '<p class="text-[10px] text-amber-300">⚠ ' + dkEsc(c.note) + '</p>' : '') +
+                    '<div class="flex gap-1"><button class="dk-b flex-1 ' + (act ? 'on' : '') + '" onclick="dkSetTarget(\'' + c.id + '\')">🎨 ออกแบบ</button><button class="dk-b" title="คัดลอก" onclick="dkCampDup(\'' + c.id + '\')">⧉</button><button class="dk-b" style="color:#fb7185" onclick="dkCampDel(\'' + c.id + '\')">🗑</button></div></div>';
+            });
+            if (!DK.design.campaigns.length) h += '<p class="text-xs text-slate-500 text-center py-3">ยังไม่มีแคมเปญ — เลือกเทมเพลตด้านบนแล้วกด “+ เพิ่ม”</p>';
+            return h;
+        }
+        function dkCampSet(id, k, v) { dkChange('camp:' + id + k, () => { const c = DK.design.campaigns.find(x => x.id === id); if (c) { c[k] = v; if (k === 'start' || k === 'end') delete c.note; } }); dkRenderTargets(); }
+        function dkAddCamp() {
+            const p = DK_PRESETS[parseInt(dk$('dkPreset').value, 10) || 0], Y = new Date().getFullYear();
+            const c = dkNorm({ id: 'camp_' + Math.random().toString(36).slice(2, 8), name: p.n, enabled: true, yearly: !!p.y, priority: DK.design.campaigns.length, start: p.s ? Y + '-' + p.s : '', end: '', note: p.note || '' });
+            if (p.s) { const ey = (p.e < p.s) ? Y + 1 : Y; c.end = ey + '-' + p.e; }
+            if (p.fall) c.g.fall = p.fall;
+            if (p.bn) { c.g.bnT = dkEsc(p.bn); if (p.bg) c.g.bnBg = p.bg; c.g.bnC = '#ffffff'; }
+            dkChange('addcamp', () => { DK.design.campaigns.push(c); });
+            dkSetTarget(c.id); dkToast('เพิ่มแคมเปญ “' + c.name + '” แล้ว — ออกแบบได้เลย / ปรับวันที่ในแท็บแคมเปญ');
+        }
+        function dkCampDup(id) {
+            const c = DK.design.campaigns.find(x => x.id === id); if (!c) return;
+            const n = JSON.parse(JSON.stringify(c)); n.id = 'camp_' + Math.random().toString(36).slice(2, 8); n.name += ' (สำเนา)';
+            n.custom.forEach(x => x.id = dkRid());
+            dkChange('dupcamp', () => { DK.design.campaigns.push(n); }); dkRenderTargets(); dkRenderLeft();
+        }
+        function dkCampDel(id) {
+            const c = DK.design.campaigns.find(x => x.id === id); if (!c || !confirm('ลบแคมเปญ “' + c.name + '”?')) return;
+            dkChange('delcamp', () => { DK.design.campaigns = DK.design.campaigns.filter(x => x.id !== id); });
+            if (DK.target === id) DK.target = 'base';
+            DK.sel = null; dkPush(); dkRenderTargets(); dkRenderLeft(); dkRenderPanel();
+        }
+        function dkSetTarget(t) {
+            DK.target = t; DK.sel = null; dkPush(); dkRenderTargets(); dkRenderLeft(); dkRenderPanel();
+            if (DK.view) dkSetView(false);
+        }
+        function dkRenderTargets() {
+            const sel = dk$('dkTarget'); if (!sel) return;
+            sel.innerHTML = '<option value="base">🏠 หน้าหลัก (ปกติ)</option>' + DK.design.campaigns.map(c => '<option value="' + c.id + '">🎄 แคมเปญ: ' + dkEsc(c.name) + '</option>').join('');
+            sel.value = DK.target;
+            const b = dk$('dkLayerNote'); const c = dkCamp();
+            if (b) { b.classList.toggle('hidden', !c); if (c) b.innerHTML = '🎄 กำลังแก้ <b>แคมเปญ “' + dkEsc(c.name) + '”</b> — ซ้อนทับหน้าหลัก (' + dkEsc(c.start || '?') + ' → ' + dkEsc(c.end || '?') + (c.yearly ? ' • ทุกปี' : '') + ')'; }
+        }
+
+        // ---------- มุมมอง / อุปกรณ์ ----------
+        function dkSetAs(v) {
+            if (DK.dirty && !confirm('เปลี่ยนมุมมองจะโหลดตัวอย่างใหม่ (การแก้ไขของคุณยังอยู่ ไม่หาย) ดำเนินการต่อ?')) { dk$('dkAs').value = DK.as; return; }
+            DK.as = v; DK.sel = null; DK.ready = false; dkRenderPanel();
+            dk$('dkFrame').setAttribute('src', 'index.html?dk=edit&dkas=' + v + '&_=' + Date.now());
+        }
+        function dkSetDevice(d) {
+            if (DK.device !== d) DK.zoom = null;           // เปลี่ยนอุปกรณ์ = กลับไปโหมดพอดีจอ
+            DK.device = d;
+            document.querySelectorAll('[data-dkdev]').forEach(b => b.classList.toggle('on', b.dataset.dkdev === d));
+            dkLayout();
+        }
+        // DK.zoom = null → "พอดีจอ" (ปรับอัตโนมัติ) / ตัวเลข 0.25–2 → ซูมเอง
+        function dkLayout() {
+            const wrap = dk$('dkStageWrap'), holder = dk$('dkHolder'), f = dk$('dkFrame'); if (!wrap || !f) return;
+            const W = { desktop: 1366, tablet: 820, mobile: 390 }[DK.device] || 1366;
+            const avail = wrap.clientWidth - 8, fit = Math.min(1, avail / W);
+            const k = DK.zoom == null ? fit : DK.zoom, H = Math.max(520, Math.round(window.innerHeight * 0.76));
+            const oldW = holder.offsetWidth, cx = oldW ? (wrap.scrollLeft + wrap.clientWidth / 2) / oldW : 0.5;   // จำจุดกึ่งกลางไว้ ซูมแล้วไม่กระโดด
+            DK.k = k;
+            f.style.width = W + 'px'; f.style.height = Math.round(H / k) + 'px'; f.style.transform = 'scale(' + k + ')'; f.style.transformOrigin = 'top left';
+            holder.style.width = Math.round(W * k) + 'px'; holder.style.height = H + 'px';
+            const newW = holder.offsetWidth;
+            wrap.scrollLeft = newW > wrap.clientWidth ? Math.max(0, cx * newW - wrap.clientWidth / 2) : 0;
+            dk$('dkScale').textContent = W + 'px • ' + Math.round(k * 100) + '%';
+            const rg = dk$('dkZoomRange'), lb = dk$('dkZoomLbl'), fb = dk$('dkZoomFitBtn');
+            if (rg) rg.value = Math.round(k * 100); if (lb) lb.textContent = Math.round(k * 100) + '%'; if (fb) fb.classList.toggle('on', DK.zoom == null);
+        }
+        function dkZoomSet(k) { k = Number(k); if (!isFinite(k)) return; DK.zoom = Math.round(Math.min(2, Math.max(0.25, k)) * 100) / 100; dkLayout(); }
+        function dkZoomBy(d) { dkZoomSet((DK.k || 1) + d); }
+        function dkZoomFit() { DK.zoom = null; dkLayout(); }
+        // Ctrl + ล้อเมาส์ = ซูม (ทั้งบริเวณขอบช่องแสดงผล และบนตัวหน้า index ในกรอบ)
+        function dkWheelZoom(e) { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); dkZoomBy(e.deltaY < 0 ? 0.05 : -0.05); }
+        (function () {
+            const w = dk$('dkStageWrap'), f = dk$('dkFrame');
+            if (w) w.addEventListener('wheel', dkWheelZoom, { passive: false });
+            if (f) f.addEventListener('load', () => { try { f.contentWindow.document.addEventListener('wheel', dkWheelZoom, { passive: false }); } catch (e) { } });
+        })();
+        window.addEventListener('resize', () => { if (!dk$('section-indexdesign').classList.contains('hidden')) dkLayout(); });
+        function dkSetView(on, sim) {
+            DK.view = on; DK.sim = on ? (sim === undefined ? DK.sim : sim) : null;
+            if (!on) DK.sim = null;
+            dk$('dkViewBtn').classList.toggle('on', on); dk$('dkViewBtn').innerHTML = on ? '✎ กลับไปแก้ไข' : '👁 ดูตัวอย่างเหมือนจริง';
+            dk$('dkSimNote').classList.toggle('hidden', !on);
+            dkMode(); dkPush();
+        }
+        function dkSimulate() {
+            const v = dk$('dkSimAt').value; if (!v) { dkToast('เลือกวัน-เวลาที่ต้องการจำลองก่อน', true); return; }
+            DK.sim = Date.parse(v + ':00+07:00'); DK.view = true;
+            dk$('dkViewBtn').classList.add('on'); dk$('dkViewBtn').innerHTML = '✎ กลับไปแก้ไข'; dk$('dkSimNote').classList.remove('hidden');
+            dkMode(); dkPush(); dkToast('กำลังแสดงหน้าเว็บตามวันที่ ' + v.replace('T', ' '));
+        }
+        function dkToggleView() { dkSetView(!DK.view, null); }
+
+        // ---------- บันทึก / นำไปใช้งาน ----------
+        function dkStatus() {
+            const el = dk$('dkStatus'); if (!el) return;
+            let t, c;
+            if (DK.dirty) { t = '● มีการแก้ไขที่ยังไม่บันทึก'; c = 'bg-amber-500/15 text-amber-300 border-amber-500/40'; }
+            else if (!DK.liveSame) { t = '✓ บันทึกร่างแล้ว • ยังไม่ได้นำไปใช้งาน'; c = 'bg-sky-500/15 text-sky-300 border-sky-500/40'; }
+            else { t = '✓ ตรงกับหน้า index ที่ใช้งานอยู่'; c = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'; }
+            el.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold border ' + c; el.textContent = t;
+            const rb = dk$('dkRollback'); if (rb) rb.disabled = !DK.hasPrev;
+        }
+        function dkWho() { try { const t = JSON.parse(sessionStorage.getItem('loggedInTeacher') || 'null'); return (t && (t.email || t.fullName)) || 'admin'; } catch (e) { return 'admin'; } }
+        async function dkSave(silent) {
+            const body = JSON.stringify(DK.design);
+            if (body.length > 600000) { alert('ข้อมูลดีไซน์ใหญ่เกินไป กรุณาลดจำนวนชิ้นที่เพิ่มเอง'); return false; }
+            const b = dk$('dkSaveBtn'); b.disabled = true; b.textContent = '⏳ กำลังบันทึก…';
+            try {
+                const r = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'save_index_design', design: body, updatedBy: dkWho() }, 90000), 'บันทึกไม่สำเร็จ');
+                DK.dirty = false; DK.liveSame = !!r.liveSame; DK.hasPrev = !!r.hasPrev; dkStatus(); if (!silent) dkToast('✓ บันทึกร่างเรียบร้อย (ยังไม่เปลี่ยนหน้า index จริง จนกว่าจะกด “นำไปใช้งาน”)');
+                return true;
+            } catch (e) { alert('❌ ' + e.message); return false; }
+            finally { b.disabled = false; b.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> บันทึก'; }
+        }
+        async function dkPublish() {
+            if (!confirm('นำดีไซน์นี้ไปใช้งานที่หน้า index จริงตอนนี้เลยหรือไม่?\n(ฟังก์ชันทั้งหมดยังทำงานเหมือนเดิม เปลี่ยนเฉพาะหน้าตา • ย้อนกลับได้ด้วยปุ่ม “ย้อนเวอร์ชัน”)')) return;
+            const body = JSON.stringify(DK.design);
+            if (body.length > 600000) { alert('ข้อมูลดีไซน์ใหญ่เกินไป'); return; }
+            const b = dk$('dkPubBtn'); b.disabled = true; b.textContent = '⏳ กำลังนำไปใช้…';
+            try {
+                const r = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'publish_index_design', design: body, updatedBy: dkWho() }, 90000), 'นำไปใช้งานไม่สำเร็จ');
+                DK.dirty = false; DK.liveSame = true; DK.hasPrev = !!r.hasPrev; dkStatus(); dkToast('🚀 นำไปใช้งานที่หน้า index แล้ว (ผู้ใช้จะเห็นภายในประมาณ 1 นาที)');
+            } catch (e) { alert('❌ ' + e.message); }
+            finally { b.disabled = false; b.innerHTML = '<i class="fa-solid fa-rocket"></i> นำไปใช้งาน'; }
+        }
+        async function dkRollback() {
+            if (!confirm('ย้อนกลับไปเวอร์ชันที่ใช้งานก่อนหน้า? (ดีไซน์ปัจจุบันที่กำลังใช้จะถูกสลับเป็นเวอร์ชันสำรอง)')) return;
+            try {
+                const r = ensureOk(await postJSON(APP_SCRIPT_URL, { action: 'rollback_index_design', updatedBy: dkWho() }, 60000), 'ย้อนเวอร์ชันไม่สำเร็จ');
+                DK.design = dkParse(r.design || ''); DK.hist = []; DK.fut = []; DK.dirty = false; DK.liveSame = true; DK.hasPrev = !!r.hasPrev; DK.target = 'base'; DK.sel = null;
+                dkPush(); dkRenderAll(); dkToast('↩ ย้อนเวอร์ชันแล้ว');
+            } catch (e) { alert('❌ ' + e.message); }
+        }
+        function dkExport() {
+            const blob = new Blob([JSON.stringify(DK.design, null, 1)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'index-design-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+        }
+        function dkImport() {
+            const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+            inp.onchange = async () => {
+                const f = inp.files[0]; if (!f) return;
+                try { const d = dkParse(await f.text()); if (!confirm('นำเข้าไฟล์ดีไซน์นี้มาแทนที่ดีไซน์ปัจจุบัน?')) return; dkChange('import', () => { DK.design = d; }); DK.target = 'base'; DK.sel = null; dkRenderAll(); }
+                catch (e) { alert('ไฟล์ไม่ถูกต้อง'); }
+            };
+            inp.click();
+        }
+        // ---------- รีเซ็ตดีไซน์ (กลับไปแบบเดิม) ----------
+        // ทุกตัวเลือกทำเฉพาะในหน้าจอแก้ไข + ย้อนกลับได้ด้วย Ctrl+Z / ปุ่มย้อนกลับ
+        // และ "ไม่แตะหน้า index จริง" จนกว่าจะกด บันทึก / นำไปใช้งาน เอง
+        function dkResetClose() { const m = dk$('dkResetModal'); if (m) m.remove(); document.removeEventListener('keydown', dkResetEsc, true); }
+        function dkResetEsc(e) { if (e.key === 'Escape') { e.stopPropagation(); dkResetClose(); } }
+        function dkReset() {
+            if (!DK.design || dk$('dkResetModal')) return;
+            const lname = DK.target === 'base' ? 'หน้าหลัก (ปกติ)' : ('แคมเปญ: ' + ((dkCamp() || {}).name || ''));
+            const opts = [
+                { k: 'live', ic: '🌐', t: 'กลับไปเป็นแบบที่ใช้งานอยู่จริงตอนนี้', d: 'ทิ้งการแก้ไขทั้งหมดที่ทำไว้ แล้วโหลดดีไซน์ที่นำไปใช้งานอยู่บนหน้า index จริงมาแทน' },
+                { k: 'layer', ic: '🧹', t: 'รีเซ็ตเฉพาะที่กำลังแก้อยู่: ' + lname, d: 'ล้างการแก้ไขและชิ้นที่เพิ่มเองของส่วนนี้ให้กลับเป็นต้นฉบับ (แคมเปญอื่นไม่ถูกแตะ)' },
+                { k: 'all', ic: '♻️', t: 'รีเซ็ตทั้งหมดกลับเป็นต้นฉบับ', d: 'ลบการออกแบบและแคมเปญทั้งหมด ให้หน้า index เหมือนตอนยังไม่เคยออกแบบ' }
+            ];
+            const ov = document.createElement('div'); ov.id = 'dkResetModal';
+            ov.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(2,6,23,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px';
+            ov.innerHTML = '<div style="width:100%;max-width:460px;background:#0f172a;border:1px solid #334155;border-radius:18px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);color:#e2e8f0">'
+                + '<div style="font-size:16px;font-weight:800;margin-bottom:4px">♻️ รีเซ็ตดีไซน์</div>'
+                + '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px">เลือกว่าจะกลับไปเป็นแบบไหน — ย้อนกลับได้ด้วย <b>Ctrl+Z</b> และ <b>ยังไม่เปลี่ยนหน้า index จริง</b> จนกว่าจะกด “นำไปใช้งาน”</div>'
+                + opts.map(o => '<button type="button" data-rk="' + o.k + '" style="display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px 12px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer">'
+                    + '<div style="font-size:13px;font-weight:700">' + o.ic + ' ' + dkEsc(o.t) + '</div><div style="font-size:11px;color:#94a3b8;margin-top:2px">' + dkEsc(o.d) + '</div></button>').join('')
+                + '<button type="button" data-rk="cancel" style="width:100%;padding:9px;border-radius:12px;border:1px solid #475569;background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer">ยกเลิก</button></div>';
+            ov.addEventListener('click', e => {
+                if (e.target === ov) return dkResetClose();
+                const b = e.target.closest('[data-rk]'); if (!b) return;
+                const k = b.getAttribute('data-rk'); dkResetClose();
+                if (k !== 'cancel') dkDoReset(k);
+            });
+            ov.querySelectorAll('[data-rk]').forEach(b => { b.onmouseenter = () => { if (b.getAttribute('data-rk') !== 'cancel') b.style.borderColor = '#f59e0b'; }; b.onmouseleave = () => { b.style.borderColor = ''; }; });
+            document.body.appendChild(ov);
+            document.addEventListener('keydown', dkResetEsc, true);
+        }
+        async function dkDoReset(kind) {
+            const grp = 'reset_' + Date.now();
+            if (DK.view) dkSetView(false);
+            if (kind === 'layer') {
+                dkChange(grp, () => { const L = dkLayer(); L.ov = {}; L.custom = []; L.g = {}; DK.sel = null; });
+                dkRenderAll(); dkToast('♻️ รีเซ็ตส่วนนี้แล้ว (กด Ctrl+Z เพื่อย้อนกลับ)'); return;
+            }
+            if (kind === 'all') {
+                dkChange(grp, () => { DK.design = dkEmpty(); DK.target = 'base'; DK.sel = null; });
+                dkRenderAll(); dkToast('♻️ รีเซ็ตทั้งหมดเป็นต้นฉบับแล้ว (กด Ctrl+Z เพื่อย้อนกลับ)'); return;
+            }
+            // kind === 'live'
+            try {
+                const res = await fetch(APP_SCRIPT_URL + '?action=get_index_design&slot=live&t=' + Date.now());
+                const r = ensureOk(await res.json(), 'โหลดดีไซน์ที่ใช้งานอยู่ไม่สำเร็จ');
+                const d = dkParse(r.design || '');
+                dkChange(grp, () => { DK.design = d; DK.target = 'base'; DK.sel = null; });
+                dkRenderAll(); dkToast(r.design ? '🌐 กลับไปเป็นแบบที่ใช้งานอยู่จริงแล้ว (กด Ctrl+Z เพื่อย้อนกลับ)' : '🌐 ตอนนี้ยังไม่เคยนำดีไซน์ไปใช้ จึงกลับเป็นต้นฉบับ');
+            } catch (e) { alert('❌ ' + e.message); }
+        }
+        function dkRenderAll() { dkRenderTargets(); dkRenderLeft(); dkRenderPanel(); dkStatus(); dkUndoBtns(); }
+        async function dkLoad() {
+            try {
+                const res = await fetch(APP_SCRIPT_URL + '?action=get_index_design&slot=draft&t=' + Date.now());
+                const r = ensureOk(await res.json(), 'โหลดดีไซน์ไม่สำเร็จ');
+                DK.design = dkParse(r.design || ''); DK.liveSame = !!r.liveSame; DK.hasPrev = !!r.hasPrev; DK.liveAt = r.liveAt || ''; DK.draftAt = r.draftAt || '';
+                if (!r.design) DK.liveSame = true;           // ยังไม่เคยออกแบบ = ตรงกับต้นฉบับ
+            } catch (e) {
+                DK.design = DK.design || dkEmpty(); dkToast('โหลดดีไซน์จากชีตไม่ได้: ' + e.message, true);
+            }
+            DK.loaded = true; DK.dirty = false; dkRenderAll();
+        }
+        async function dkOpen() {
+            const f = dk$('dkFrame');
+            if (!f.getAttribute('src')) f.setAttribute('src', 'index.html?dk=edit&dkas=' + DK.as + '&_=' + Date.now());
+            if (!DK.design) DK.design = dkEmpty();
+            dkSetDevice(DK.device);
+            if (!DK.loaded) { dkRenderAll(); await dkLoad(); dkPush(); }
+            dkLayout();
+        }
+        window.addEventListener('beforeunload', e => { if (DK.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
         document.getElementById('sidebarToggle').addEventListener('click', () => {
             document.getElementById('sidebar').classList.toggle('-translate-x-full');
