@@ -1001,6 +1001,7 @@
                         <button id="dkViewBtn" class="dk-b" onclick="dkToggleView()">👁 ดูตัวอย่างเหมือนจริง</button>
                         <div class="flex items-center gap-1"><input type="datetime-local" id="dkSimAt" class="dk-in" style="width:auto" title="จำลองวัน-เวลา เพื่อดูว่าแคมเปญไหนจะขึ้น"><button class="dk-b" onclick="dkSimulate()">📅 จำลองวันที่</button></div>
                         <div class="flex-1"></div>
+                        <button class="dk-b" onclick="dkReloadFrame()" title="โหลดหน้า index ล่าสุดใหม่ในกรอบตัวอย่าง (การแก้ไขที่ยังไม่บันทึกไม่หาย)"><i class="fa-solid fa-rotate"></i> โหลดตัวอย่างใหม่</button>
                         <button class="dk-b" onclick="dkExport()" title="สำรองเป็นไฟล์"><i class="fa-solid fa-download"></i></button>
                         <button class="dk-b" onclick="dkImport()" title="นำเข้าไฟล์"><i class="fa-solid fa-upload"></i></button>
                         <button id="dkRollback" class="dk-b" onclick="dkRollback()" disabled><i class="fa-solid fa-clock-rotate-left"></i> ย้อนเวอร์ชัน</button>
@@ -5080,6 +5081,11 @@
             if (DK.dirty && !confirm('เปลี่ยนมุมมองจะโหลดตัวอย่างใหม่ (การแก้ไขของคุณยังอยู่ ไม่หาย) ดำเนินการต่อ?')) { dk$('dkAs').value = DK.as; return; }
             DK.as = v; DK.sel = null; DK.ready = false; dkRenderPanel();
             dk$('dkFrame').setAttribute('src', 'index.html?dk=edit&dkas=' + v + '&_=' + Date.now());
+        }
+        function dkReloadFrame() {
+            DK.sel = null; DK.ready = false; dkRenderPanel();
+            dk$('dkFrame').setAttribute('src', 'index.html?dk=edit&dkas=' + DK.as + '&_=' + Date.now());
+            dkToast('กำลังโหลดหน้า index ล่าสุด…');
         }
         function dkSetDevice(d) {
             if (DK.device !== d) DK.zoom = null;           // เปลี่ยนอุปกรณ์ = กลับไปโหมดพอดีจอ
