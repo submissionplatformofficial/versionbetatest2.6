@@ -163,6 +163,14 @@
         .menu-item:hover { padding-left: 1.1rem; }
         .stat-card { transition: transform .3s ease, box-shadow .3s ease; }
         .stat-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -18px rgba(11,19,43,0.35); }
+        .stat-featured { background-image: radial-gradient(120% 90% at 100% 0%, rgba(251,191,36,0.20), transparent 55%), linear-gradient(160deg, #0B132B 0%, #1C2541 100%); box-shadow: 0 20px 45px -15px rgba(251,191,36,0.45); }
+        .stat-featured:hover { box-shadow: 0 26px 55px -14px rgba(251,191,36,0.6); }
+        .stat-number-featured { text-shadow: 0 0 24px rgba(251,191,36,0.45); }
+        .live-dot { width: 7px; height: 7px; border-radius: 999px; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,0.7); animation: livePulse 1.8s infinite; }
+        @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.7); } 70% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+        .stat-card:hover .stat-icon { transform: scale(1.1) rotate(-4deg); }
+        .stat-icon { transition: transform .3s ease; }
+        @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
         .prog-card { transition: transform .3s ease, border-color .3s ease, background .3s ease; }
         .prog-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.09); }
         .section-kicker { display: inline-flex; align-items: center; gap: .6rem; }
@@ -410,20 +418,24 @@
     <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
         <div id="quickStatsOrShortcuts" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
+                <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center text-lg"><i class="fa-solid fa-user-graduate"></i></span>
                 <div id="statStudents" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
                 <div class="text-slate-500 text-sm font-medium mt-1">นักเรียน-นักศึกษาทุกระดับ</div>
             </div>
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-indigo-700 p-6">
+                <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg"><i class="fa-solid fa-chalkboard-user"></i></span>
                 <div id="statTeachers" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
                 <div class="text-slate-500 text-sm font-medium mt-1">คณาจารย์และบุคลากร</div>
             </div>
-            <div class="stat-card bg-navy-900 rounded-2xl shadow-xl border border-navy-800 border-t-4 border-t-amber-400 p-6">
-                <div class="text-amber-400 text-3xl sm:text-4xl font-extrabold">98%</div>
-                <div class="text-slate-300 text-sm font-medium mt-1">ศึกษาต่อหรือมีงานทำ</div>
+            <div class="stat-card stat-featured bg-navy-900 rounded-2xl shadow-xl border border-navy-800 border-t-4 border-t-amber-400 p-6 relative overflow-hidden"><span class="absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-2 py-0.5"><span class="live-dot"></span>ONLINE</span>
+                <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                <div class="stat-number-featured text-amber-400 text-4xl sm:text-5xl font-extrabold">24/7</div>
+                <div class="text-slate-300 text-sm font-medium mt-1">ส่งงานได้ทุกที่ทุกเวลา</div>
             </div>
             <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
-                <div class="text-blue-900 text-3xl sm:text-4xl font-extrabold">45+</div>
-                <div class="text-slate-500 text-sm font-medium mt-1">รางวัลการแข่งขันทักษะวิชาการ/วิชาชีพ</div>
+                <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center text-lg"><i class="fa-solid fa-code-branch"></i></span>
+                <div class="text-blue-900 text-3xl sm:text-4xl font-extrabold">2 สาย</div>
+                <div class="text-slate-500 text-sm font-medium mt-1">สามัญและอาชีวศึกษา</div>
             </div>
         </div>
     </section>
@@ -1084,20 +1096,24 @@
                 if (quickStatsOrShortcuts) {
                     quickStatsOrShortcuts.innerHTML = `
                         <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
-                            <div id="statStudents" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
+                            <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center text-lg"><i class="fa-solid fa-user-graduate"></i></span>
+                <div id="statStudents" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
                             <div class="text-slate-500 text-sm font-medium mt-1">นักเรียนทุกระดับชั้น</div>
                         </div>
                         <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-indigo-700 p-6">
-                            <div id="statTeachers" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
+                            <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg"><i class="fa-solid fa-chalkboard-user"></i></span>
+                <div id="statTeachers" class="text-blue-900 text-3xl sm:text-4xl font-extrabold">...</div>
                             <div class="text-slate-500 text-sm font-medium mt-1">คณาจารย์และบุคลากร</div>
                         </div>
-                        <div class="stat-card bg-navy-900 rounded-2xl shadow-xl border border-navy-800 border-t-4 border-t-amber-400 p-6">
-                            <div class="text-amber-400 text-3xl sm:text-4xl font-extrabold">98%</div>
-                            <div class="text-slate-300 text-sm font-medium mt-1">สอบเข้ามหาวิทยาลัยได้</div>
+                        <div class="stat-card stat-featured bg-navy-900 rounded-2xl shadow-xl border border-navy-800 border-t-4 border-t-amber-400 p-6 relative overflow-hidden"><span class="absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-2 py-0.5"><span class="live-dot"></span>ONLINE</span>
+                <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                <div class="stat-number-featured text-amber-400 text-4xl sm:text-5xl font-extrabold">24/7</div>
+                            <div class="text-slate-300 text-sm font-medium mt-1">ส่งงานได้ทุกที่ทุกเวลา</div>
                         </div>
                         <div class="stat-card bg-white rounded-2xl shadow-xl border border-slate-100 border-t-4 border-t-blue-900 p-6">
-                            <div class="text-blue-900 text-3xl sm:text-4xl font-extrabold">45+</div>
-                            <div class="text-slate-500 text-sm font-medium mt-1">รางวัลการแข่งขันทวิปภาค</div>
+                            <span class="stat-icon w-11 h-11 mx-auto mb-3 rounded-xl bg-blue-50 text-blue-900 flex items-center justify-center text-lg"><i class="fa-solid fa-code-branch"></i></span>
+                <div class="text-blue-900 text-3xl sm:text-4xl font-extrabold">2 สาย</div>
+                            <div class="text-slate-500 text-sm font-medium mt-1">สามัญและอาชีวศึกษา</div>
                         </div>
                     `;
                 }
